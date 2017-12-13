@@ -10,21 +10,21 @@ public class SimpleCard extends AbstractCard {
 
 	// method for change a player's life
 	@Override
-	void lifeEffect(Player player, int value) {
-		player.life += value;
+	void lifeEffect(Player player) {
+		player.life += this.value;
 	}
 
 	// method for change a player's money
 	@Override
-	void moneyEffect(Player player, int value) {
-		player.money += value;
+	void moneyEffect(Player player) {
+		player.money += this.value;
 
 	}
 
 	// method for change a player's level
 	@Override
-	void levelsEffect(Player player, int value) {
-		player.level += value;
+	void levelsEffect(Player player) {
+		player.level += this.value;
 
 	}
 

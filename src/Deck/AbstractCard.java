@@ -6,7 +6,7 @@ public abstract class AbstractCard {
 	private final int ID;
 	private final int name;
 	private final int price;
-	private final int value;
+	protected final int value;
 	private final boolean isSingleUse;
 
 	public AbstractCard(int iD, int name, int price, int value, boolean isSingleUse) {
@@ -37,11 +37,11 @@ public abstract class AbstractCard {
 		return isSingleUse;
 	}
 
-	abstract void lifeEffect(Player player, final int value);
+	abstract void lifeEffect(Player player);
 
-	abstract void moneyEffect(Player player, final int value);
+	abstract void moneyEffect(Player player);
 
-	abstract void levelsEffect(Player player, final int value);
+	abstract void levelsEffect(Player player);
 
 	@Override
 	public String toString() {
