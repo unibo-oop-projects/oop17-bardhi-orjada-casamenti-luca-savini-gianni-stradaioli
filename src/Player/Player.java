@@ -3,7 +3,7 @@ package Player;
 import java.util.HashSet;
 import java.util.Set;
 
-import Deck.SimpleCard;
+import Cards.AbstractCard;
 
 public class Player {
 	private final String name;
@@ -11,7 +11,7 @@ public class Player {
 	public int money;
 	public int level;
 	private boolean isKing; // flag to know if the player is the King
-	private Set<SimpleCard> cards; // player's cards
+	public Set<AbstractCard> cards; // player's cards
 
 	// complete costructor, with all fields
 	public Player(String name, int life, int money, int level, boolean isKing) {
@@ -33,7 +33,7 @@ public class Player {
 		this.cards = new HashSet<>();
 	}
 
-	public void setCards(Set<SimpleCard> cards) {
+	public void setCards(Set<AbstractCard> cards) {
 		this.cards = cards;
 	}
 
@@ -73,7 +73,7 @@ public class Player {
 		return isKing;
 	}
 
-	public Set<SimpleCard> getCards() {
+	public Set<AbstractCard> getCards() {
 		return cards;
 	}
 

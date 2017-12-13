@@ -1,4 +1,4 @@
-package Deck;
+package Cards;
 
 import Player.Player;
 
