@@ -80,20 +80,35 @@ public class TestForm {
 		//SpinnerNumberModel model1 = new SpinnerNumberModel(10.0, 0.0, 30.0, 1.0); 
 		//SpinnerNumberModel model2 = new SpinnerNumberModel(10.0, 0.0, 30.0, 1.0); 
 		
-		JSpinner spinnerLife = new JSpinner();
-		spinnerLife.setBounds(354, 130, 50, 20);
-		frame.getContentPane().add(spinnerLife);
-		
 		JLabel lblLife = new JLabel("Seleziona la vita di partenza: ");
 		lblLife.setBounds(46, 132, 226, 15);
 		frame.getContentPane().add(lblLife);
 		
-		JSpinner spinnerCash = new JSpinner();
-		spinnerCash.setBounds(354, 163, 50, 20);
-		frame.getContentPane().add(spinnerCash);
-		
 		JLabel lblCash = new JLabel("Seleziona il denaro iniziale:");
 		lblCash.setBounds(46, 165, 218, 15);
-		frame.getContentPane().add(lblCash);;
+		frame.getContentPane().add(lblCash);
+		
+		JComboBox comboCash = new JComboBox();
+		comboCash.setBounds(354, 160, 50, 24);
+		frame.getContentPane().add(comboCash);
+		comboCash.addItem("0");
+		comboCash.addItem("1");
+		comboCash.addItem("2");
+		comboCash.addItem("3");
+		comboCash.addItem("4");
+		comboCash.addItem("5");
+		comboCash.addItem("6");
+		comboCash.addItem("7");
+		comboCash.addItem("8");
+		comboCash.addItem("9");
+		comboCash.addItem("10");
+		
+		JComboBox comboLife = new JComboBox();
+		comboLife.setBounds(354, 127, 50, 24);
+		frame.getContentPane().add(comboLife);
+		comboLife.addItem("10");
+		comboLife.addItem("15");
+		comboLife.addItem("20");
 	}
 }
+
