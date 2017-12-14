@@ -45,8 +45,8 @@ public class TestForm {
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.getContentPane().setLayout(null);
 		
-		JLabel lblWelcome = new JLabel("Benvenuti in King of Forlì!");
-		lblWelcome.setBounds(123, 12, 181, 15);
+		JLabel lblWelcome = new JLabel("Benvenuti in King of Forli'!");
+		lblWelcome.setBounds(117, 12, 197, 15);
 		frame.getContentPane().add(lblWelcome);
 		
 		JLabel lblPlayer = new JLabel("Seleziona il numero di giocatori: ");
