@@ -82,8 +82,8 @@ public class Player {
 	}
 	public void pickCard(int indexCard) {
 		// put choosed card on the player's hand
-		this.playerCards.add(cards.Deck.this.);
+		//this.playerCards.add(cards.Deck.this.);
 		// replace field card with another deck card
-		mazzo.fieldCards.remove(indexCard);
+		//mazzo.fieldCards.remove(indexCard);
 	}
 }
