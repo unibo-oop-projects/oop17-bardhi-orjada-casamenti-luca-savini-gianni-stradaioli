@@ -1,9 +1,8 @@
-package Player;
+package player;
 
 import java.util.HashSet;
 import java.util.Set;
-
-import Cards.AbstractCard;
+import cards.*;
 
 public class Player {
 	private final String name;
@@ -11,8 +10,8 @@ public class Player {
 	public int money;
 	public int level;
 	private boolean isKing; // flag to know if the player is the King
-	public Set<AbstractCard> cards; // player's cards
-
+	public Set<AbstractCard> playerCards; // player's cards
+	
 	// complete costructor, with all fields
 	public Player(String name, int life, int money, int level, boolean isKing) {
 		this.name = name;
@@ -20,7 +19,7 @@ public class Player {
 		this.money = money;
 		this.level = level;
 		this.isKing = isKing;
-		this.cards = new HashSet<>();
+		this.playerCards = new HashSet<>();
 	}
 
 	// reduced constructor with only name
@@ -30,11 +29,11 @@ public class Player {
 		this.money = 0;
 		this.level = 1;
 		this.isKing = false;
-		this.cards = new HashSet<>();
+		this.playerCards = new HashSet<>();
 	}
 
 	public void setCards(Set<AbstractCard> cards) {
-		this.cards = cards;
+		this.playerCards = cards;
 	}
 
 	public void setLife(int life) {
@@ -74,13 +73,17 @@ public class Player {
 	}
 
 	public Set<AbstractCard> getCards() {
-		return cards;
+		return playerCards;
 	}
 
-	@Override
-	public String toString() {
-		return "Player [name=" + name + ", life=" + life + ", money=" + money + ", level=" + level + ", isKing="
-				+ isKing + ", cards=" + cards + "]";
+	public void printPlayer() {
+		System.out.println("Player [name=" + name + ", life=" + life + ", money=" + money + ", level=" + level + ", isKing="
+				+ isKing + ", cards=" + playerCards + "]");
 	}
-
+	public void pickCard(int indexCard) {
+		// put choosed card on the player's hand
+		this.playerCards.add(cards.Deck.this.);
+		// replace field card with another deck card
+		mazzo.fieldCards.remove(indexCard);
+	}
 }

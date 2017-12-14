@@ -1,10 +1,10 @@
-package Cards;
+package cards;
 
-import Player.Player;
+import player.Player;
 
-public class SimpleCard extends AbstractCard {
+public class SimpleEffectCard extends AbstractCard {
 
-	public SimpleCard(int iD, int name, int price, int value, boolean isSingleUse) {
+	public SimpleEffectCard(int iD, String name, int price, int value, boolean isSingleUse) {
 		super(iD, name, price, value, isSingleUse);
 	}
 
@@ -26,6 +26,12 @@ public class SimpleCard extends AbstractCard {
 	void levelsEffect(Player player) {
 		player.level += this.value;
 
+	}
+
+	@Override
+	public void printCard() {
+		System.out.println("SimpleEffectCard[ID=" + ID + ", name=" + name + ", " + "price=" + price + ", value=" + value
+				+ ", isSingleUse=" + isSingleUse + "]");
 	}
 
 }

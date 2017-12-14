@@ -1,15 +1,15 @@
-package Cards;
+package cards;
 
-import Player.Player;
+import player.Player;
 
 public abstract class AbstractCard {
-	private final int ID;
-	private final int name;
-	private final int price;
+	protected final int ID;
+	protected final String name;
+	protected final int price;
 	protected final int value;
-	private final boolean isSingleUse;
+	protected final boolean isSingleUse;
 
-	public AbstractCard(int iD, int name, int price, int value, boolean isSingleUse) {
+	public AbstractCard(int iD, String name, int price, int value, boolean isSingleUse) {
 		ID = iD;
 		this.name = name;
 		this.price = price;
@@ -21,7 +21,7 @@ public abstract class AbstractCard {
 		return ID;
 	}
 
-	public int getName() {
+	public String getName() {
 		return name;
 	}
 
@@ -43,10 +43,6 @@ public abstract class AbstractCard {
 
 	abstract void levelsEffect(Player player);
 
-	@Override
-	public String toString() {
-		return "AbstractCard [ID=" + ID + ", name=" + name + ", price=" + price + ", value=" + value + ", isSingleUse="
-				+ isSingleUse + "]";
-	}
+	public abstract void printCard();
 
 }
