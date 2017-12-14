@@ -45,7 +45,7 @@ public class TestForm {
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.getContentPane().setLayout(null);
 		
-		JLabel lblWelcome = new JLabel("Benvenuti in King of ForlÃ¬!");
+		JLabel lblWelcome = new JLabel("Benvenuti in King of Forlì!");
 		lblWelcome.setBounds(123, 12, 181, 15);
 		frame.getContentPane().add(lblWelcome);
 		
