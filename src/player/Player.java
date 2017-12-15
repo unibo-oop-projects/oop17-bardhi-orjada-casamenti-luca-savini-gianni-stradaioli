@@ -11,7 +11,7 @@ public class Player {
 	public int level;
 	private boolean isKing; // flag to know if the player is the King
 	public Set<AbstractCard> playerCards; // player's cards
-	
+
 	// complete costructor, with all fields
 	public Player(String name, int life, int money, int level, boolean isKing) {
 		this.name = name;
@@ -76,14 +76,17 @@ public class Player {
 		return playerCards;
 	}
 
-	public void printPlayer() {
-		System.out.println("Player [name=" + name + ", life=" + life + ", money=" + money + ", level=" + level + ", isKing="
-				+ isKing + ", cards=" + playerCards + "]");
-	}
 	public void pickCard(int indexCard) {
 		// put choosed card on the player's hand
-		//this.playerCards.add(cards.Deck.this.);
-		// replace field card with another deck card
-		//mazzo.fieldCards.remove(indexCard);
+		this.playerCards.add(Deck.fieldCards.get(indexCard));
+	}
+
+	public void printPlayer() {
+		System.out.print("Player [name=" + name + ", life=" + life + ", money=" + money + ", level=" + level
+				+ ", isKing=" + isKing + ", cards= ");
+		for (AbstractCard card : this.playerCards) {
+			System.out.print(card.getName() + " ");
+		}
+		System.out.println("]");
 	}
 }
