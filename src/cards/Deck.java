@@ -6,6 +6,7 @@ import java.util.Collections;
 public class Deck {
 
 	private final static int NDECK = 25;
+	private final static int NFIELD = 3;
 	private static ArrayList<AbstractCard> gameDeck; // deck with all cards
 	public static ArrayList<AbstractCard> fieldCards; // three of all deck's cards
 
@@ -36,7 +37,7 @@ public class Deck {
 
 	public static void prepareFieldCards() {
 		Collections.shuffle(gameDeck);
-		for (int i = 0; i < 3; i++) {
+		for (int i = 0; i < NFIELD; i++) {
 			fieldCards.add(i, gameDeck.get(0));
 			gameDeck.remove(0);
 		}

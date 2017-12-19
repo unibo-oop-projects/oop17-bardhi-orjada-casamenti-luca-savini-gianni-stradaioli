@@ -31,6 +31,7 @@ public class TestDeck {
 		Deck.prepareFieldCards();
 
 		Deck.printGameDeck();
+		System.out.println(deck.fieldCards.size());
 		Deck.printFieldCards();
 
 		System.out.println("Giocatore Luca prende la carta numero 1 dal campo");
