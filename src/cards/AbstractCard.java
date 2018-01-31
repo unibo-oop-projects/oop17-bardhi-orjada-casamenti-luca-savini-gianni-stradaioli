@@ -1,8 +1,6 @@
 package cards;
 
-import player.Player;
-
-public abstract class AbstractCard {
+public abstract class AbstractCard implements Card{
 	protected final int ID;
 	protected final String name;
 	protected final int price;
@@ -26,7 +24,7 @@ public abstract class AbstractCard {
 	}
 
 	public int getPrice() {
-		return price;
+		return this.price;
 	}
 
 	public int getValue() {
@@ -37,12 +35,8 @@ public abstract class AbstractCard {
 		return isSingleUse;
 	}
 
-	abstract void lifeEffect(Player player);
+	public abstract void activeCard();
 
-	abstract void moneyEffect(Player player);
-
-	abstract void levelsEffect(Player player);
-
-	public abstract void printCard();
+    public abstract void destroyCard();
 
 }

@@ -1,92 +1,102 @@
 package player;
 
-import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
-import cards.*;
 
-public class Player {
-	private final String name;
-	public int life;
-	public int money;
-	public int level;
-	private boolean isKing; // flag to know if the player is the King
-	public Set<AbstractCard> playerCards; // player's cards
+import cards.Card;
+public interface Player {
 
-	// complete costructor, with all fields
-	public Player(String name, int life, int money, int level, boolean isKing) {
-		this.name = name;
-		this.life = life;
-		this.money = money;
-		this.level = level;
-		this.isKing = isKing;
-		this.playerCards = new HashSet<>();
-	}
+    /**
+     * Returns the player's name.
+     * @return
+     */
+    public String getName();
 
-	// reduced constructor with only name
-	public Player(String name, boolean isKing) {
-		this.name = name;
-		this.life = 10;
-		this.money = 0;
-		this.level = 1;
-		this.isKing = false;
-		this.playerCards = new HashSet<>();
-	}
+    /**
+     * Return player's life points.
+     * @return
+     */
+    public int getLife();
 
-	public void setCards(Set<AbstractCard> cards) {
-		this.playerCards = cards;
-	}
+    /**
+     * Return player's  money.
+     * @return
+     */
+    public int getMoney();
 
-	public void setLife(int life) {
-		this.life = life;
-	}
+    /**
+     * Return player's  points.
+     * @return
+     */
+    public int getPoints();
 
-	public void setMoney(int money) {
-		this.money = money;
-	}
+    /**
+     * Return player's equipment cards.
+     * @return
+     */
+    public Set<Card> getPlayerCards();
 
-	public void setLevel(int level) {
-		this.level = level;
-	}
+    /**
+     * This method permits a player to buy a card on the filed if the player has enough money. Otherwise it throws  the "NotEnoughMoneyException" exception.
+     */
+    public void pickCard();
 
-	public void setKing(boolean isKing) {
-		this.isKing = isKing;
-	}
+    /**
+     * That allows a player to active the effect of the card.
+     */
+    public void useCard();
 
-	public String getName() {
-		return name;
-	}
+    /**
+     * Decreases the player's money.
+     * @param money
+     */
+    public void loseMoney(int money);
 
-	public int getLife() {
-		return life;
-	}
+    /**
+     * Increases the player's money.
+     * @param money
+     */
+    public void earnMoney(int money);
 
-	public int getMoney() {
-		return money;
-	}
+    /**
+     * Decrease the player's life points.
+     * @param damage
+     */
+    public void takeDamage(int damage);
 
-	public int getLevel() {
-		return level;
-	}
+    /**
+     * Increases the player's life points.
+     * @param life
+     */
+    public void rechargeLife(int life);
 
-	public boolean isKing() {
-		return isKing;
-	}
+    /**
+     * Decreases the player's points.
+     * @param point
+     */
+    public void decreasePoints(int point);
 
-	public Set<AbstractCard> getCards() {
-		return playerCards;
-	}
+    /**
+     * Inecreases the player's points.
+     * @param point
+     */
+    public void increasePoints(int point);
 
-	public void pickCard(int indexCard) {
-		// put choosed card on the player's hand
-		this.playerCards.add(Deck.fieldCards.get(indexCard));
-	}
+    /**
+     * Roll all the dices; it returns the  result.
+     * @return
+     */
+    public List<Dice> rollDices();
+    /**
+     * Re-rolls the selected dices; it returns the  result.
+     * @param dices 
+     * @return
+     */
+    public List<Dice> rerollDices(List<Dice> dices);
 
-	public void printPlayer() {
-		System.out.print("Player [name=" + name + ", life=" + life + ", money=" + money + ", level=" + level
-				+ ", isKing=" + isKing + ", cards= ");
-		for (AbstractCard card : this.playerCards) {
-			System.out.print(card.getName() + " ");
-		}
-		System.out.println("]");
-	}
+    /**
+     * Changes the  state from normal player to king, or from king to normal player.
+     */
+    public void changeRule();
+
 }

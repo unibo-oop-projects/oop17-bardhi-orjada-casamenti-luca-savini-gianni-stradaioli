@@ -3,7 +3,7 @@ package test;
 import cards.AbstractCard;
 import cards.Deck;
 import cards.SimpleEffectCard;
-import player.Player;
+import player.PlayerImpl;
 
 public class TestDeck {
 
@@ -18,8 +18,8 @@ public class TestDeck {
 		final AbstractCard c5 = new SimpleEffectCard(5, "Pozione dei soldi2", 3, 4, true);
 		final AbstractCard c6 = new SimpleEffectCard(6, "Pozione dei livelli2", 5, 5, true);
 
-		final Player luca = new Player("Luca", false);
-		final Player nicola = new Player("Nicola", false);
+		final PlayerImpl luca = new PlayerImpl("Luca", false);
+		final PlayerImpl nicola = new PlayerImpl("Nicola", false);
 
 		deck.getGameDeck().add(c1);
 		deck.getGameDeck().add(c2);
