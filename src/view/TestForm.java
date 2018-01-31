@@ -11,7 +11,7 @@ import javax.swing.SpinnerNumberModel;
 
 public class TestForm {
 
-	private JFrame frame;
+	JFrame frame;
 
 	/**
 	 * Launch the application.
@@ -109,6 +109,19 @@ public class TestForm {
 		comboLife.addItem("10");
 		comboLife.addItem("15");
 		comboLife.addItem("20");
+		
+		btnAvanti.addActionListener(e ->{
+			EventQueue.invokeLater(new Runnable() {
+				public void run() {
+					try {
+						NameForm window = new NameForm();
+						window.frameName.setVisible(true);
+					} catch (Exception e) {
+						e.printStackTrace();
+					}
+				}
+			});
+		});
 	}
 }
 
