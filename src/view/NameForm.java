@@ -95,8 +95,8 @@ public class NameForm {
 			EventQueue.invokeLater(new Runnable() {
 				public void run() {
 					try {
-						Plancia window = new Plancia();
-						window.frameGame.setVisible(true);
+						Game window = new Game();
+						window.framePlancia.setVisible(true);
 					} catch (Exception e) {
 						e.printStackTrace();
 					}
