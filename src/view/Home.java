@@ -1,15 +1,23 @@
 package view;
 
 import java.awt.EventQueue;
+import java.awt.Graphics;
 import java.awt.GraphicsEnvironment;
+import java.awt.Image;
 import java.awt.Rectangle;
-import java.awt.event.ActionEvent;
-import java.awt.event.WindowEvent;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 
+import javax.imageio.ImageIO;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 
-public class Home extends JFrame {
+public class Home extends JPanel{
 
 	private JFrame frame;
 	
@@ -34,7 +42,14 @@ public class Home extends JFrame {
 	}
 	
 	private void initialize() {
+		
+		String path = "res/start-jpg-iloveimg-resized.img";
 		frame = new JFrame();
+		ImageIcon myPicture = new ImageIcon(path);
+		
+		JLabel picLabel = new JLabel(myPicture);
+		frame.getContentPane().add(picLabel);
+		
 		GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
 		Rectangle r = env.getMaximumWindowBounds();
 		frame.setBounds(r);
@@ -58,5 +73,7 @@ public class Home extends JFrame {
 			});
 		});
 	}
+	
+	
 	
 }

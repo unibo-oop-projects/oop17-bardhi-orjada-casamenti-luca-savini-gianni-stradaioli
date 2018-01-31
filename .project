@@ -14,4 +14,11 @@
 	<natures>
 		<nature>org.eclipse.jdt.core.javanature</nature>
 	</natures>
+	<linkedResources>
+		<link>
+			<name>src/res/start-jpg-iloveimg-resized.jpg</name>
+			<type>1</type>
+			<location>C:/Users/nicol/Downloads/start-jpg-iloveimg-resized.jpg</location>
+		</link>
+	</linkedResources>
 </projectDescription>

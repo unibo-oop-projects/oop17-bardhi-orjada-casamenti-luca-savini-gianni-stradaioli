@@ -1,0 +1,265 @@
+package view;
+
+import java.awt.EventQueue;
+import java.awt.GraphicsEnvironment;
+import java.awt.Rectangle;
+
+import javax.swing.JFrame;
+import java.awt.GridBagLayout;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
+import javax.swing.JButton;
+import javax.swing.JTextPane;
+import javax.swing.JComboBox;
+
+public class Game {
+
+	private JFrame frame;
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					Game window = new Game();
+					window.frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 * Create the application.
+	 */
+	public Game() {
+		initialize();
+	}
+
+	/**
+	 * Initialize the contents of the frame.
+	 */
+	private void initialize() {
+		frame = new JFrame();
+		GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
+		Rectangle r = env.getMaximumWindowBounds();
+		frame.setBounds(r);
+		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frame.getContentPane().setLayout(null);
+		
+		JLabel lblNewLabel = new JLabel("New label");
+		lblNewLabel.setBounds(905, 37, 46, 14);
+		frame.getContentPane().add(lblNewLabel);
+		
+		JLabel lblNewLabel_1 = new JLabel("New label");
+		lblNewLabel_1.setBounds(1045, 37, 46, 14);
+		frame.getContentPane().add(lblNewLabel_1);
+		
+		JLabel lblNewLabel_2 = new JLabel("New label");
+		lblNewLabel_2.setBounds(977, 37, 46, 14);
+		frame.getContentPane().add(lblNewLabel_2);
+		
+		JLabel lblNewLabel_3 = new JLabel("New label");
+		lblNewLabel_3.setBounds(1116, 37, 46, 14);
+		frame.getContentPane().add(lblNewLabel_3);
+		
+		JLabel lblNewLabel_4 = new JLabel("New label");
+		lblNewLabel_4.setBounds(1190, 37, 46, 14);
+		frame.getContentPane().add(lblNewLabel_4);
+		
+		JLabel lblNewLabel_5 = new JLabel("New label");
+		lblNewLabel_5.setBounds(1258, 37, 46, 14);
+		frame.getContentPane().add(lblNewLabel_5);
+		
+		JButton btnNewButton = new JButton("1");
+		btnNewButton.setBounds(906, 62, 46, 23);
+		frame.getContentPane().add(btnNewButton);
+		
+		JButton btnNewButton_1 = new JButton("2");
+		btnNewButton_1.setBounds(977, 62, 46, 23);
+		frame.getContentPane().add(btnNewButton_1);
+		
+		JButton btnNewButton_2 = new JButton("3");
+		btnNewButton_2.setBounds(1045, 62, 46, 23);
+		frame.getContentPane().add(btnNewButton_2);
+		
+		JButton btnNewButton_3 = new JButton("4");
+		btnNewButton_3.setBounds(1116, 62, 46, 23);
+		frame.getContentPane().add(btnNewButton_3);
+		
+		JButton btnNewButton_4 = new JButton("5");
+		btnNewButton_4.setBounds(1190, 62, 46, 23);
+		frame.getContentPane().add(btnNewButton_4);
+		
+		JButton btnNewButton_5 = new JButton("6");
+		btnNewButton_5.setBounds(1258, 62, 46, 23);
+		frame.getContentPane().add(btnNewButton_5);
+		
+		JButton btnNewButton_6 = new JButton("Lancia");
+		btnNewButton_6.setBounds(977, 107, 114, 23);
+		frame.getContentPane().add(btnNewButton_6);
+		
+		JButton btnNewButton_7 = new JButton("Conferma");
+		btnNewButton_7.setBounds(1116, 107, 120, 23);
+		frame.getContentPane().add(btnNewButton_7);
+		
+		JLabel lblDadi = new JLabel("Dadi");
+		lblDadi.setBounds(1088, 11, 46, 14);
+		frame.getContentPane().add(lblDadi);
+		
+		JTextPane textPane = new JTextPane();
+		textPane.setBounds(977, 185, 327, 474);
+		frame.getContentPane().add(textPane);
+		
+		JLabel lblNewLabel_6 = new JLabel("Nome 1");
+		lblNewLabel_6.setBounds(32, 37, 46, 14);
+		frame.getContentPane().add(lblNewLabel_6);
+		
+		JLabel lblNewLabel_7 = new JLabel("Soldi 1 ");
+		lblNewLabel_7.setBounds(151, 37, 46, 14);
+		frame.getContentPane().add(lblNewLabel_7);
+		
+		JLabel lblNewLabel_8 = new JLabel("Vita 1");
+		lblNewLabel_8.setBounds(245, 37, 46, 14);
+		frame.getContentPane().add(lblNewLabel_8);
+		
+		JLabel lblNewLabel_9 = new JLabel("Punti 1");
+		lblNewLabel_9.setBounds(32, 78, 46, 14);
+		frame.getContentPane().add(lblNewLabel_9);
+		
+		JLabel lblNome = new JLabel("Nome 2");
+		lblNome.setBounds(469, 37, 46, 14);
+		frame.getContentPane().add(lblNome);
+		
+		JLabel lblSoldi = new JLabel("Soldi 2 ");
+		lblSoldi.setBounds(586, 37, 46, 14);
+		frame.getContentPane().add(lblSoldi);
+		
+		JLabel lblVita = new JLabel("Vita 2");
+		lblVita.setBounds(715, 37, 46, 14);
+		frame.getContentPane().add(lblVita);
+		
+		JLabel lblPunti = new JLabel("Punti 2");
+		lblPunti.setBounds(469, 78, 46, 14);
+		frame.getContentPane().add(lblPunti);
+		
+		JLabel lblNome_1 = new JLabel("Nome 3");
+		lblNome_1.setBounds(32, 371, 46, 14);
+		frame.getContentPane().add(lblNome_1);
+		
+		JLabel lblSoldi_1 = new JLabel("Soldi 3");
+		lblSoldi_1.setBounds(151, 371, 46, 14);
+		frame.getContentPane().add(lblSoldi_1);
+		
+		JLabel lblVita_1 = new JLabel("Vita 3");
+		lblVita_1.setBounds(245, 371, 46, 14);
+		frame.getContentPane().add(lblVita_1);
+		
+		JLabel lblPunti_1 = new JLabel("Punti 3");
+		lblPunti_1.setBounds(32, 415, 46, 14);
+		frame.getContentPane().add(lblPunti_1);
+		
+		JLabel lblNome_2 = new JLabel("Nome 4");
+		lblNome_2.setBounds(469, 371, 46, 14);
+		frame.getContentPane().add(lblNome_2);
+		
+		JLabel lblSoldi_2 = new JLabel("Soldi 4");
+		lblSoldi_2.setBounds(586, 371, 46, 14);
+		frame.getContentPane().add(lblSoldi_2);
+		
+		JLabel lblVita_2 = new JLabel("Vita 4");
+		lblVita_2.setBounds(715, 371, 46, 14);
+		frame.getContentPane().add(lblVita_2);
+		
+		JLabel lblPunti_2 = new JLabel("Punti 4");
+		lblPunti_2.setBounds(469, 415, 46, 14);
+		frame.getContentPane().add(lblPunti_2);
+		
+		JButton btnK = new JButton("K");
+		btnK.setBounds(23, 107, 89, 89);
+		frame.getContentPane().add(btnK);
+		
+		JButton btnK_1 = new JButton("K");
+		btnK_1.setBounds(469, 107, 89, 89);
+		frame.getContentPane().add(btnK_1);
+		
+		JButton btnK_2 = new JButton("K");
+		btnK_2.setBounds(32, 440, 89, 89);
+		frame.getContentPane().add(btnK_2);
+		
+		JButton btnK_3 = new JButton("K");
+		btnK_3.setBounds(469, 440, 89, 89);
+		frame.getContentPane().add(btnK_3);
+		
+		JLabel lblMostro = new JLabel("Mostro 3");
+		lblMostro.setBounds(151, 440, 140, 89);
+		frame.getContentPane().add(lblMostro);
+		
+		JLabel lblMostro_1 = new JLabel("Mostro 4");
+		lblMostro_1.setBounds(586, 440, 175, 89);
+		frame.getContentPane().add(lblMostro_1);
+		
+		JLabel lblMostro_2 = new JLabel("Mostro 1");
+		lblMostro_2.setBounds(151, 111, 140, 85);
+		frame.getContentPane().add(lblMostro_2);
+		
+		JLabel lblMostro_3 = new JLabel("Mostro 2");
+		lblMostro_3.setBounds(586, 111, 175, 85);
+		frame.getContentPane().add(lblMostro_3);
+		
+		JButton btnCompraCarta = new JButton("Compra Carta");
+		btnCompraCarta.setBounds(469, 234, 114, 23);
+		frame.getContentPane().add(btnCompraCarta);
+		
+		JButton btnFineTurno = new JButton("Fine Turno");
+		btnFineTurno.setBounds(696, 234, 99, 23);
+		frame.getContentPane().add(btnFineTurno);
+		
+		JComboBox comboBox = new JComboBox();
+		comboBox.setToolTipText("Mano");
+		comboBox.setBounds(593, 235, 93, 20);
+		frame.getContentPane().add(comboBox);
+		
+		JButton btnCompraCarta_1 = new JButton("Compra Carta");
+		btnCompraCarta_1.setBounds(23, 234, 114, 23);
+		frame.getContentPane().add(btnCompraCarta_1);
+		
+		JButton btnNewButton_8 = new JButton("Fine Turno");
+		btnNewButton_8.setBounds(245, 234, 99, 23);
+		frame.getContentPane().add(btnNewButton_8);
+		
+		JComboBox comboBox_1 = new JComboBox();
+		comboBox_1.setToolTipText("Mano");
+		comboBox_1.setBounds(151, 235, 84, 20);
+		frame.getContentPane().add(comboBox_1);
+		
+		JButton btnNewButton_9 = new JButton("Compra Carta");
+		btnNewButton_9.setBounds(32, 557, 114, 23);
+		frame.getContentPane().add(btnNewButton_9);
+		
+		JButton btnNewButton_10 = new JButton("Fine Turno");
+		btnNewButton_10.setBounds(245, 557, 99, 23);
+		frame.getContentPane().add(btnNewButton_10);
+		
+		JButton btnNewButton_11 = new JButton("Compra Carta");
+		btnNewButton_11.setBounds(469, 557, 114, 23);
+		frame.getContentPane().add(btnNewButton_11);
+		
+		JButton btnNewButton_12 = new JButton("Fine Turno");
+		btnNewButton_12.setBounds(696, 557, 99, 23);
+		frame.getContentPane().add(btnNewButton_12);
+		
+		JComboBox comboBox_2 = new JComboBox();
+		comboBox_2.setToolTipText("Mano");
+		comboBox_2.setBounds(151, 558, 89, 20);
+		frame.getContentPane().add(comboBox_2);
+		
+		JComboBox comboBox_3 = new JComboBox();
+		comboBox_3.setToolTipText("Mano");
+		comboBox_3.setBounds(591, 558, 99, 20);
+		frame.getContentPane().add(comboBox_3);
+	}
+}
