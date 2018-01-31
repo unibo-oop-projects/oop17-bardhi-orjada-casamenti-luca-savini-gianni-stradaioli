@@ -1,9 +1,7 @@
-package player;
+package model;
 
 import java.util.List;
 import java.util.Set;
-
-import cards.Card;
 public interface Player {
 
     /**
@@ -34,17 +32,12 @@ public interface Player {
      * Return player's equipment cards.
      * @return
      */
-    public Set<Card> getPlayerCards();
-
-    /**
-     * This method permits a player to buy a card on the filed if the player has enough money. Otherwise it throws  the "NotEnoughMoneyException" exception.
-     */
-    public void pickCard();
+    public List<Card> getPlayerCards();
 
     /**
      * That allows a player to active the effect of the card.
      */
-    public void useCard();
+	void useCard(int indice);
 
     /**
      * Decreases the player's money.
@@ -98,5 +91,14 @@ public interface Player {
      * Changes the  state from normal player to king, or from king to normal player.
      */
     public void changeRule();
+
+    /**
+     * This method permits a player to buy a card on the filed if the player has enough money. Otherwise it throws  the "NotEnoughMoneyException" exception.
+     */
+    public void pickCard(Card card);
+
+
+
+	
 
 }

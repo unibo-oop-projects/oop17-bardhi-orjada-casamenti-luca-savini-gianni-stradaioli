@@ -1,9 +1,7 @@
-package player;
+package model;
 
-import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
-import cards.*;
 
 public class PlayerImpl implements Player{
 	private final String name;
@@ -11,104 +9,99 @@ public class PlayerImpl implements Player{
 	public int money;
 	public int level;
 	private boolean isKing; // flag to know if the player is the King
-	public Set<Card> playerCards; // player's cards
+	private List<Card> playerCards; // player's cards
+	private List<Dice> dices = new ArrayList<>(6);
+	
 
 	// complete costructor, with all fields
-	public PlayerImpl(String name, int life, int money, int level, boolean isKing) {
+	public PlayerImpl(String name, int life, int money) {
 		this.name = name;
 		this.life = life;
 		this.money = money;
-		this.level = level;
-		this.isKing = isKing;
-		this.playerCards = new HashSet<>();
+		this.level = 0;
+		this.playerCards = new ArrayList<>();
+		for (int i = 0; i < 6; i++) {
+			dices.add(new Dice());
+		}
 	}
 
-	// reduced constructor with only name
-	public PlayerImpl(String name, boolean isKing) {
-		this.name = name;
-		this.life = 10;
-		this.money = 0;
-		this.level = 1;
-		this.isKing = false;
-		this.playerCards = new HashSet<>();
-	}
 
 	@Override
 	public String getName() {
 		// TODO Auto-generated method stub
-		return null;
+		return this.name;
 	}
 
 	@Override
 	public int getLife() {
 		// TODO Auto-generated method stub
-		return 0;
+		return this.life;
 	}
 
 	@Override
 	public int getMoney() {
 		// TODO Auto-generated method stub
-		return 0;
+		return this.money;
 	}
 
 	@Override
 	public int getPoints() {
 		// TODO Auto-generated method stub
-		return 0;
+		return this.level;
 	}
 
 	@Override
-	public Set<Card> getPlayerCards() {
+	public List<Card> getPlayerCards() {
 		// TODO Auto-generated method stub
-		return null;
+		return this.playerCards;
 	}
 
 	@Override
-	public void pickCard() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void useCard() {
+	public void pickCard(Card card) {
 		// TODO Auto-generated method stub
 		
+	}
+
+	@Override
+	public void useCard(int indice) {
+		// TODO Auto-generated method stub
+		this.playerCards.get(indice).activeCard();
 	}
 
 	@Override
 	public void loseMoney(int money) {
 		// TODO Auto-generated method stub
-		
+		this.money-=money;
 	}
 
 	@Override
 	public void earnMoney(int money) {
 		// TODO Auto-generated method stub
-		
+		loseMoney(-money);
 	}
 
 	@Override
 	public void takeDamage(int damage) {
 		// TODO Auto-generated method stub
-		
+		this.life-=damage;
 	}
 
 	@Override
 	public void rechargeLife(int life) {
 		// TODO Auto-generated method stub
-		
+		this.life+=life;
 	}
 
 	@Override
-	public void decreasePoints(int point) {
+	public void decreasePoints(int points) {
 		// TODO Auto-generated method stub
-		
+		this.level-=points;
 	}
 
 	@Override
 	public void increasePoints(int point) {
 		// TODO Auto-generated method stub
-		
+		decreasePoints(-point);
 	}
 
 	@Override
@@ -126,6 +119,11 @@ public class PlayerImpl implements Player{
 	@Override
 	public void changeRule() {
 		// TODO Auto-generated method stub
-		
+		if(isKing) {
+			isKing = false;
+		}else {
+			isKing = true;
+		}
 	}
+
 }

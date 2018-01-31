@@ -1,6 +1,6 @@
-package cards;
+package model;
 
-public class IstantCard implements Card {
+public class EquipmentCard implements Card {
 
 	@Override
 	public void activeCard() {

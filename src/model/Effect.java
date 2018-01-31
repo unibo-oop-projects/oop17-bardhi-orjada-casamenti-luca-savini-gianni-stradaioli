@@ -1,6 +1,4 @@
-package cards;
-
-import player.Player;
+package model;
 
 public interface Effect {
 
