@@ -1,18 +1,29 @@
 package model;
 
+import java.util.Random;
+
 public class Dice {
-	private int number;
+	
+	private final static int DEFAULT_EDGES = 6;
+	
+	private int result;
+	private int edges;
+	
+	public Dice(int edges) {
+		this.edges = edges;
+		this.result = new Random().nextInt(edges) + 1;
+	}
 	
 	public Dice() {
-		this.number = (int)((Math.random()*6)+1);
+		this(DEFAULT_EDGES);
 	}
 
 	public int getNumber() {
-		return number;
+		return result;
 	}
 
-	public void rollDice(int number) {
-		this.number = (int)((Math.random()*6)+1);
+	public void roll() {
+		this.result = new Random().nextInt(this.edges) + 1;
 	}
 	
 }
