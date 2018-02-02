@@ -51,31 +51,6 @@ public class Game {
 		framePlancia.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		framePlancia.getContentPane().setLayout(null);
 		
-		JLabel lblNewLabel_1 = new JLabel("");
-		lblNewLabel_1.setIcon(new ImageIcon(Game.class.getResource("/res/tre-png.png")));
-		lblNewLabel_1.setBounds(1045, 45, 46, 40);
-		framePlancia.getContentPane().add(lblNewLabel_1);
-		
-		JLabel lblNewLabel_2 = new JLabel("");
-		lblNewLabel_2.setIcon(new ImageIcon(Game.class.getResource("/res/due-png.png")));
-		lblNewLabel_2.setBounds(977, 45, 46, 40);
-		framePlancia.getContentPane().add(lblNewLabel_2);
-		
-		JLabel lblNewLabel_3 = new JLabel("");
-		lblNewLabel_3.setIcon(new ImageIcon(Game.class.getResource("/res/schiaffo-png.png")));
-		lblNewLabel_3.setBounds(1116, 45, 46, 40);
-		framePlancia.getContentPane().add(lblNewLabel_3);
-		
-		JLabel lblNewLabel_4 = new JLabel("");
-		lblNewLabel_4.setIcon(new ImageIcon(Game.class.getResource("/res/vita-png.png")));
-		lblNewLabel_4.setBounds(1190, 45, 46, 40);
-		framePlancia.getContentPane().add(lblNewLabel_4);
-		
-		JLabel lblNewLabel_5 = new JLabel("");
-		lblNewLabel_5.setIcon(new ImageIcon(Game.class.getResource("/res/soldo-png.png")));
-		lblNewLabel_5.setBounds(1258, 45, 46, 40);
-		framePlancia.getContentPane().add(lblNewLabel_5);
-		
 		JButton btnNewButton = new JButton("1");
 		btnNewButton.setBounds(905, 96, 46, 23);
 		framePlancia.getContentPane().add(btnNewButton);
@@ -181,18 +156,19 @@ public class Game {
 		framePlancia.getContentPane().add(lblPunti_2);
 		
 		JButton btnK = new JButton("K");
+		btnK.setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
 		btnK.setBounds(23, 107, 89, 89);
 		framePlancia.getContentPane().add(btnK);
 		
-		JButton btnK_1 = new JButton("K");
+		JButton btnK_1 = new JButton("");
 		btnK_1.setBounds(469, 107, 89, 89);
 		framePlancia.getContentPane().add(btnK_1);
 		
-		JButton btnK_2 = new JButton("K");
+		JButton btnK_2 = new JButton("");
 		btnK_2.setBounds(32, 440, 89, 89);
 		framePlancia.getContentPane().add(btnK_2);
 		
-		JButton btnK_3 = new JButton("K");
+		JButton btnK_3 = new JButton("");
 		btnK_3.setBounds(469, 440, 89, 89);
 		framePlancia.getContentPane().add(btnK_3);
 		
@@ -268,5 +244,42 @@ public class Game {
 		lblNewLabel.setIcon(new ImageIcon(Game.class.getResource("/res/uno-png.png")));
 		lblNewLabel.setBounds(905, 45, 46, 40);
 		framePlancia.getContentPane().add(lblNewLabel);
+		
+		JLabel lblNewLabel_2 = new JLabel("");
+		lblNewLabel_2.setIcon(new ImageIcon(Game.class.getResource("/res/due-png.png")));
+		lblNewLabel_2.setBounds(977, 45, 46, 40);
+		framePlancia.getContentPane().add(lblNewLabel_2);
+		
+		JLabel lblNewLabel_1 = new JLabel("");
+		lblNewLabel_1.setIcon(new ImageIcon(Game.class.getResource("/res/tre-png.png")));
+		lblNewLabel_1.setBounds(1045, 45, 46, 40);
+		framePlancia.getContentPane().add(lblNewLabel_1);
+		
+		JLabel lblNewLabel_3 = new JLabel("");
+		lblNewLabel_3.setIcon(new ImageIcon(Game.class.getResource("/res/schiaffo-png.png")));
+		lblNewLabel_3.setBounds(1116, 45, 46, 40);
+		framePlancia.getContentPane().add(lblNewLabel_3);
+		
+		JLabel lblNewLabel_4 = new JLabel("");
+		lblNewLabel_4.setIcon(new ImageIcon(Game.class.getResource("/res/vita-png.png")));
+		lblNewLabel_4.setBounds(1190, 45, 46, 40);
+		framePlancia.getContentPane().add(lblNewLabel_4);
+		
+		JLabel lblNewLabel_5 = new JLabel("");
+		lblNewLabel_5.setIcon(new ImageIcon(Game.class.getResource("/res/soldo-png.png")));
+		lblNewLabel_5.setBounds(1258, 45, 46, 40);
+		framePlancia.getContentPane().add(lblNewLabel_5);
+		
+		JLabel lblNewLabel_10 = new JLabel("Carta 1");
+		lblNewLabel_10.setBounds(851, 207, 46, 14);
+		framePlancia.getContentPane().add(lblNewLabel_10);
+		
+		JLabel lblNewLabel_11 = new JLabel("Carta 2");
+		lblNewLabel_11.setBounds(851, 371, 46, 14);
+		framePlancia.getContentPane().add(lblNewLabel_11);
+		
+		JLabel lblNewLabel_12 = new JLabel("Carta 3");
+		lblNewLabel_12.setBounds(851, 541, 46, 14);
+		framePlancia.getContentPane().add(lblNewLabel_12);
 	}
 }
