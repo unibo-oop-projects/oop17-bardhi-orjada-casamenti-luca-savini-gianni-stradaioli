@@ -42,23 +42,22 @@ public class Home extends JPanel{
 	}
 	
 	private void initialize() {
-		
-		String path = "res/start-jpg-iloveimg-resized.img";
 		frame = new JFrame();
-		ImageIcon myPicture = new ImageIcon(path);
-		
-		JLabel picLabel = new JLabel(myPicture);
-		frame.getContentPane().add(picLabel);
 		
 		GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
 		Rectangle r = env.getMaximumWindowBounds();
-		frame.setBounds(r);
+		frame.setBounds(0,0,720,720);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.getContentPane().setLayout(null);
 		
 		JButton btnStart = new JButton("Start");
-		btnStart.setBounds(172, 230, 117, 25);
+		btnStart.setBounds(280, 320, 111, 23);
 		frame.getContentPane().add(btnStart);
+		
+		JLabel lblNewLabel = new JLabel("");
+		lblNewLabel.setBounds(0, 0, 720, 720);
+		lblNewLabel.setIcon(new ImageIcon(Home.class.getResource("/res/start-jpg-iloveimg-resized.jpg")));
+		frame.getContentPane().add(lblNewLabel);
 		
 		btnStart.addActionListener(e ->{
 			EventQueue.invokeLater(new Runnable() {
