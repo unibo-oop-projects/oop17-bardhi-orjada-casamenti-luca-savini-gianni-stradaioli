@@ -1,6 +1,9 @@
 package view;
 
 import java.awt.EventQueue;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import javax.swing.WindowConstants;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -9,8 +12,26 @@ import javax.swing.JButton;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 
-public class TestForm {
 
+
+public class TestForm extends Home{
+
+	class WindowEventHandler extends WindowAdapter {
+		  public void windowClosing(WindowEvent evt) {
+			  EventQueue.invokeLater(new Runnable() {
+					public void run() {
+						try {
+							Home window = new Home();
+							window.frameHome.setVisible(true);
+						} catch (Exception e) {
+							e.printStackTrace();
+						}
+					}
+				});
+	      	  System.out.println(btnStart.getText());
+		  }
+	}
+	
 	JFrame frame;
 
 	/**
@@ -42,7 +63,10 @@ public class TestForm {
 	private void initialize() {
 		frame = new JFrame();
 		frame.setBounds(100, 100, 450, 300);
-		frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		frame.addWindowListener(new WindowEventHandler());
+		
+		frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+		
 		frame.getContentPane().setLayout(null);
 		
 		JLabel lblWelcome = new JLabel("Benvenuti in King of Forli'!");
@@ -74,8 +98,12 @@ public class TestForm {
 		frame.getContentPane().add(comboPoint);
 		
 		JButton btnAvanti = new JButton("Avanti");
-		btnAvanti.setBounds(172, 230, 117, 25);
+		btnAvanti.setBounds(240, 230, 117, 25);
 		frame.getContentPane().add(btnAvanti);
+		
+		JButton btnIndietro = new JButton("Indietro");
+		btnIndietro.setBounds(80, 230, 117, 25);
+		frame.getContentPane().add(btnIndietro);
 		
 		//SpinnerNumberModel model1 = new SpinnerNumberModel(10.0, 0.0, 30.0, 1.0); 
 		//SpinnerNumberModel model2 = new SpinnerNumberModel(10.0, 0.0, 30.0, 1.0); 
@@ -121,6 +149,21 @@ public class TestForm {
 					}
 				}
 			});
+			frame.dispose();
+		});
+		
+		btnIndietro.addActionListener(f -> {
+			EventQueue.invokeLater(new Runnable() {
+				public void run() {
+					try {
+						Home window = new Home();
+						window.frameHome.setVisible(true);
+					} catch (Exception e) {
+						e.printStackTrace();
+					}
+				}
+			});
+			frame.dispose();
 		});
 	}
 }
