@@ -51,11 +51,6 @@ public class Game {
 		framePlancia.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		framePlancia.getContentPane().setLayout(null);
 		
-		JLabel lblNewLabel = new JLabel("");
-		lblNewLabel.setIcon(new ImageIcon(Game.class.getResource("/res/uno-png.png")));
-		lblNewLabel.setBounds(904, 45, 46, 40);
-		framePlancia.getContentPane().add(lblNewLabel);
-		
 		JLabel lblNewLabel_1 = new JLabel("");
 		lblNewLabel_1.setIcon(new ImageIcon(Game.class.getResource("/res/tre-png.png")));
 		lblNewLabel_1.setBounds(1045, 45, 46, 40);
@@ -268,5 +263,10 @@ public class Game {
 		comboBox_3.setToolTipText("Mano");
 		comboBox_3.setBounds(591, 558, 99, 20);
 		framePlancia.getContentPane().add(comboBox_3);
+		
+		JLabel lblNewLabel = new JLabel("");
+		lblNewLabel.setIcon(new ImageIcon(Game.class.getResource("/res/uno-png.png")));
+		lblNewLabel.setBounds(905, 45, 46, 40);
+		framePlancia.getContentPane().add(lblNewLabel);
 	}
 }
