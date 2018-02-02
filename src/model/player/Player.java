@@ -1,7 +1,10 @@
-package model;
+package model.player;
 
 import java.util.List;
 import java.util.Set;
+
+import model.deck.Card;
+import model.dice.Dice;
 public interface Player {
 
     /**
