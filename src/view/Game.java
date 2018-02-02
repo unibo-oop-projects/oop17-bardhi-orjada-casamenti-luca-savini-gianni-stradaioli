@@ -173,19 +173,23 @@ public class Game {
 		framePlancia.getContentPane().add(btnK_3);
 		
 		JLabel lblMostro = new JLabel("Mostro 3");
-		lblMostro.setBounds(151, 440, 140, 89);
+		lblMostro.setIcon(new ImageIcon(Game.class.getResource("/res/alieno-png.jpg")));
+		lblMostro.setBounds(151, 411, 193, 118);
 		framePlancia.getContentPane().add(lblMostro);
 		
 		JLabel lblMostro_1 = new JLabel("Mostro 4");
-		lblMostro_1.setBounds(586, 440, 175, 89);
+		lblMostro_1.setIcon(new ImageIcon(Game.class.getResource("/res/zombie-jpg.jpg")));
+		lblMostro_1.setBounds(586, 411, 193, 118);
 		framePlancia.getContentPane().add(lblMostro_1);
 		
 		JLabel lblMostro_2 = new JLabel("Mostro 1");
-		lblMostro_2.setBounds(151, 111, 140, 85);
+		lblMostro_2.setIcon(new ImageIcon(Game.class.getResource("/res/gatta-jpg.jpg")));
+		lblMostro_2.setBounds(151, 78, 193, 118);
 		framePlancia.getContentPane().add(lblMostro_2);
 		
 		JLabel lblMostro_3 = new JLabel("Mostro 2");
-		lblMostro_3.setBounds(586, 111, 175, 85);
+		lblMostro_3.setIcon(new ImageIcon(Game.class.getResource("/res/gigazaur-png.png")));
+		lblMostro_3.setBounds(586, 78, 193, 118);
 		framePlancia.getContentPane().add(lblMostro_3);
 		
 		JButton btnCompraCarta = new JButton("Compra Carta");
@@ -270,16 +274,16 @@ public class Game {
 		lblNewLabel_5.setBounds(1258, 45, 46, 40);
 		framePlancia.getContentPane().add(lblNewLabel_5);
 		
-		JLabel lblNewLabel_10 = new JLabel("Carta 1");
-		lblNewLabel_10.setBounds(851, 207, 46, 14);
-		framePlancia.getContentPane().add(lblNewLabel_10);
+		JButton btnNewButton_13 = new JButton("Carta 1");
+		btnNewButton_13.setBounds(830, 182, 89, 128);
+		framePlancia.getContentPane().add(btnNewButton_13);
 		
-		JLabel lblNewLabel_11 = new JLabel("Carta 2");
-		lblNewLabel_11.setBounds(851, 371, 46, 14);
-		framePlancia.getContentPane().add(lblNewLabel_11);
+		JButton btnNewButton_14 = new JButton("Carta 2");
+		btnNewButton_14.setBounds(830, 337, 89, 128);
+		framePlancia.getContentPane().add(btnNewButton_14);
 		
-		JLabel lblNewLabel_12 = new JLabel("Carta 3");
-		lblNewLabel_12.setBounds(851, 541, 46, 14);
-		framePlancia.getContentPane().add(lblNewLabel_12);
+		JButton btnNewButton_15 = new JButton("Carta 3");
+		btnNewButton_15.setBounds(830, 493, 89, 128);
+		framePlancia.getContentPane().add(btnNewButton_15);
 	}
 }
