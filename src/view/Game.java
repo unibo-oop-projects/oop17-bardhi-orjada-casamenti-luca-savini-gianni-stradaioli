@@ -11,6 +11,7 @@ import javax.swing.JLabel;
 import javax.swing.JButton;
 import javax.swing.JTextPane;
 import javax.swing.JComboBox;
+import javax.swing.ImageIcon;
 
 public class Game {
 
@@ -50,60 +51,66 @@ public class Game {
 		framePlancia.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		framePlancia.getContentPane().setLayout(null);
 		
-		JLabel lblNewLabel = new JLabel("New label");
-		lblNewLabel.setBounds(905, 37, 46, 14);
+		JLabel lblNewLabel = new JLabel("");
+		lblNewLabel.setIcon(new ImageIcon(Game.class.getResource("/res/uno-png.png")));
+		lblNewLabel.setBounds(904, 45, 46, 40);
 		framePlancia.getContentPane().add(lblNewLabel);
 		
-		JLabel lblNewLabel_1 = new JLabel("New label");
-		lblNewLabel_1.setBounds(1045, 37, 46, 14);
+		JLabel lblNewLabel_1 = new JLabel("");
+		lblNewLabel_1.setIcon(new ImageIcon(Game.class.getResource("/res/tre-png.png")));
+		lblNewLabel_1.setBounds(1045, 45, 46, 40);
 		framePlancia.getContentPane().add(lblNewLabel_1);
 		
-		JLabel lblNewLabel_2 = new JLabel("New label");
-		lblNewLabel_2.setBounds(977, 37, 46, 14);
+		JLabel lblNewLabel_2 = new JLabel("");
+		lblNewLabel_2.setIcon(new ImageIcon(Game.class.getResource("/res/due-png.png")));
+		lblNewLabel_2.setBounds(977, 45, 46, 40);
 		framePlancia.getContentPane().add(lblNewLabel_2);
 		
-		JLabel lblNewLabel_3 = new JLabel("New label");
-		lblNewLabel_3.setBounds(1116, 37, 46, 14);
+		JLabel lblNewLabel_3 = new JLabel("");
+		lblNewLabel_3.setIcon(new ImageIcon(Game.class.getResource("/res/schiaffo-png.png")));
+		lblNewLabel_3.setBounds(1116, 45, 46, 40);
 		framePlancia.getContentPane().add(lblNewLabel_3);
 		
-		JLabel lblNewLabel_4 = new JLabel("New label");
-		lblNewLabel_4.setBounds(1190, 37, 46, 14);
+		JLabel lblNewLabel_4 = new JLabel("");
+		lblNewLabel_4.setIcon(new ImageIcon(Game.class.getResource("/res/vita-png.png")));
+		lblNewLabel_4.setBounds(1190, 45, 46, 40);
 		framePlancia.getContentPane().add(lblNewLabel_4);
 		
-		JLabel lblNewLabel_5 = new JLabel("New label");
-		lblNewLabel_5.setBounds(1258, 37, 46, 14);
+		JLabel lblNewLabel_5 = new JLabel("");
+		lblNewLabel_5.setIcon(new ImageIcon(Game.class.getResource("/res/soldo-png.png")));
+		lblNewLabel_5.setBounds(1258, 45, 46, 40);
 		framePlancia.getContentPane().add(lblNewLabel_5);
 		
 		JButton btnNewButton = new JButton("1");
-		btnNewButton.setBounds(906, 62, 46, 23);
+		btnNewButton.setBounds(905, 96, 46, 23);
 		framePlancia.getContentPane().add(btnNewButton);
 		
 		JButton btnNewButton_1 = new JButton("2");
-		btnNewButton_1.setBounds(977, 62, 46, 23);
+		btnNewButton_1.setBounds(977, 96, 46, 23);
 		framePlancia.getContentPane().add(btnNewButton_1);
 		
 		JButton btnNewButton_2 = new JButton("3");
-		btnNewButton_2.setBounds(1045, 62, 46, 23);
+		btnNewButton_2.setBounds(1045, 96, 46, 23);
 		framePlancia.getContentPane().add(btnNewButton_2);
 		
 		JButton btnNewButton_3 = new JButton("4");
-		btnNewButton_3.setBounds(1116, 62, 46, 23);
+		btnNewButton_3.setBounds(1116, 96, 46, 23);
 		framePlancia.getContentPane().add(btnNewButton_3);
 		
 		JButton btnNewButton_4 = new JButton("5");
-		btnNewButton_4.setBounds(1190, 62, 46, 23);
+		btnNewButton_4.setBounds(1190, 96, 46, 23);
 		framePlancia.getContentPane().add(btnNewButton_4);
 		
 		JButton btnNewButton_5 = new JButton("6");
-		btnNewButton_5.setBounds(1258, 62, 46, 23);
+		btnNewButton_5.setBounds(1258, 96, 46, 23);
 		framePlancia.getContentPane().add(btnNewButton_5);
 		
 		JButton btnNewButton_6 = new JButton("Lancia");
-		btnNewButton_6.setBounds(977, 107, 114, 23);
+		btnNewButton_6.setBounds(977, 140, 114, 23);
 		framePlancia.getContentPane().add(btnNewButton_6);
 		
 		JButton btnNewButton_7 = new JButton("Conferma");
-		btnNewButton_7.setBounds(1116, 107, 120, 23);
+		btnNewButton_7.setBounds(1116, 140, 120, 23);
 		framePlancia.getContentPane().add(btnNewButton_7);
 		
 		JLabel lblDadi = new JLabel("Dadi");
