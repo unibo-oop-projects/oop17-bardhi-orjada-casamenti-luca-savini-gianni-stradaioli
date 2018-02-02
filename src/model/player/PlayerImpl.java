@@ -13,7 +13,7 @@ public class PlayerImpl implements Player{
 	public int level;
 	private boolean isKing; // flag to know if the player is the King
 	private List<Card> playerCards; // player's cards
-	private List<Dice> dices = new ArrayList<>(6);
+	private static List<Dice> dices = new ArrayList<>(6);
 	
 
 	// complete costructor, with all fields
