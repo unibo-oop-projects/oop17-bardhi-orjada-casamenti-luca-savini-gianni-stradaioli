@@ -1,4 +1,6 @@
-package model;
+package model.deck;
+
+import model.player.Player;
 
 public class SimpleEffect implements Effect {
 

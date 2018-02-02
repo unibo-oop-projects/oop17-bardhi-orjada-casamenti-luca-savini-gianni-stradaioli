@@ -1,4 +1,4 @@
-package model;
+package model.dice;
 
 public class Dice {
 	private int number;

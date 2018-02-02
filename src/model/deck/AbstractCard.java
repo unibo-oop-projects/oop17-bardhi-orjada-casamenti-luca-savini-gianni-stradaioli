@@ -1,4 +1,4 @@
-package model;
+package model.deck;
 
 public abstract class AbstractCard implements Card{
 	protected final int ID;

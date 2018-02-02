@@ -1,7 +1,10 @@
-package model;
+package model.player;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import model.deck.Card;
+import model.dice.Dice;
 
 public class PlayerImpl implements Player{
 	private final String name;
