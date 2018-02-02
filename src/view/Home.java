@@ -19,7 +19,9 @@ import javax.swing.JPanel;
 
 public class Home extends JPanel{
 
-	private JFrame frame;
+	public JFrame frameHome;
+	public final JButton btnStart = new JButton("Start");
+	public boolean avviato = false;
 	
 	/**
 	 * Launch the application.
@@ -29,7 +31,7 @@ public class Home extends JPanel{
 			public void run() {
 				try {
 					Home window = new Home();
-					window.frame.setVisible(true);
+					window.frameHome.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -42,24 +44,25 @@ public class Home extends JPanel{
 	}
 	
 	private void initialize() {
-		frame = new JFrame();
+		frameHome = new JFrame();
 		
 		GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
 		Rectangle r = env.getMaximumWindowBounds();
-		frame.setBounds(0,0,720,720);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.getContentPane().setLayout(null);
+		frameHome.setBounds(0,0,720,720);
+		frameHome.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frameHome.getContentPane().setLayout(null);
 		
-		JButton btnStart = new JButton("Start");
+		
 		btnStart.setBounds(280, 320, 111, 23);
-		frame.getContentPane().add(btnStart);
+		frameHome.getContentPane().add(btnStart);
 		
 		JLabel lblNewLabel = new JLabel("");
 		lblNewLabel.setBounds(0, 0, 720, 720);
 		lblNewLabel.setIcon(new ImageIcon(Home.class.getResource("/res/start-jpg-iloveimg-resized.jpg")));
-		frame.getContentPane().add(lblNewLabel);
+		frameHome.getContentPane().add(lblNewLabel);
 		
 		btnStart.addActionListener(e ->{
+			if(avviato == false) {
 			EventQueue.invokeLater(new Runnable() {
 				public void run() {
 					try {
@@ -70,9 +73,11 @@ public class Home extends JPanel{
 					}
 				}
 			});
-			btnStart.setEnabled(false);
-			//frame.dispose();
+			frameHome.dispose();
+			avviato = true;
+			}
 		});
+		
 	}
 	
 	
