@@ -70,6 +70,8 @@ public class Home extends JPanel{
 					}
 				}
 			});
+			btnStart.setEnabled(false);
+			//frame.dispose();
 		});
 	}
 	
