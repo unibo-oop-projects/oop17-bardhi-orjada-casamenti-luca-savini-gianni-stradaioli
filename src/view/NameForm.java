@@ -12,6 +12,7 @@ import javax.swing.WindowConstants;
 import view.TestForm.WindowEventHandler;
 
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 
 public class NameForm extends Home{
 	
@@ -36,6 +37,10 @@ public class NameForm extends Home{
 	private JTextField textName2;
 	private JTextField textName3;
 	private JTextField textName4;
+	private JComboBox<String> comboMostro1;
+	private JComboBox<String> comboMostro2;
+	private JComboBox<String> comboMostro3;
+	private JComboBox<String> comboMostro4;
 
 	/**
 	 * Launch the application.
@@ -70,29 +75,42 @@ public class NameForm extends Home{
 		frameName.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		frameName.getContentPane().setLayout(null);
 		
-		JLabel lblInserisciINomi = new JLabel("Inserisci i nomi dei giocatori");
-		lblInserisciINomi.setBounds(12, 12, 207, 15);
+		JLabel lblInserisciINomi = new JLabel("Inserisci i nomi dei giocatori e seleziona il personaggio");
+		lblInserisciINomi.setBounds(20, 20, 387, 15);
 		frameName.getContentPane().add(lblInserisciINomi);
 		
 		textName1 = new JTextField();
-		textName1.setBounds(126, 61, 304, 19);
+		textName1.setBounds(126, 61, 204, 19);
 		frameName.getContentPane().add(textName1);
 		textName1.setColumns(10);
+		comboMostro1 = new JComboBox<>();
+		comboMostro1.setBounds(330, 61, 100, 19);
+		frameName.getContentPane().add(comboMostro1);
+		
 		
 		textName2 = new JTextField();
-		textName2.setBounds(126, 92, 304, 19);
+		textName2.setBounds(126, 92, 204, 19);
 		frameName.getContentPane().add(textName2);
 		textName2.setColumns(10);
+		comboMostro2 = new JComboBox<>();
+		comboMostro2.setBounds(330, 92, 100, 19);
+		frameName.getContentPane().add(comboMostro2);
 		
 		textName3 = new JTextField();
-		textName3.setBounds(126, 123, 304, 19);
+		textName3.setBounds(126, 123, 204, 19);
 		frameName.getContentPane().add(textName3);
 		textName3.setColumns(10);
+		comboMostro3 = new JComboBox<>();
+		comboMostro3.setBounds(330, 123, 100, 19);
+		frameName.getContentPane().add(comboMostro3);
 		
 		textName4 = new JTextField();
-		textName4.setBounds(126, 154, 304, 19);
+		textName4.setBounds(126, 154, 204, 19);
 		frameName.getContentPane().add(textName4);
 		textName4.setColumns(10);
+		comboMostro4 = new JComboBox<>();
+		comboMostro4.setBounds(330, 154, 100, 19);
+		frameName.getContentPane().add(comboMostro4);
 		
 		JLabel lblName1 = new JLabel("Giocatore 1:");
 		lblName1.setBounds(12, 63, 96, 15);
