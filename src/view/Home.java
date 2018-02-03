@@ -1,16 +1,6 @@
 package view;
 
 import java.awt.EventQueue;
-import java.awt.Graphics;
-import java.awt.GraphicsEnvironment;
-import java.awt.Image;
-import java.awt.Rectangle;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-
-import javax.imageio.ImageIO;
-import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -46,8 +36,6 @@ public class Home extends JPanel{
 	private void initialize() {
 		frameHome = new JFrame();
 		
-		GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
-		Rectangle r = env.getMaximumWindowBounds();
 		frameHome.setBounds(0,0,720,720);
 		frameHome.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frameHome.getContentPane().setLayout(null);
@@ -56,10 +44,10 @@ public class Home extends JPanel{
 		btnStart.setBounds(280, 320, 111, 23);
 		frameHome.getContentPane().add(btnStart);
 		
-		JLabel lblNewLabel = new JLabel("");
-		lblNewLabel.setBounds(0, 0, 720, 720);
-		lblNewLabel.setIcon(new ImageIcon(Home.class.getResource("/res/start-jpg-iloveimg-resized.jpg")));
-		frameHome.getContentPane().add(lblNewLabel);
+		JLabel lblSfondo = new JLabel("");
+		lblSfondo.setBounds(0, 0, 720, 720);
+		lblSfondo.setIcon(new ImageIcon(Home.class.getResource("/res/start-jpg-iloveimg-resized.jpg")));
+		frameHome.getContentPane().add(lblSfondo);
 		
 		btnStart.addActionListener(e ->{
 			if(avviato == false) {

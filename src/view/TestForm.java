@@ -9,8 +9,6 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JComboBox;
 import javax.swing.JButton;
-import javax.swing.JSpinner;
-import javax.swing.SpinnerNumberModel;
 
 
 
@@ -77,7 +75,7 @@ public class TestForm extends Home{
 		lblPlayer.setBounds(46, 63, 243, 15);
 		frame.getContentPane().add(lblPlayer);
 		
-		JComboBox comboPlayer = new JComboBox();
+		JComboBox<String> comboPlayer = new JComboBox<>();
 		comboPlayer.setBounds(354, 58, 50, 24);
 		comboPlayer.addItem("2");
 		comboPlayer.addItem("3");
@@ -88,7 +86,7 @@ public class TestForm extends Home{
 		lblPoint.setBounds(46, 99, 290, 15);
 		frame.getContentPane().add(lblPoint);
 		
-		JComboBox comboPoint = new JComboBox();
+		JComboBox<String> comboPoint = new JComboBox<>();
 		comboPoint.setBounds(354, 94, 50, 24);
 		comboPoint.addItem("10");
 		comboPoint.addItem("15");
@@ -116,7 +114,7 @@ public class TestForm extends Home{
 		lblCash.setBounds(46, 165, 218, 15);
 		frame.getContentPane().add(lblCash);
 		
-		JComboBox comboCash = new JComboBox();
+		JComboBox<String> comboCash = new JComboBox<>();
 		comboCash.setBounds(354, 160, 50, 24);
 		frame.getContentPane().add(comboCash);
 		comboCash.addItem("0");
@@ -131,7 +129,7 @@ public class TestForm extends Home{
 		comboCash.addItem("9");
 		comboCash.addItem("10");
 		
-		JComboBox comboLife = new JComboBox();
+		JComboBox<String> comboLife = new JComboBox<>();
 		comboLife.setBounds(354, 127, 50, 24);
 		frame.getContentPane().add(comboLife);
 		comboLife.addItem("10");
