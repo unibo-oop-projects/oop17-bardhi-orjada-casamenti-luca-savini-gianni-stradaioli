@@ -10,8 +10,6 @@ import javax.swing.JLabel;
 import javax.swing.JComboBox;
 import javax.swing.JButton;
 
-
-
 public class TestForm extends Home{
 
 	class WindowEventHandler extends WindowAdapter {
@@ -74,25 +72,25 @@ public class TestForm extends Home{
 		JLabel lblPlayer = new JLabel("Seleziona il numero di giocatori: ");
 		lblPlayer.setBounds(46, 63, 243, 15);
 		frame.getContentPane().add(lblPlayer);
-		
-		JComboBox<String> comboPlayer = new JComboBox<>();
+	
+		JComboBox<Integer> comboPlayer = new JComboBox<>();
 		comboPlayer.setBounds(354, 58, 50, 24);
-		comboPlayer.addItem("2");
-		comboPlayer.addItem("3");
-		comboPlayer.addItem("4");
+		comboPlayer.addItem(2);
+		comboPlayer.addItem(3);
+		comboPlayer.addItem(4);
 		frame.getContentPane().add(comboPlayer);
 		
 		JLabel lblPoint = new JLabel("Seleziona il punteggio da raggiungere: ");
 		lblPoint.setBounds(46, 99, 290, 15);
 		frame.getContentPane().add(lblPoint);
 		
-		JComboBox<String> comboPoint = new JComboBox<>();
+		JComboBox<Integer> comboPoint = new JComboBox<>();
 		comboPoint.setBounds(354, 94, 50, 24);
-		comboPoint.addItem("10");
-		comboPoint.addItem("15");
-		comboPoint.addItem("20");
-		comboPoint.addItem("25");
-		comboPoint.addItem("30");
+		comboPoint.addItem(10);
+		comboPoint.addItem(15);
+		comboPoint.addItem(20);
+		comboPoint.addItem(25);
+		comboPoint.addItem(30);
 		frame.getContentPane().add(comboPoint);
 		
 		JButton btnAvanti = new JButton("Avanti");
@@ -114,27 +112,27 @@ public class TestForm extends Home{
 		lblCash.setBounds(46, 165, 218, 15);
 		frame.getContentPane().add(lblCash);
 		
-		JComboBox<String> comboCash = new JComboBox<>();
+		JComboBox<Integer> comboCash = new JComboBox<>();
 		comboCash.setBounds(354, 160, 50, 24);
 		frame.getContentPane().add(comboCash);
-		comboCash.addItem("0");
-		comboCash.addItem("1");
-		comboCash.addItem("2");
-		comboCash.addItem("3");
-		comboCash.addItem("4");
-		comboCash.addItem("5");
-		comboCash.addItem("6");
-		comboCash.addItem("7");
-		comboCash.addItem("8");
-		comboCash.addItem("9");
-		comboCash.addItem("10");
+		comboCash.addItem(0);
+		comboCash.addItem(1);
+		comboCash.addItem(2);
+		comboCash.addItem(3);
+		comboCash.addItem(4);
+		comboCash.addItem(5);
+		comboCash.addItem(6);
+		comboCash.addItem(7);
+		comboCash.addItem(8);
+		comboCash.addItem(9);
+		comboCash.addItem(10);
 		
-		JComboBox<String> comboLife = new JComboBox<>();
+		JComboBox<Integer> comboLife = new JComboBox<>();
 		comboLife.setBounds(354, 127, 50, 24);
 		frame.getContentPane().add(comboLife);
-		comboLife.addItem("10");
-		comboLife.addItem("15");
-		comboLife.addItem("20");
+		comboLife.addItem(10);
+		comboLife.addItem(15);
+		comboLife.addItem(20);
 		
 		btnAvanti.addActionListener(e ->{
 			EventQueue.invokeLater(new Runnable() {
