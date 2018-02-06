@@ -13,22 +13,6 @@ public class Home extends JPanel{
 	public final JButton btnStart = new JButton("Start");
 	public boolean avviato = false;
 	
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					Home window = new Home();
-					window.frameHome.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
-	
 	public Home() {
 		initialize();
 	}
