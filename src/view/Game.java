@@ -136,13 +136,15 @@ public class Game {
 		//pannello log
 		JTextPane textLog = new JTextPane();
 		textLog.setBounds(977, 185, 327, 474);
+		textLog.setText("Che la battaglia per Forlì abbia inizio!" + "\n");
 		framePlancia.getContentPane().add(textLog);
 		//pannello log
 		
 		//giocatore 1
 		JLabel lblNome1 = new JLabel(nome1);
-		lblNome1.setBounds(32, 37, 46, 14);
+		lblNome1.setBounds(32, 37, 60, 14);
 		framePlancia.getContentPane().add(lblNome1);
+		textLog.setText(textLog.getText() + nome1 + " Pronto!\n");
 		
 		JLabel lblSoldi1 = new JLabel(soldi.toString());
 		lblSoldi1.setBounds(151, 37, 46, 14);
@@ -198,8 +200,9 @@ public class Game {
 		
 		//giocatore 2
 		JLabel lblNome2 = new JLabel(nome2);
-		lblNome2.setBounds(469, 37, 46, 14);
+		lblNome2.setBounds(469, 37, 60, 14);
 		framePlancia.getContentPane().add(lblNome2);
+		textLog.setText(textLog.getText() + nome2 + " Pronto!\n");
 		
 		JLabel lblSoldi2 = new JLabel(soldi.toString());
 		lblSoldi2.setBounds(586, 37, 46, 14);
@@ -255,8 +258,9 @@ public class Game {
 		if(numero>2) {
 		// giocatore 3
 		JLabel lblNome3 = new JLabel(nome3);
-		lblNome3.setBounds(32, 371, 46, 14);
+		lblNome3.setBounds(32, 371, 60, 14);
 		framePlancia.getContentPane().add(lblNome3);
+		textLog.setText(textLog.getText() + nome3 + " Pronto!\n");
 		
 		JLabel lblSoldi3 = new JLabel(soldi.toString());
 		lblSoldi3.setBounds(151, 371, 46, 14);
@@ -313,8 +317,9 @@ public class Game {
 		if(numero>3) {
 		//giocatore 4
 		JLabel lblNome4 = new JLabel(nome4);
-		lblNome4.setBounds(469, 371, 46, 14);
+		lblNome4.setBounds(469, 371, 60, 14);
 		framePlancia.getContentPane().add(lblNome4);
+		textLog.setText(textLog.getText() + nome4 + " Pronto!\n");
 		
 		JLabel lblSoldi4 = new JLabel(soldi.toString());
 		lblSoldi4.setBounds(586, 371, 46, 14);
