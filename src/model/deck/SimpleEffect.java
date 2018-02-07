@@ -21,7 +21,18 @@ public enum SimpleEffect implements Effect {
 	
 	@Override
 	public void active(Player player, List<Player> other) {
-		
+		switch (this.t) {
+		case ALL:
+			f.accept(player);
+			other.forEach(p -> f.accept(p));
+			break;
+		case ME:
+			f.accept(player);
+			break;
+		case OTHER:
+			other.forEach(p -> f.accept(p));
+			break;
+		}
 	}
 
 }
