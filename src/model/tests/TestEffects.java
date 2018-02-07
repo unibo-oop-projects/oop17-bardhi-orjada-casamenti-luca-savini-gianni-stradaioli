@@ -43,4 +43,42 @@ public class TestEffects {
 		assertEquals(p2.getLife(), 7);//Gli altri rimangono inviariati
 		assertEquals(p3.getLife(), 3);
 	}
+	
+	@org.junit.Test
+	public void testPointsEffect(){
+		Player p1 = new PlayerImpl("Gianni", 10, 0);
+		Player p2 = new PlayerImpl("Nico", 10, 0);
+		Player p3 = new PlayerImpl("Dada", 10, 0);
+
+		SimpleEffect.INCREASE_POINT_MEDIUM_ME.active(p2, Arrays.asList(p1, p3));
+		
+		assertEquals(p2.getPoints(),3); //p2 incrementa i suoi punti
+		assertEquals(p3.getPoints(), 0);//gli altri no
+		assertEquals(p1.getPoints(), 0);
+		
+		SimpleEffect.INCREASE_POINT_SMALL_ME.active(p3, Arrays.asList(p1, p2));
+		
+		assertEquals(p3.getPoints(),2); //p3 incrementa i suoi punti
+		assertEquals(p2.getPoints(), 3);//gli altri no
+		assertEquals(p1.getPoints(), 0);
+		
+		SimpleEffect.INCREASE_POINT_SMALL_ME.active(p3, Arrays.asList(p1, p2));
+		SimpleEffect.DECREASE_POINT_SMALL_OTHER.active(p3, Arrays.asList(p1, p2));
+		
+		assertEquals(p3.getPoints(),4); //p3 incrementa i suoi punti
+		assertEquals(p2.getPoints(), 1);//gli altri no
+		assertEquals(p1.getPoints(), 0);
+		
+		SimpleEffect.DECREASE_POINT_MAX_ALL.active(p1, Arrays.asList(p2, p3));
+		//In teoria non p1 non perde punti in quanto non ne ha, e gli altri si fermano a 0.
+		assertEquals(p3.getPoints(),0); //p3 incrementa i suoi punti
+		assertEquals(p2.getPoints(), 0);//gli altri no
+		assertEquals(p1.getPoints(), 0);
+		//Gli altri parametri non vengono toccati..
+		assertEquals(p1.getLife(),10);
+		assertEquals(p2.getLife(),10);
+		assertEquals(p3.getLife(),10);
+	}
+	
+	
 }
