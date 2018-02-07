@@ -1,17 +1,15 @@
 package view;
 
-import java.awt.EventQueue;
 import java.awt.GraphicsEnvironment;
 import java.awt.Rectangle;
+import java.util.Random;
 
-import javax.swing.JFrame;
-import java.awt.GridBagLayout;
-import javax.swing.BoxLayout;
-import javax.swing.JLabel;
-import javax.swing.JButton;
-import javax.swing.JTextPane;
-import javax.swing.JComboBox;
 import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JTextPane;
 
 public class Game {
 
@@ -28,6 +26,8 @@ public class Game {
 	private String icona2;
 	private String icona3;
 	private String icona4;
+	JButton btnK4;
+	JButton btnK3;
 	
 	/**
 	 * Create the application.
@@ -140,6 +140,11 @@ public class Game {
 		framePlancia.getContentPane().add(textLog);
 		//pannello log
 		
+		//random scelta del king
+		Random k = new Random();
+		int vec = k.nextInt(numero);
+		//random scelta del king
+		
 		//giocatore 1
 		JLabel lblNome1 = new JLabel(nome1);
 		lblNome1.setBounds(32, 37, 60, 14);
@@ -158,8 +163,7 @@ public class Game {
 		lblPunti1.setBounds(87, 78, 25, 14);
 		framePlancia.getContentPane().add(lblPunti1);
 		
-		JButton btnK1 = new JButton("K");
-		btnK1.setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
+		JButton btnK1 = new JButton("");
 		btnK1.setBounds(23, 107, 89, 89);
 		framePlancia.getContentPane().add(btnK1);
 		
@@ -274,7 +278,7 @@ public class Game {
 		lblPunti3.setBounds(96, 411, 25, 14);
 		framePlancia.getContentPane().add(lblPunti3);
 		
-		JButton btnK3 = new JButton("");
+		btnK3 = new JButton("");
 		btnK3.setBounds(32, 440, 89, 89);
 		framePlancia.getContentPane().add(btnK3);
 		
@@ -333,7 +337,7 @@ public class Game {
 		lblPunti4.setBounds(533, 411, 25, 14);
 		framePlancia.getContentPane().add(lblPunti4);
 		
-		JButton btnK4 = new JButton("");
+		btnK4 = new JButton("");
 		btnK4.setBounds(469, 440, 89, 89);
 		framePlancia.getContentPane().add(btnK4);
 		
@@ -373,17 +377,35 @@ public class Game {
 		//giocatore 4
 		}
 		
+		if(vec == 0) {
+			btnK1.setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
+		}else if(vec == 1) {
+			btnK2.setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
+		}else if(vec == 2) {
+			btnK3.setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
+		}else if(vec == 3) {
+			btnK4.setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
+		}
+		System.out.println(k);
+		System.out.println(vec);
 		//carte
-		JButton btnCarta1 = new JButton("Carta 1");
+		JButton btnCarta1 = new JButton("");
 		btnCarta1.setBounds(830, 182, 89, 128);
+		0btnCarta1.setEnabled(false);
+		btnCarta1.setIcon(new ImageIcon(Game.class.getResource("/res/img031.png")));
 		framePlancia.getContentPane().add(btnCarta1);
 		
-		JButton btnCarta2 = new JButton("Carta 2");
+		JButton btnCarta2 = new JButton("");
 		btnCarta2.setBounds(830, 337, 89, 128);
+		btnCarta2.setEnabled(false);
+		btnCarta2.setIcon(new ImageIcon(Game.class.getResource("/res/img032.png")));
 		framePlancia.getContentPane().add(btnCarta2);
 		
-		JButton btnCarta3 = new JButton("Carta 3");
+		JButton btnCarta3 = new JButton("");
 		btnCarta3.setBounds(830, 493, 89, 128);
+		btnCarta3.setEnabled(false);
+		btnCarta3.setIcon(new ImageIcon(Game.class.getResource("/res/img040.png")));
+		btnCarta3.setToolTipText("Carta 3");
 		framePlancia.getContentPane().add(btnCarta3);	
 		//carte
 	}
