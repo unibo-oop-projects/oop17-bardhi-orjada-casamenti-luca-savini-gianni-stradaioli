@@ -80,5 +80,42 @@ public class TestEffects {
 		assertEquals(p3.getLife(),10);
 	}
 	
-	
+	@org.junit.Test
+	public void testMoneyEffect(){
+		Player p1 = new PlayerImpl("Gianni", 10, 0);
+		Player p2 = new PlayerImpl("Nico", 10, 0);
+		Player p3 = new PlayerImpl("Dada", 10, 0);
+
+		SimpleEffect.INCREASE_MONEY_MEDIUM_ME.active(p1, Arrays.asList(p2, p3));
+		
+		assertEquals(p1.getMoney(), 3);//p1 guadagna tre soldi
+		assertEquals(p2.getMoney(), 0);
+		assertEquals(p3.getMoney(), 0);
+		
+		SimpleEffect.INCREASE_MONEY_MEDIUM_ME.active(p2, Arrays.asList(p3, p1));
+		
+		assertEquals(p1.getMoney(), 3);
+		assertEquals(p2.getMoney(), 3);//p2 guadagna tre soldi
+		assertEquals(p3.getMoney(), 0);
+		
+		SimpleEffect.INCREASE_MONEY_SMALL_ME.active(p3, Arrays.asList(p2, p1));
+		
+		assertEquals(p1.getMoney(), 3);
+		assertEquals(p2.getMoney(), 3);
+		assertEquals(p3.getMoney(), 2);//p1 guadagna due soldi
+		
+		SimpleEffect.INCREASE_MONEY_MEDIUM_ME.active(p1, Arrays.asList(p3, p1));
+		SimpleEffect.DECREASE_MONEY_SMALL_OTHER.active(p1, Arrays.asList(p3, p1));
+		
+		assertEquals(p1.getMoney(), 6);//p1 guadagna 3 soldi
+		assertEquals(p2.getMoney(), 1);//p2 rimane un soldo
+		assertEquals(p3.getMoney(), 0);//p3 rimane al verde
+		
+		SimpleEffect.DECREASE_MONEY_SMALL_ALL.active(p2, Arrays.asList(p3, p1));
+		
+		assertEquals(p1.getMoney(), 1);//p1 rimane un soldo
+		assertEquals(p2.getMoney(), 0);//gli altri rimangono al verde
+		assertEquals(p3.getMoney(), 0);
+		
+	}
 }
