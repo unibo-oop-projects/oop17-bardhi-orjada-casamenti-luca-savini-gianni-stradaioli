@@ -72,8 +72,7 @@ public class PlayerImpl implements Player {
 
 	@Override
 	public void loseMoney(int money) {
-
-		this.money -= money;
+		this.money = this.money- money < 0 ? 0 : this.money - money;
 	}
 
 	@Override
@@ -84,8 +83,7 @@ public class PlayerImpl implements Player {
 
 	@Override
 	public void takeDamage(int damage) {
-
-		this.life -= damage;
+		this.life = this.life - damage < 0 ? 0: this.life - damage;
 	}
 
 	@Override
@@ -97,7 +95,7 @@ public class PlayerImpl implements Player {
 	@Override
 	public void decreasePoints(int points) {
 
-		this.level -= points;
+		this.level = this.level - points < 0 ? 0 : this.level - points;
 	}
 
 	@Override
