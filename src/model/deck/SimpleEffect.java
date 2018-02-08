@@ -9,17 +9,34 @@ public enum SimpleEffect implements Effect {
 	
 
 	REFULL_LIFE_MEDIUM_ME(Target.ME, p -> p.rechargeLife(MEDIUM)),
+	REFULL_LIFE_HIGH_ME(Target.ME, p -> p.rechargeLife(HIGH)),
+	REFULL_LIFE_SMALL_ME(Target.ME, p -> p.rechargeLife(SMALL)),
+	
+	TAKE_DEMAGE_SMALL_OTHER(Target.OTHER, p -> p.takeDamage(SMALL)),
+	TAKE_DEMAGE_MEDIUM_OTHER(Target.OTHER, p -> p.takeDamage(MEDIUM)),
 	TAKE_DEMAGE_HIGH_OTHER(Target.OTHER, p -> p.takeDamage(HIGH)),
 	TAKE_DEMAGE_MEDIUM_ALL(Target.ALL, p -> p.takeDamage(MEDIUM)),
-	REFULL_LIFE_SMALL_ME(Target.ME, p -> p.rechargeLife(SMALL)),
+	
+	
 	INCREASE_POINT_SMALL_ME(Target.ME, p -> p.increasePoints(SMALL)),
 	INCREASE_POINT_MEDIUM_ME(Target.ME, p-> p.increasePoints(MEDIUM)),
+	INCREASE_POINT_HIGH_ME(Target.ME, p -> p.increasePoints(HIGH)),
 	DECREASE_POINT_MAX_ALL(Target.ALL, p -> p.decreasePoints(MAX)),
 	DECREASE_POINT_SMALL_OTHER(Target.OTHER, p -> p.decreasePoints(SMALL)),
+	
 	INCREASE_MONEY_MEDIUM_ME(Target.ME, p -> p.earnMoney(MEDIUM)),
 	INCREASE_MONEY_SMALL_ME(Target.ME, p ->  p.earnMoney(SMALL)),
 	DECREASE_MONEY_SMALL_OTHER(Target.OTHER, p ->  p.loseMoney(SMALL)),
 	DECREASE_MONEY_SMALL_ALL(Target.ALL, p ->  p.loseMoney(SMALL));
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	private Target t;
 	private Consumer<Player> f;
