@@ -391,7 +391,7 @@ public class Game {
 		//carte
 		JButton btnCarta1 = new JButton("");
 		btnCarta1.setBounds(830, 182, 89, 128);
-		0btnCarta1.setEnabled(false);
+		btnCarta1.setEnabled(false);
 		btnCarta1.setIcon(new ImageIcon(Game.class.getResource("/res/img031.png")));
 		framePlancia.getContentPane().add(btnCarta1);
 		
