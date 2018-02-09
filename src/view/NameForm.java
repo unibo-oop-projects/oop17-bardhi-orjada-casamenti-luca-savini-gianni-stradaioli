@@ -4,6 +4,8 @@ import java.awt.EventQueue;
 import controller.Turn;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -50,6 +52,7 @@ public class NameForm extends Home{
 	private String icona2;
 	private String icona3;
 	private String icona4;
+	private ArrayList<String> names = new ArrayList<>();
 
 	public static void setNPlayer(int n) {
 		nPlayer = n;
@@ -157,18 +160,26 @@ public class NameForm extends Home{
 		frameName.getContentPane().add(btnIndietro);
 		
 		btnStart.addActionListener(e ->{
+			//qui il controller deve creare i giocatori prima di avviare la plancia
+			//ArrayList<String> names = Arrays.asList(textName1.getText(),textName2.getText(),textName3.getText(),textName4.getText());
 			EventQueue.invokeLater(new Runnable() {
 				public void run() {
 					try {
 						if(nPlayer == 4) {
+							names.addAll(Arrays.asList(textName1.getText(),textName2.getText(),textName3.getText(),textName4.getText()));
+							Turn.createPlayers(names,Life,Cash);
 							Game window = new Game(textName1.getText(),textName2.getText(),textName3.getText(),textName4.getText(), Life, Point, Cash, nPlayer, (String)comboMostro1.getSelectedItem(),(String)comboMostro2.getSelectedItem(),(String)comboMostro3.getSelectedItem(),(String)comboMostro4.getSelectedItem());
 							window.framePlancia.setVisible(true);
 						} 
 						if(nPlayer == 3) {
+							names.addAll(Arrays.asList(textName1.getText(),textName2.getText(),textName3.getText()));
+							Turn.createPlayers(names,Life,Cash);
 							Game window = new Game(textName1.getText(),textName2.getText(),textName3.getText(),"" , Life, Point, Cash, nPlayer,(String)comboMostro1.getSelectedItem(),(String)comboMostro2.getSelectedItem(),(String)comboMostro3.getSelectedItem(),"");
 							window.framePlancia.setVisible(true);
 						}
 						if(nPlayer == 2) {
+							names.addAll(Arrays.asList(textName1.getText(),textName2.getText()));
+							Turn.createPlayers(names,Life,Cash);
 							Game window = new Game(textName1.getText(),textName2.getText(),"","", Life, Point, Cash, nPlayer,(String)comboMostro1.getSelectedItem(),(String)comboMostro2.getSelectedItem(),"","");
 							window.framePlancia.setVisible(true);
 						}

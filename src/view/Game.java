@@ -11,6 +11,8 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JTextPane;
 
+import controller.Turn;
+
 public class Game {
 
 	JFrame framePlancia;
@@ -57,6 +59,8 @@ public class Game {
 	 * Initialize the contents of the frame.
 	 */
 	private void initialize() {
+		Turn.setMaxLife(vita); //setto nel turno il valore massimo della vita
+		
 		framePlancia = new JFrame();
 		GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
 		Rectangle r = env.getMaximumWindowBounds();
