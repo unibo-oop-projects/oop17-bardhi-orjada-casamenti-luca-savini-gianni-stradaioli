@@ -72,5 +72,20 @@ public class TestIstantCards {
 		assertEquals(p2.getPoints(), 0);
 		assertEquals(p3.getLife(), 9);
 		assertEquals(p4.getPoints(), 0);
+		
+		
+		
 	}
+	
+	@org.junit.Test
+	public void EffectsNameTest() {
+		Card c1 = new IstantCard("Birra e spada",7, Arrays.asList(TU_GUADAGNI_1_PUNTO_VITA,GLI_ALTRI_MOSTRI_PERDONO_2_PUNTI_VITA, TU_GUADAGNI_5_SOLDI));
+		Card c2 = new IstantCard("Birra",1, Arrays.asList(TU_GUADAGNI_1_PUNTO_VITA));
+		Card c3 = new IstantCard("Birra doppio leader",3, Arrays.asList(TU_GUADAGNI_1_PUNTO_VITA,DECREASE_POINTS_SMALL_OTHER));
+
+		assertEquals(c1.getName(),"Birra e spada");
+		assertEquals(TU_GUADAGNI_1_PUNTO_VITA.toString(),"Tu guadagni 1 punto vita");
+		
+	}
+	
 }
