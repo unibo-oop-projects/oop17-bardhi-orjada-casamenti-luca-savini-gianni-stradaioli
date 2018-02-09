@@ -58,7 +58,7 @@ public interface Player {
      * Decrease the player's life points.
      * @param damage
      */
-    public void takeDamage(int damage);
+    public void takeDamages(int damage);
 
     /**
      * Increases the player's life points.
