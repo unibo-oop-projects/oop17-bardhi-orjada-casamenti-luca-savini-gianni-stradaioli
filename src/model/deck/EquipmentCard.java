@@ -1,5 +1,7 @@
 package model.deck;
 
+import model.player.Player;
+
 public class EquipmentCard extends AbstractCard {
 
 	public EquipmentCard(int iD, String name, int price, int value) {
@@ -8,7 +10,7 @@ public class EquipmentCard extends AbstractCard {
 	}
 
 	@Override
-	public void activeCard() {
+	public void activeCard(Player player, List<Player> players) {
 		// TODO Auto-generated method stub
 
 	}

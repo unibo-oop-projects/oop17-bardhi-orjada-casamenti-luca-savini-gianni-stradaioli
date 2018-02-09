@@ -9,6 +9,8 @@ import model.player.Player;
 import model.player.PlayerImpl;
 import static model.deck.SimpleEffect.*;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 public class TestIstantCards {
 
@@ -26,6 +28,10 @@ public class TestIstantCards {
 		assertEquals(c1.getPrice(),7);
 		assertEquals(c2.getPrice(),1);
 		assertEquals(c3.getPrice(),3);
+		
+		assertTrue(c1.isSingleUse());
+		assertTrue(c2.isSingleUse());
+		assertTrue(c3.isSingleUse());
 		
 		assertEquals(p1.getLife(),10);
 		assertEquals(p2.getLife(),10);
