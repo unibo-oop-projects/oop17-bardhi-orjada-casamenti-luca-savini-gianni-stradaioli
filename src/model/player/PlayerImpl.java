@@ -14,6 +14,7 @@ public class PlayerImpl implements Player {
 	private boolean isKing; // flag to know if the player is the King
 	private List<Card> playerCards; // player's cards
 	private static List<Dice> dices = new ArrayList<>(6);
+	private static int MAX_LIFE;
 
 	// complete costructor, with all fields
 	public PlayerImpl(String name, int life, int money) {
@@ -25,6 +26,7 @@ public class PlayerImpl implements Player {
 		for (int i = 0; i < 6; i++) {
 			dices.add(new Dice());
 		}
+		MAX_LIFE = life;
 	}
 
 	@Override
@@ -77,7 +79,6 @@ public class PlayerImpl implements Player {
 
 	@Override
 	public void earnMoney(int money) {
-
 		loseMoney(-money);
 	}
 
@@ -89,7 +90,8 @@ public class PlayerImpl implements Player {
 	@Override
 	public void rechargeLife(int life) {
 
-		this.life += life;
+		//controllo se supero il valore massimo di vita, in quel caso la vita = MAX
+		this.life = this.life + life > MAX_LIFE ? MAX_LIFE : this.life + life;
 	}
 
 	@Override
@@ -119,11 +121,11 @@ public class PlayerImpl implements Player {
 	@Override
 	public void changeRule() {
 		this.isKing = !isKing;
-		// if(isKing) {
-		// isKing = false;
-		// }else {
-		// isKing = true;
-		// }
+	}
+
+	@Override
+	public boolean isAlive() {
+		return this.life != 0;
 	}
 
 }

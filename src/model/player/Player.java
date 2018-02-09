@@ -100,7 +100,10 @@ public interface Player {
      */
     public void pickCard(Card card);
 
-
+    /**
+     * This method return if player is alive or dead
+     */
+    public boolean isAlive();
 
 	
 
