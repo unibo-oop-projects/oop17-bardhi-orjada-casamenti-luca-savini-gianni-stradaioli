@@ -69,7 +69,7 @@ public class PlayerImpl implements Player {
 
 	@Override
 	public void useCard(int indice) {
-		this.playerCards.get(indice).activeCard();
+		this.playerCards.get(indice).activeCard(null, null);
 	}
 
 	@Override
@@ -83,7 +83,7 @@ public class PlayerImpl implements Player {
 	}
 
 	@Override
-	public void takeDamage(int damage) {
+	public void takeDamages(int damage) {
 		this.life = this.life - damage < 0 ? 0: this.life - damage;
 	}
 
