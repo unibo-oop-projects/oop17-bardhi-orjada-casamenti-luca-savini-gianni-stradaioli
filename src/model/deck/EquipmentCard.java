@@ -1,6 +1,11 @@
 package model.deck;
 
-public class EquipmentCard implements Card {
+public class EquipmentCard extends AbstractCard {
+
+	public EquipmentCard(int iD, String name, int price, int value) {
+		super(iD, name, price, value, false);
+		// TODO Auto-generated constructor stub
+	}
 
 	@Override
 	public void activeCard() {

@@ -1,6 +1,10 @@
 package model.deck;
 
-public class IstantCard implements Card {
+public class IstantCard extends AbstractCard {
+
+	public IstantCard(int iD, String name, int price, int value) {
+		super(iD, name, price, value, true);
+	}
 
 	@Override
 	public void activeCard() {
