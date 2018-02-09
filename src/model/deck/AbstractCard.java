@@ -1,41 +1,37 @@
 package model.deck;
 
+import java.util.List;
+
+import model.player.Player;
+
 public abstract class AbstractCard implements Card{
-	protected final int ID;
 	protected final String name;
 	protected final int price;
-	protected final int value;
 	protected final boolean isSingleUse;
+	protected final List<Effect> effects;
 
-	public AbstractCard(int iD, String name, int price, int value, boolean isSingleUse) {
-		ID = iD;
+	public AbstractCard(String name, int price, List<Effect> effects, boolean isSingleUse) {
 		this.name = name;
 		this.price = price;
-		this.value = value;
+		this.effects = effects;
 		this.isSingleUse = isSingleUse;
 	}
 
-	public int getID() {
-		return ID;
-	}
-
+	@Override
 	public String getName() {
 		return name;
 	}
 
+	@Override
 	public int getPrice() {
 		return this.price;
 	}
-
-	public int getValue() {
-		return value;
-	}
-
+	@Override
 	public boolean isSingleUse() {
 		return isSingleUse;
 	}
 
-	public abstract void activeCard();
+	public abstract void activeCard(Player player, List<Player> players);
 
     public abstract void destroyCard();
 
