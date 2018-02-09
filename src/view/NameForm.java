@@ -167,6 +167,7 @@ public class NameForm extends Home{
 					try {
 						if(nPlayer == 4) {
 							names.addAll(Arrays.asList(textName1.getText(),textName2.getText(),textName3.getText(),textName4.getText()));
+							System.out.println(Life + "    "+ Cash);
 							Turn.createPlayers(names,Life,Cash);
 							Game window = new Game(textName1.getText(),textName2.getText(),textName3.getText(),textName4.getText(), Life, Point, Cash, nPlayer, (String)comboMostro1.getSelectedItem(),(String)comboMostro2.getSelectedItem(),(String)comboMostro3.getSelectedItem(),(String)comboMostro4.getSelectedItem());
 							window.framePlancia.setVisible(true);
