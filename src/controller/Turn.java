@@ -14,7 +14,7 @@ public class Turn extends TestForm{
 	private static int startLife;
 	private int startCash;
 	private int reachPoint;
-	private static ArrayList<Player> players;
+	private static ArrayList<Player> players = new ArrayList<>();
 	
 	public Turn(Integer n, Integer l, Integer c, Integer p) {
 		this.nPlayer = n;
