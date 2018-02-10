@@ -104,7 +104,10 @@ public interface Player {
      * This method return if player is alive or dead
      */
     public boolean isAlive();
-
-	
+    /**
+     * 
+     * @return true if the player is king, false otherwise.
+     */
+    boolean isKing();
 
 }
