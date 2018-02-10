@@ -8,9 +8,9 @@ import model.dice.Dice;
 
 public class PlayerImpl implements Player {
 	private final String name;
-	public int life;
-	public int money;
-	public int level;
+	private int life;
+	private int money;
+	private int level;
 	private boolean isKing; // flag to know if the player is the King
 	private List<Card> playerCards; // player's cards
 	private static List<Dice> dices = new ArrayList<>(6);
