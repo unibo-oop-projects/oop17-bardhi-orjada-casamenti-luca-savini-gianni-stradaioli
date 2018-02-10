@@ -1,12 +1,13 @@
 package model.deck;
 
+import java.util.List;
+
 import model.player.Player;
 
 public class EquipmentCard extends AbstractCard {
 
-	public EquipmentCard(int iD, String name, int price, int value) {
-		super(iD, name, price, value, false);
-		// TODO Auto-generated constructor stub
+	public EquipmentCard(String name, List<Effect> effects, int price) {
+		super(name, price, effects, false);
 	}
 
 	@Override
