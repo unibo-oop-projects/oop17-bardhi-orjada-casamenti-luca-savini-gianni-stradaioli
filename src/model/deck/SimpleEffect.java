@@ -1,6 +1,5 @@
 package model.deck;
 
-import java.awt.image.ReplicateScaleFilter;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -56,24 +55,17 @@ public enum SimpleEffect implements Effect {
 	//EFFETTI SUI SOLDI
 	//tu
 	TU_GUADAGNI_5_SOLDI(Target.ME, p ->  p.earnMoney(MAX));
-	
-	
-	
-	
-	
-	
-	
+    
 	private Target t;
 	private Consumer<Player> f;
-	private String effect;
 	
-	private SimpleEffect(Target t, Consumer<Player> f) {
+	private SimpleEffect(final Target t, final Consumer<Player> f) {
 		this.t = t;
 		this.f = f;
 	}
 	
 	@Override
-	public void active(Player player, List<Player> other) {
+	public void active(final Player player, final List<Player> other) {
 		switch (this.t) {
 		case ALL:
 			f.accept(player);
@@ -85,6 +77,8 @@ public enum SimpleEffect implements Effect {
 		case OTHER:
 			other.forEach(p -> f.accept(p));
 			break;
+		default:
+		    break;
 		}
 	}
 
