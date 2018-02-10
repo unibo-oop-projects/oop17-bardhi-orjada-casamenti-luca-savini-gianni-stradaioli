@@ -128,4 +128,9 @@ public class PlayerImpl implements Player {
 		return this.life != 0;
 	}
 
+	@Override
+	public boolean isKing() {
+		return this.isKing;
+	}
+
 }
