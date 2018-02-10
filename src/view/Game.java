@@ -30,6 +30,15 @@ public class Game {
 	private String icona4;
 	JButton btnK4;
 	JButton btnK3;
+	private static JTextPane textLog;
+	private static JButton btnDado1;
+	private static JButton btnDado2;
+	private static JButton btnDado3;
+	private static JButton btnDado4;
+	private static JButton btnDado5;
+	private static JButton btnDado6;
+	private JButton btnLanciaDadi;
+	private JButton btnConfermaLancio;
 	
 	/**
 	 * Create the application.
@@ -60,7 +69,7 @@ public class Game {
 	 */
 	private void initialize() {
 		Turn.setMaxLife(vita); //setto nel turno il valore massimo della vita
-		
+	
 		framePlancia = new JFrame();
 		GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
 		Rectangle r = env.getMaximumWindowBounds();
@@ -68,37 +77,47 @@ public class Game {
 		framePlancia.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		framePlancia.getContentPane().setLayout(null);
 		
+		//pannello log
+		textLog = new JTextPane();
+		textLog.setBounds(977, 185, 327, 474);
+		textLog.setText("Che la battaglia per Forlì abbia inizio!" + "\n");
+		framePlancia.getContentPane().add(textLog);
+		//pannello log
+		
 		//bottoni dadi
-		JButton btnDado1 = new JButton("1");
+		btnDado1 = new JButton("1");
 		btnDado1.setBounds(905, 96, 46, 23);
 		framePlancia.getContentPane().add(btnDado1);
 		
-		JButton btnDado2 = new JButton("2");
+		btnDado2 = new JButton("2");
 		btnDado2.setBounds(977, 96, 46, 23);
 		framePlancia.getContentPane().add(btnDado2);
 		
-		JButton btnDado3 = new JButton("3");
+		btnDado3 = new JButton("3");
 		btnDado3.setBounds(1045, 96, 46, 23);
 		framePlancia.getContentPane().add(btnDado3);
 		
-		JButton btnDado4 = new JButton("4");
+		btnDado4 = new JButton("4");
 		btnDado4.setBounds(1116, 96, 46, 23);
 		framePlancia.getContentPane().add(btnDado4);
 		
-		JButton btnDado5 = new JButton("5");
+		btnDado5 = new JButton("5");
 		btnDado5.setBounds(1190, 96, 46, 23);
 		framePlancia.getContentPane().add(btnDado5);
 		
-		JButton btnDado6 = new JButton("6");
+		btnDado6 = new JButton("6");
 		btnDado6.setBounds(1258, 96, 46, 23);
 		framePlancia.getContentPane().add(btnDado6);
 		
-		JButton btnLanciaDadi = new JButton("Lancia");
+		btnLanciaDadi = new JButton("Lancia");
 		btnLanciaDadi.setBounds(977, 140, 114, 23);
 		framePlancia.getContentPane().add(btnLanciaDadi);
 		
-		JButton btnConfermaLancio = new JButton("Conferma");
+		btnConfermaLancio = new JButton("Conferma");
 		btnConfermaLancio.setBounds(1116, 140, 120, 23);
+		btnConfermaLancio.addActionListener(e->{
+			Turn.solveDice();
+		});
 		framePlancia.getContentPane().add(btnConfermaLancio);
 		
 		JLabel lblDadi = new JLabel("Dadi");
@@ -106,43 +125,40 @@ public class Game {
 		framePlancia.getContentPane().add(lblDadi);
 				//immagini dadi
 				JLabel lblDado1 = new JLabel("");
-				lblDado1.setIcon(new ImageIcon(Game.class.getResource("/res/uno-png.png")));
+				lblDado1.setIcon(new ImageIcon(Game.class.getResource("/res/1.png")));
 				lblDado1.setBounds(905, 45, 46, 40);
 				framePlancia.getContentPane().add(lblDado1);
 				
 				JLabel lblDado2 = new JLabel("");
-				lblDado2.setIcon(new ImageIcon(Game.class.getResource("/res/due-png.png")));
+				lblDado2.setIcon(new ImageIcon(Game.class.getResource("/res/2.png")));
 				lblDado2.setBounds(977, 45, 46, 40);
 				framePlancia.getContentPane().add(lblDado2);
 				
 				JLabel lblDado3 = new JLabel("");
-				lblDado3.setIcon(new ImageIcon(Game.class.getResource("/res/tre-png.png")));
+				lblDado3.setIcon(new ImageIcon(Game.class.getResource("/res/3.png")));
 				lblDado3.setBounds(1045, 45, 46, 40);
 				framePlancia.getContentPane().add(lblDado3);
 				
 				JLabel lblDado4 = new JLabel("");
-				lblDado4.setIcon(new ImageIcon(Game.class.getResource("/res/schiaffo-png.png")));
+				lblDado4.setIcon(new ImageIcon(Game.class.getResource("/res/4.png")));
 				lblDado4.setBounds(1116, 45, 46, 40);
 				framePlancia.getContentPane().add(lblDado4);
 				
 				JLabel lblDado5 = new JLabel("");
-				lblDado5.setIcon(new ImageIcon(Game.class.getResource("/res/vita-png.png")));
+				lblDado5.setIcon(new ImageIcon(Game.class.getResource("/res/5.png")));
 				lblDado5.setBounds(1190, 45, 46, 40);
 				framePlancia.getContentPane().add(lblDado5);
 				
 				JLabel lblDado6 = new JLabel("");
-				lblDado6.setIcon(new ImageIcon(Game.class.getResource("/res/soldo-png.png")));
+				lblDado6.setIcon(new ImageIcon(Game.class.getResource("/res/6.png")));
 				lblDado6.setBounds(1258, 45, 46, 40);
 				framePlancia.getContentPane().add(lblDado6);
 				//immagini dadi
+				Turn.setDices(lblDado1, lblDado2, lblDado3, lblDado4, lblDado5, lblDado6);
+				Turn.setBtnDice(btnDado1, btnDado2, btnDado3, btnDado4, btnDado5, btnDado6);
 		//bottoni dadi
 		
-		//pannello log
-		JTextPane textLog = new JTextPane();
-		textLog.setBounds(977, 185, 327, 474);
-		textLog.setText("Che la battaglia per Forlì abbia inizio!" + "\n");
-		framePlancia.getContentPane().add(textLog);
-		//pannello log
+		
 		
 		//random scelta del king
 		Random k = new Random();
@@ -381,6 +397,7 @@ public class Game {
 		//giocatore 4
 		}
 		
+		//imposto l'immagine del king
 		if(vec == 0) {
 			btnK1.setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
 		}else if(vec == 1) {
@@ -392,6 +409,9 @@ public class Game {
 		}
 		System.out.println(k);
 		System.out.println(vec);
+		Turn.setKing(vec);
+		//imposto l'immagine del king
+		
 		//carte
 		JButton btnCarta1 = new JButton("");
 		btnCarta1.setBounds(830, 182, 89, 128);
@@ -412,5 +432,14 @@ public class Game {
 		btnCarta3.setToolTipText("Carta 3");
 		framePlancia.getContentPane().add(btnCarta3);	
 		//carte
+			
+		btnLanciaDadi.addActionListener(e->{
+			Turn.rollDice();
+		});
+		}
+	/*metodo per scrivere i log*/
+	public static void logger(String log) {
+		textLog.setText(textLog.getText() + log + "\n");
 	}
+	
 }
