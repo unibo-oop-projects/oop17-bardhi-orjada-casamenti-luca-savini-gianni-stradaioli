@@ -478,6 +478,10 @@ public class Game {
 		textLog.setText(textLog.getText() + log + "\n");
 	}
 	
+	public static void clearLog() {
+		textLog.setText("");
+	}
+	
 	public static JFrame getFrame() {
 		return framePlancia;
 	}
