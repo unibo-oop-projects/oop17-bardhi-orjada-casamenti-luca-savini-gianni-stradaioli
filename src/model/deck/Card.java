@@ -14,7 +14,7 @@ public interface Card {
 	public void activeCard(Player player, List<Player> players);
 
 	/**
-	 * Destroy thi "single-use" card
+	 * Destroy this "single-use" card
 	 */
 	public void destroyCard();
 
