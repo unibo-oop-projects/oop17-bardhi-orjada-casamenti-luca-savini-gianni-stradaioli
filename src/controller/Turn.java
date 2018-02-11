@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 
 import view.*;
 import model.*;
@@ -17,6 +18,8 @@ import model.player.*;
 public class Turn extends TestForm{
 	
 	private static int nPlayer;
+	private static boolean dmgKingX = false;
+	private static int nTurni = 0;
 	private static int startLife;
 	private int startCash;
 	private int reachPoint;
@@ -25,11 +28,12 @@ public class Turn extends TestForm{
 	//il giocatore di turno
 	private static Player currentPlayer;
 	//lista di giocatori che invece non sono di turno
-	private static List<Player> otherPlayer;
+	private static List<Player> otherPlayer = new ArrayList<>();
 	//lista con il risultato dei dadi
 	private static List<JLabel> dices = new ArrayList<>(); //label dei dadi
 	private static List<Dice> realDices = new ArrayList<>(); //dadi reali
 	private static List<JButton> btnDices = new ArrayList<>(); //bottoni dei dadi
+	private static List<JButton> btnCrown = new ArrayList<>();
 	//contatore numero lanci dai dadi
 	private static int lanci = 0;
 	private static boolean endDice = false;
@@ -65,6 +69,13 @@ public class Turn extends TestForm{
 	}
 	
 	//carico la lista di label punti
+	public static void setCrown(JButton p1,JButton p2,JButton p3,JButton p4) {
+		btnCrown.add(p1);
+		btnCrown.add(p2);
+		btnCrown.add(p3);
+		btnCrown.add(p4);
+	}
+	
 	public static void setPoints(JLabel p1,JLabel p2,JLabel p3,JLabel p4) {
 		points.add(p1);
 		points.add(p2);
@@ -128,15 +139,14 @@ public class Turn extends TestForm{
 	
 	public static void solveDice() {
 		if(endDice==false) {
+			int indice = 0;
 			int vita = 0;
 			int soldi = 0;
 			int schiaffi = 0;
 			int cont1 = 0;
 			int cont2 = 0;
 			int cont3 = 0;
-			int punti1 = 0;
-			int punti2 = 0;
-			int punti3 = 0;
+			
 			for (int i = 0; i < 6; i++) {
 				if(realDices.get(i).getNumber() == 1) {
 					cont1++;
@@ -162,22 +172,22 @@ public class Turn extends TestForm{
 			switch(cont1) {
 			case 3:
 				currentPlayer.increasePoints(1);
-				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				//points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
 				Game.logger(currentPlayer.getName() + " guadagna 1 punto");
 				break;
 			case 4:
 				currentPlayer.increasePoints(2);
-				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				//points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
 				Game.logger(currentPlayer.getName() + " guadagna 2 punti");
 				break;
 			case 5:
 				currentPlayer.increasePoints(3);
-				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				//points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
 				Game.logger(currentPlayer.getName() + " guadagna 3 punti");
 				break;
 			case 6:
 				currentPlayer.increasePoints(4);
-				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				//points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
 				Game.logger(currentPlayer.getName() + " guadagna 4 punti");
 				break;
 			default:
@@ -188,22 +198,22 @@ public class Turn extends TestForm{
 			switch(cont2) {
 			case 3:
 				currentPlayer.increasePoints(2);
-				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				//points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
 				Game.logger(currentPlayer.getName() + " guadagna 2 punti");
 				break;
 			case 4:
 				currentPlayer.increasePoints(3);
-				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				//points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
 				Game.logger(currentPlayer.getName() + " guadagna 3 punti");
 				break;
 			case 5:
 				currentPlayer.increasePoints(4);
-				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				//points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
 				Game.logger(currentPlayer.getName() + " guadagna 4 punti");
 				break;
 			case 6:
 				currentPlayer.increasePoints(5);
-				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				//points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
 				Game.logger(currentPlayer.getName() + " guadagna 5 punti");
 				break;
 			default:
@@ -214,22 +224,22 @@ public class Turn extends TestForm{
 			switch(cont3) {
 			case 3:
 				currentPlayer.increasePoints(3);
-				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				//points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
 				Game.logger(currentPlayer.getName() + " guadagna 3 punti");
 				break;
 			case 4:
 				currentPlayer.increasePoints(4);
-				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				//points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
 				Game.logger(currentPlayer.getName() + " guadagna 4 punti");
 				break;
 			case 5:
 				currentPlayer.increasePoints(5);
-				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				//points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
 				Game.logger(currentPlayer.getName() + " guadagna 5 punti");
 				break;
 			case 6:
 				currentPlayer.increasePoints(6);
-				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				//points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
 				Game.logger(currentPlayer.getName() + " guadagna 6 punti");
 				break;
 			default:
@@ -240,41 +250,52 @@ public class Turn extends TestForm{
 			
 			if (currentPlayer.isKing()) {
 				int temp = schiaffi;
-				otherPlayer.forEach(p -> p.takeDamages(temp));
-				for (int i = 0; i < players.size(); i++) {
-					System.out.println("kdbvilu");
-					if(!players.get(i).isKing()) {
-						System.out.println("kdbvilu");
-						playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
-					}
-				}
+				otherPlayer.forEach(p -> {
+					p.takeDamages(temp);
+				});
+//				for (Player ciao  : players) {
+//					System.out.println(ciao.getLife());
+//				}
 				Game.logger(currentPlayer.getName() + " da " + schiaffi + " schiaffi agli altri giocatori");
 			} else {
-				for (int i = 0; i < nPlayer; i++) {
+				for (int i = 0; i < otherPlayer.size(); i++) {
 					if (otherPlayer.get(i).isKing()) {
+						indice = i;
 						otherPlayer.get(i).takeDamages(schiaffi);
-						playersLife.get(i).setText(String.valueOf(otherPlayer.get(i).getLife()));
 						Game.logger(otherPlayer.get(i).getName() + " prende " + schiaffi + " schiaffi da "
 								+ currentPlayer.getName());
 					}
 				}
 			}
 			
+			if(!currentPlayer.isKing() && schiaffi>0) {
+				dmgKingX = true;
+			}
+			
 			currentPlayer.earnMoney(soldi);
-			money.get(index).setText(String.valueOf(currentPlayer.getMoney()));
+			//money.get(index).setText(String.valueOf(currentPlayer.getMoney()));
 			Game.logger(currentPlayer.getName() + " ha guadagnato " + soldi + " soldi");
 			
 			if (currentPlayer.isKing()) {
 				currentPlayer.rechargeLife(0);
-				playersLife.get(index).setText(String.valueOf(currentPlayer.getLife()));
+				//playersLife.get(index).setText(String.valueOf(currentPlayer.getLife()));
 			} else {
 				currentPlayer.rechargeLife(vita);
 				Game.logger(currentPlayer.getName() + " ha guadagnato " + vita + " di vita");
-				playersLife.get(index).setText(String.valueOf(currentPlayer.getLife()));
+				//playersLife.get(index).setText(String.valueOf(currentPlayer.getLife()));
+			}
+			for (int i = 0; i < players.size(); i++) {
+				playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
+				money.get(i).setText(String.valueOf(players.get(i).getMoney()));
+				points.get(i).setText(String.valueOf(players.get(i).getPoints()));
 			}
 			
+			if(dmgKingX == true) {
+				dmgKing();
+			}
 			endDice = true;
 			canEndTurn = true;
+			dmgKingX = false;
 		}
 	}
 
@@ -282,8 +303,27 @@ public class Turn extends TestForm{
 		if(canEndTurn == false) {
 			Game.logger("CONFERMARE LANCIO DADI");
 		} else {
-			dices.forEach(d->d.setEnabled(true));
+			System.out.println(index);
 			Game.logger(currentPlayer.getName()+" FINISCE IL TURNO");
+			dices.forEach(d->d.setEnabled(true));
+			index++;
+			if(index>=players.size()) {
+				index = 0;
+			}
+			System.out.println(index);
+			currentPlayer = players.get(index);
+			System.out.println(currentPlayer.getName()+" - "+currentPlayer.getLife()+ " - "+currentPlayer.getMoney()+ " - "+currentPlayer.getPoints());
+			otherPlayer.clear();
+			for (int i = 0; i < players.size(); i++) {
+				if (players.get(i) != currentPlayer) {
+					System.out.println(i);
+					otherPlayer.add(players.get(i));
+				}
+			}
+			//otherPlayer = players.stream().filter(p->!p.equals(currentPlayer)).collect(Collectors.toList());
+			Game.logger(currentPlayer.getName() + " INIZIO TURNO");
+			endDice = false;
+			lanci = 0;
 		}
 	}
 	/*fine turno*/
@@ -305,8 +345,20 @@ public class Turn extends TestForm{
 	public static void setKing(int k) {
 		index = k;
 		players.get(k).changeRule();
+		players.get(k).increasePoints(2);
 		currentPlayer = players.get(k);
-		otherPlayer = players.stream().filter(p->!p.isKing()).collect(Collectors.toList());
+		//otherPlayer = players.stream().filter(p->!p.isKing()).collect(Collectors.toList());
+		for (int i = 0; i < players.size(); i++) {
+			if (players.get(i).isKing() == false) {
+				System.out.println(i);
+				otherPlayer.add(players.get(i));
+			}
+		}
+		for (int i = 0; i < players.size(); i++) {
+			playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
+			money.get(i).setText(String.valueOf(players.get(i).getMoney()));
+			points.get(i).setText(String.valueOf(players.get(i).getPoints()));
+		}
 		Game.logger(players.get(k).getName() + " è il King di Forlì!");
 		Game.logger(players.get(k).getName() + " INIZIO TURNO");
 	}
@@ -328,7 +380,38 @@ public class Turn extends TestForm{
 		});
 	}
 
+	public static void dmgKing() throws IllegalStateException
+	{
+	  // display the showOptionDialog
+	  Object[] options = { "Si", "No" };
+	  int choice = JOptionPane.showOptionDialog(Game.getFrame(), 
+	      "Vuoi uscire da Forlì?", 
+	      "?", 
+	      JOptionPane.YES_NO_OPTION, 
+	      JOptionPane.QUESTION_MESSAGE, 
+	      null, 
+	      options, 
+	      options[0]);
 
+	  // interpret the user's choice
+	  if (choice == JOptionPane.YES_OPTION)
+	  {
+		  players.forEach(p->{
+			  if(p.isKing()) {
+				  p.changeRule();
+			  }
+		  });
+		  currentPlayer.changeRule();
+		  currentPlayer.increasePoints(2);
+		  btnCrown.forEach(b->b.setIcon(null));
+		  btnCrown.get(index).setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
+		  for (int i = 0; i < players.size(); i++) {
+				playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
+				money.get(i).setText(String.valueOf(players.get(i).getMoney()));
+				points.get(i).setText(String.valueOf(players.get(i).getPoints()));
+		  }
+	  }
+	}
 	
 	
 	
