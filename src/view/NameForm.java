@@ -90,6 +90,10 @@ public class NameForm extends Home{
 		comboMostro1 = new JComboBox<>();
 		comboMostro1.setBounds(330, 61, 100, 19);
 		comboMostro1.addItem("gatta");
+		comboMostro1.addItem("king");
+		comboMostro1.addItem("mecadragon");
+		comboMostro1.addItem("spacepenguin");
+		comboMostro1.addItem("ironrook");
 		comboMostro1.addItem("zombie");
 		comboMostro1.addItem("alieno");
 		comboMostro1.addItem("gigazaur");
@@ -103,6 +107,10 @@ public class NameForm extends Home{
 		comboMostro2 = new JComboBox<>();
 		comboMostro2.setBounds(330, 92, 100, 19);
 		comboMostro2.addItem("gatta");
+		comboMostro2.addItem("king");
+		comboMostro2.addItem("mecadragon");
+		comboMostro2.addItem("spacepenguin");
+		comboMostro2.addItem("ironrook");
 		comboMostro2.addItem("zombie");
 		comboMostro2.addItem("alieno");
 		comboMostro2.addItem("gigazaur");
@@ -116,6 +124,10 @@ public class NameForm extends Home{
 			comboMostro3 = new JComboBox<>();
 			comboMostro3.setBounds(330, 123, 100, 19);
 			comboMostro3.addItem("gatta");
+			comboMostro3.addItem("king");
+			comboMostro3.addItem("mecadragon");
+			comboMostro3.addItem("spacepenguin");
+			comboMostro3.addItem("ironrook");
 			comboMostro3.addItem("zombie");
 			comboMostro3.addItem("alieno");
 			comboMostro3.addItem("gigazaur");
@@ -133,6 +145,10 @@ public class NameForm extends Home{
 			comboMostro4 = new JComboBox<>();
 			comboMostro4.setBounds(330, 154, 100, 19);
 			comboMostro4.addItem("gatta");
+			comboMostro4.addItem("king");
+			comboMostro4.addItem("mecadragon");
+			comboMostro4.addItem("spacepenguin");
+			comboMostro4.addItem("ironrook");
 			comboMostro4.addItem("zombie");
 			comboMostro4.addItem("alieno");
 			comboMostro4.addItem("gigazaur");
