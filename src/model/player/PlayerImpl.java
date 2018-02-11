@@ -5,24 +5,31 @@ import java.util.List;
 
 import model.deck.Card;
 import model.dice.Dice;
-
+/**
+ * 
+ *
+ */
 public class PlayerImpl implements Player {
     private final String name;
     private int life;
     private int money;
     private int level;
-    private boolean isKing; // flag to know if the player is the King
-    private List<Card> playerCards; // player's cards
-    private static int MAXLIFE;
-
-    // complete costructor, with all fields
-    public PlayerImpl(String name, int life, int money) {
+    private boolean king; // flag to know if the player is the King
+    private final List<Card> playerCards; // player's cards
+    private final int maxLife;
+    /**
+     * complete costructor, with all fields.
+     * @param name Player's name.
+     * @param life Player start life points.
+     * @param money Player start money.
+     */
+    public PlayerImpl(final String name, final int life, final int money) {
         this.name = name;
         this.life = life;
         this.money = money;
         this.level = 0;
         this.playerCards = new ArrayList<>();
-        MAXLIFE = life;
+        maxLife = life;
     }
 
     @Override
@@ -88,7 +95,7 @@ public class PlayerImpl implements Player {
 
         // controllo se supero il valore massimo di vita, in quel caso la vita =
         // MAX
-        this.life = this.life + life > MAXLIFE ? MAXLIFE : this.life + life;
+        this.life = this.life + life > maxLife ? maxLife : this.life + life;
     }
 
     @Override
@@ -117,7 +124,7 @@ public class PlayerImpl implements Player {
 
     @Override
     public void changeRule() {
-        this.isKing ^= true;
+        this.king ^= true;
     }
 
     @Override
@@ -127,7 +134,7 @@ public class PlayerImpl implements Player {
 
     @Override
     public boolean isKing() {
-        return this.isKing;
+        return this.king;
     }
 
 }
