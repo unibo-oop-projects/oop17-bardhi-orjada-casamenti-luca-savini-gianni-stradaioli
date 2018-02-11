@@ -27,11 +27,21 @@ public class Turn extends TestForm{
 	//lista di giocatori che invece non sono di turno
 	private static List<Player> otherPlayer;
 	//lista con il risultato dei dadi
-	private static List<JLabel> dices = new ArrayList<>();
-	private static List<Dice> realDices = new ArrayList<>();
-	private static List<JButton> btnDices = new ArrayList<>();
+	private static List<JLabel> dices = new ArrayList<>(); //label dei dadi
+	private static List<Dice> realDices = new ArrayList<>(); //dadi reali
+	private static List<JButton> btnDices = new ArrayList<>(); //bottoni dei dadi
 	//contatore numero lanci dai dadi
 	private static int lanci = 0;
+	private static boolean endDice = false;
+	//possibilità di finire il turno
+	private static boolean canEndTurn = false;
+	/*vettore con le label dei soldi*/
+	private static List<JLabel> money = new ArrayList<>();
+	/*vettore con le label della vita*/
+	private static List<JLabel> playersLife = new ArrayList<>();
+	/*vettore con le label dei punti*/
+	private static List<JLabel> points = new ArrayList<>();
+	private static int index;
 	
 	public Turn(Integer n, Integer l, Integer c, Integer p) {
 		this.nPlayer = n;
@@ -52,6 +62,26 @@ public class Turn extends TestForm{
 			realDices.add(new Dice());
 		}
 		Game.logger("Dadi caricati");
+	}
+	
+	//carico la lista di label punti
+	public static void setPoints(JLabel p1,JLabel p2,JLabel p3,JLabel p4) {
+		points.add(p1);
+		points.add(p2);
+		points.add(p3);
+		points.add(p4);
+	}
+	public static void setMoneyLbl(JLabel p1,JLabel p2,JLabel p3,JLabel p4) {
+		money.add(p1);
+		money.add(p2);
+		money.add(p3);
+		money.add(p4);
+	}
+	public static void setLifeLbl(JLabel p1,JLabel p2,JLabel p3,JLabel p4) {
+		playersLife.add(p1);
+		playersLife.add(p2);
+		playersLife.add(p3);
+		playersLife.add(p4);
 	}
 	
 	public static void setBtnDice(JButton d1,JButton d2,JButton d3,JButton d4,JButton d5,JButton d6) {
@@ -76,60 +106,188 @@ public class Turn extends TestForm{
 	
 	//lancio dei dadi
 	public static void rollDice() {
-		
+		if(lanci<=2 && endDice==false) {
 			lanci++;
-			//realDices.forEach(d->d.rollDice());
+			// realDices.forEach(d->d.rollDice());
 			for (int i = 0; i < 6; i++) {
-				if(dices.get(i).isEnabled()) {
+				if (dices.get(i).isEnabled()) {
 					realDices.get(i).rollDice();
-					dices.get(i).setIcon(new ImageIcon(Game.class.getResource("/res/"+realDices.get(i).getNumber()+".png")));
+					dices.get(i).setIcon(new ImageIcon(Game.class.getResource("/res/" + realDices.get(i).getNumber() + ".png")));
 				}
-				//dices.get(i).setIcon(new ImageIcon(Game.class.getResource("/res/"+realDices.get(i).getNumber()+".png")));
-				//Game.logger("Dado " + (i+1) +" - "+ realDices.get(i).getNumber());
+				// dices.get(i).setIcon(new
+				// ImageIcon(Game.class.getResource("/res/"+realDices.get(i).getNumber()+".png")));
+				// Game.logger("Dado " + (i+1) +" - "+ realDices.get(i).getNumber());
 			}
-			
-		if(lanci == 3) {
-			solveDice();
+
+			if (lanci == 3) {
+				solveDice();
+				endDice = true;
+			}
 		}
 	}
 	
 	public static void solveDice() {
-		int vita = 0;
-		int soldi = 0;
-		int schiaffi = 0;
-		for (int i = 0; i < 6; i++) {
-			if(realDices.get(i).getNumber() == 4) {
-				schiaffi++;
-			}
-			if(realDices.get(i).getNumber() == 5) {
-				vita++;
-			}
-			if(realDices.get(i).getNumber() == 6) {
-				soldi++;
-			}
-		}
-		if(currentPlayer.isKing()) {
-			int temp = schiaffi;
-			otherPlayer.forEach(p -> p.takeDamages(temp));
-			Game.logger(currentPlayer.getName() + " da " + schiaffi + " schiaffi agli altri giocatori");
-		} else {
-			for (int i = 0; i < nPlayer; i++) {
-				if(otherPlayer.get(i).isKing()) {
-					otherPlayer.get(i).takeDamages(schiaffi);
-					Game.logger(otherPlayer.get(i).getName() + " prende " + schiaffi + " schiaffi da " + currentPlayer.getName());
+		if(endDice==false) {
+			int vita = 0;
+			int soldi = 0;
+			int schiaffi = 0;
+			int cont1 = 0;
+			int cont2 = 0;
+			int cont3 = 0;
+			int punti1 = 0;
+			int punti2 = 0;
+			int punti3 = 0;
+			for (int i = 0; i < 6; i++) {
+				if(realDices.get(i).getNumber() == 1) {
+					cont1++;
+				}
+				if(realDices.get(i).getNumber() == 2) {
+					cont2++;
+				}
+				if(realDices.get(i).getNumber() == 3) {
+					cont3++;
+				}
+				if (realDices.get(i).getNumber() == 4) {
+					schiaffi++;
+				}
+				if (realDices.get(i).getNumber() == 5) {
+					vita++;
+				}
+				if (realDices.get(i).getNumber() == 6) {
+					soldi++;
 				}
 			}
+			
+			/*controllo livelli*/
+			switch(cont1) {
+			case 3:
+				currentPlayer.increasePoints(1);
+				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				Game.logger(currentPlayer.getName() + " guadagna 1 punto");
+				break;
+			case 4:
+				currentPlayer.increasePoints(2);
+				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				Game.logger(currentPlayer.getName() + " guadagna 2 punti");
+				break;
+			case 5:
+				currentPlayer.increasePoints(3);
+				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				Game.logger(currentPlayer.getName() + " guadagna 3 punti");
+				break;
+			case 6:
+				currentPlayer.increasePoints(4);
+				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				Game.logger(currentPlayer.getName() + " guadagna 4 punti");
+				break;
+			default:
+				currentPlayer.increasePoints(0);
+				break;
+			}
+			
+			switch(cont2) {
+			case 3:
+				currentPlayer.increasePoints(2);
+				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				Game.logger(currentPlayer.getName() + " guadagna 2 punti");
+				break;
+			case 4:
+				currentPlayer.increasePoints(3);
+				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				Game.logger(currentPlayer.getName() + " guadagna 3 punti");
+				break;
+			case 5:
+				currentPlayer.increasePoints(4);
+				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				Game.logger(currentPlayer.getName() + " guadagna 4 punti");
+				break;
+			case 6:
+				currentPlayer.increasePoints(5);
+				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				Game.logger(currentPlayer.getName() + " guadagna 5 punti");
+				break;
+			default:
+				currentPlayer.increasePoints(0);
+				break;
+			}
+			
+			switch(cont3) {
+			case 3:
+				currentPlayer.increasePoints(3);
+				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				Game.logger(currentPlayer.getName() + " guadagna 3 punti");
+				break;
+			case 4:
+				currentPlayer.increasePoints(4);
+				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				Game.logger(currentPlayer.getName() + " guadagna 4 punti");
+				break;
+			case 5:
+				currentPlayer.increasePoints(5);
+				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				Game.logger(currentPlayer.getName() + " guadagna 5 punti");
+				break;
+			case 6:
+				currentPlayer.increasePoints(6);
+				points.get(index).setText(String.valueOf(currentPlayer.getPoints()));
+				Game.logger(currentPlayer.getName() + " guadagna 6 punti");
+				break;
+			default:
+				currentPlayer.increasePoints(0);
+				break;
+			}
+			/*controllo livelli*/
+			
+			if (currentPlayer.isKing()) {
+				int temp = schiaffi;
+				otherPlayer.forEach(p -> p.takeDamages(temp));
+				for (int i = 0; i < players.size(); i++) {
+					System.out.println("kdbvilu");
+					if(!players.get(i).isKing()) {
+						System.out.println("kdbvilu");
+						playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
+					}
+				}
+				Game.logger(currentPlayer.getName() + " da " + schiaffi + " schiaffi agli altri giocatori");
+			} else {
+				for (int i = 0; i < nPlayer; i++) {
+					if (otherPlayer.get(i).isKing()) {
+						otherPlayer.get(i).takeDamages(schiaffi);
+						playersLife.get(i).setText(String.valueOf(otherPlayer.get(i).getLife()));
+						Game.logger(otherPlayer.get(i).getName() + " prende " + schiaffi + " schiaffi da "
+								+ currentPlayer.getName());
+					}
+				}
+			}
+			
+			currentPlayer.earnMoney(soldi);
+			money.get(index).setText(String.valueOf(currentPlayer.getMoney()));
+			Game.logger(currentPlayer.getName() + " ha guadagnato " + soldi + " soldi");
+			
+			if (currentPlayer.isKing()) {
+				currentPlayer.rechargeLife(0);
+				playersLife.get(index).setText(String.valueOf(currentPlayer.getLife()));
+			} else {
+				currentPlayer.rechargeLife(vita);
+				Game.logger(currentPlayer.getName() + " ha guadagnato " + vita + " di vita");
+				playersLife.get(index).setText(String.valueOf(currentPlayer.getLife()));
+			}
+			
+			endDice = true;
+			canEndTurn = true;
 		}
-		currentPlayer.earnMoney(soldi);
-		if(currentPlayer.isKing()) {
-			currentPlayer.rechargeLife(0);
-		} else {
-			currentPlayer.rechargeLife(vita);
-			Game.logger(currentPlayer.getName() + " ha guadagnato " + vita + " di vita");
-		}
-		Game.logger(currentPlayer.getName() + " ha guadagnato " + soldi + " soldi");
 	}
 
+	public static void fineTurno() {
+		if(canEndTurn == false) {
+			Game.logger("CONFERMARE LANCIO DADI");
+		} else {
+			dices.forEach(d->d.setEnabled(true));
+			Game.logger(currentPlayer.getName()+" FINISCE IL TURNO");
+		}
+	}
+	/*fine turno*/
+	
 	//creazione di player con le info della view
 	public static void createPlayers(ArrayList<String> names, int life, int cash) {
 		names.forEach(n ->players.add(new PlayerImpl(n,life,cash)));		
@@ -145,6 +303,7 @@ public class Turn extends TestForm{
 	
 	//settaggio del king
 	public static void setKing(int k) {
+		index = k;
 		players.get(k).changeRule();
 		currentPlayer = players.get(k);
 		otherPlayer = players.stream().filter(p->!p.isKing()).collect(Collectors.toList());
