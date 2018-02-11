@@ -63,10 +63,13 @@ public class PlayerImpl implements Player {
     }
 
     @Override
-    public void pickCard(final Card card) {
+    public void pickCard(final Card card,final List<Player> players) {
         if (this.money >= card.getPrice()) {
             this.loseMoney(card.getPrice());
-            this.playerCards.add(card);
+            if (!card.isSingleUse()) {
+            	this.playerCards.add(card);
+			}
+            card.activeCard(this, players);
         }
     }
 
@@ -77,17 +80,19 @@ public class PlayerImpl implements Player {
 
     @Override
     public void loseMoney(final int money) {
-        this.money = this.money - money < 0 ? 0 : this.money - money;
+        this.money = decrease(this.money, money);
     }
 
-    @Override
+    
+
+	@Override
     public void earnMoney(final int money) {
         loseMoney(-money);
     }
 
     @Override
     public void takeDamages(final int damage) {
-        this.life = this.life - damage < 0 ? 0 : this.life - damage;
+        this.life = decrease(this.life, damage);
     }
 
     @Override
@@ -101,7 +106,7 @@ public class PlayerImpl implements Player {
     @Override
     public void decreasePoints(final int points) {
 
-        this.level = this.level - points < 0 ? 0 : this.level - points;
+        this.level = decrease(this.level, points);
     }
 
     @Override
@@ -136,5 +141,9 @@ public class PlayerImpl implements Player {
     public boolean isKing() {
         return this.king;
     }
+    private int decrease(int value, int loss) {
+		// TODO Auto-generated method stub
+		return value - loss < 0 ? 0 : value - loss;
+	}
 
 }

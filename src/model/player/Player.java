@@ -103,8 +103,9 @@ public interface Player {
 
     /**
      * This method permits a player to buy a card on the filed if the player has enough money. Otherwise it throws  the "NotEnoughMoneyException" exception.
+     * @param players TODO
      */
-    void pickCard(Card card);
+    void pickCard(Card card, List<Player> players);
     /**
      * This method return if player is alive or dead.
      * @return true if player is alive (life > 0), false otherwise.
