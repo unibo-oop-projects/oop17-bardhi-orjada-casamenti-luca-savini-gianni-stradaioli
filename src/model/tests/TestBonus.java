@@ -1,7 +1,12 @@
 package model.tests;
 
+import static org.junit.Assert.assertEquals;
+
 import java.util.Arrays;
 import java.util.List;
+
+import model.player.Bonus;
+import model.player.BonusImpl;
 
 public class TestBonus {
     
@@ -36,10 +41,10 @@ public class TestBonus {
         
         
         assertEquals(b1.getBonusLife(), 1);
-        assertEquals(b1.getArmor(), 2);
-        assertEquals(b1.getBonusCash(), 1);
+        assertEquals(b2.getArmor(), 2);
+        assertEquals(b3.getBonusCash(), 1);
         assertEquals(b1.getBonusPoints(), 1);
-        assertEquals(b1.getCashSale(), 1);
-        assertEquals(b1.getBonusDamages(), 3);   
+        assertEquals(b2.getCashSale(), 1);
+        assertEquals(b3.getBonusDamages(), 3);   
     }
 }
