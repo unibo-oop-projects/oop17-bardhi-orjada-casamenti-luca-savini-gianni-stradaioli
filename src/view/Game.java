@@ -39,6 +39,16 @@ public class Game {
 	private static JButton btnDado6;
 	private JButton btnLanciaDadi;
 	private JButton btnConfermaLancio;
+	private JButton btnFineTurno1;
+	private JButton btnFineTurno2;
+	private JButton btnFineTurno3;
+	private JButton btnFineTurno4;
+	private static JLabel lblPunti3;
+	private static JLabel lblPunti4;
+	private static JLabel lblVita3;
+	private static JLabel lblVita4;
+	private static JLabel lblSoldi3;
+	private static JLabel lblSoldi4;
 	
 	/**
 	 * Create the application.
@@ -196,8 +206,11 @@ public class Game {
 		btnCompraCarta1.setBounds(469, 234, 157, 23);
 		framePlancia.getContentPane().add(btnCompraCarta1);
 		
-		JButton btnFineTurno1 = new JButton("Fine Turno");
-		btnFineTurno1.setBounds(636, 234, 159, 23);
+		btnFineTurno1 = new JButton("Fine Turno");
+		btnFineTurno1.setBounds(190, 234, 154, 23);
+		btnFineTurno1.addActionListener(e->{
+			Turn.fineTurno();
+		});
 		framePlancia.getContentPane().add(btnFineTurno1);
 		
 		JComboBox comboMano1 = new JComboBox();
@@ -262,8 +275,11 @@ public class Game {
 		btnUsaCarta2.setBounds(469, 268, 157, 23);
 		framePlancia.getContentPane().add(btnUsaCarta2);
 		
-		JButton btnFineTurno2 = new JButton("Fine Turno");
-		btnFineTurno2.setBounds(190, 234, 154, 23);
+		btnFineTurno2 = new JButton("Fine Turno");
+		btnFineTurno2.setBounds(636, 234, 159, 23);
+		btnFineTurno2.addActionListener(e->{
+			Turn.fineTurno();
+		});
 		framePlancia.getContentPane().add(btnFineTurno2);
 		
 		JLabel label_6 = new JLabel("Punti:");
@@ -286,15 +302,15 @@ public class Game {
 		framePlancia.getContentPane().add(lblNome3);
 		textLog.setText(textLog.getText() + nome3 + " Pronto!\n");
 		
-		JLabel lblSoldi3 = new JLabel(soldi.toString());
+		lblSoldi3 = new JLabel(soldi.toString());
 		lblSoldi3.setBounds(151, 371, 46, 14);
 		framePlancia.getContentPane().add(lblSoldi3);
 		
-		JLabel lblVita3 = new JLabel(vita.toString());
+		lblVita3 = new JLabel(vita.toString());
 		lblVita3.setBounds(245, 371, 46, 14);
 		framePlancia.getContentPane().add(lblVita3);
 		
-		JLabel lblPunti3 = new JLabel("0");
+		lblPunti3 = new JLabel("0");
 		lblPunti3.setBounds(96, 411, 25, 14);
 		framePlancia.getContentPane().add(lblPunti3);
 		
@@ -311,8 +327,11 @@ public class Game {
 		btnCompraCarta3.setBounds(32, 557, 148, 23);
 		framePlancia.getContentPane().add(btnCompraCarta3);
 		
-		JButton btnFineTurno3 = new JButton("Fine Turno");
+		btnFineTurno3 = new JButton("Fine Turno");
 		btnFineTurno3.setBounds(190, 557, 154, 23);
+		btnFineTurno3.addActionListener(e->{
+			Turn.fineTurno();
+		});
 		framePlancia.getContentPane().add(btnFineTurno3);
 		
 		JComboBox comboMano3 = new JComboBox();
@@ -345,15 +364,15 @@ public class Game {
 		framePlancia.getContentPane().add(lblNome4);
 		textLog.setText(textLog.getText() + nome4 + " Pronto!\n");
 		
-		JLabel lblSoldi4 = new JLabel(soldi.toString());
+		lblSoldi4 = new JLabel(soldi.toString());
 		lblSoldi4.setBounds(586, 371, 46, 14);
 		framePlancia.getContentPane().add(lblSoldi4);
 		
-		JLabel lblVita4 = new JLabel(vita.toString());
+		lblVita4 = new JLabel(vita.toString());
 		lblVita4.setBounds(715, 371, 46, 14);
 		framePlancia.getContentPane().add(lblVita4);
 		
-		JLabel lblPunti4 = new JLabel("0");
+		lblPunti4 = new JLabel("0");
 		lblPunti4.setBounds(533, 411, 25, 14);
 		framePlancia.getContentPane().add(lblPunti4);
 		
@@ -370,8 +389,11 @@ public class Game {
 		btnCompraCarta4.setBounds(469, 557, 157, 23);
 		framePlancia.getContentPane().add(btnCompraCarta4);
 		
-		JButton btnFineTurno4 = new JButton("Fine Turno");
+		btnFineTurno4 = new JButton("Fine Turno");
 		btnFineTurno4.setBounds(636, 557, 159, 23);
+		btnFineTurno4.addActionListener(e->{
+			Turn.fineTurno();
+		});
 		framePlancia.getContentPane().add(btnFineTurno4);
 		
 		JComboBox comboMano4 = new JComboBox();
@@ -396,6 +418,11 @@ public class Game {
 		framePlancia.getContentPane().add(label_8);
 		//giocatore 4
 		}
+		
+		//passo le label dei vari valori
+		Turn.setPoints(lblPunti1, lblPunti2, lblPunti3, lblPunti4);
+		Turn.setLifeLbl(lblVita1, lblVita2, lblVita3, lblVita4);
+		Turn.setMoneyLbl(lblSoldi1, lblSoldi2, lblSoldi3, lblSoldi4);
 		
 		//imposto l'immagine del king
 		if(vec == 0) {
