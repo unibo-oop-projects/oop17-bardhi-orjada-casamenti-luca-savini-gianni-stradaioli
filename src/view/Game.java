@@ -15,7 +15,7 @@ import controller.Turn;
 
 public class Game {
 
-	JFrame framePlancia;
+	static JFrame framePlancia;
 	private String nome1;
 	private String nome2;
 	private String nome3;
@@ -28,8 +28,10 @@ public class Game {
 	private String icona2;
 	private String icona3;
 	private String icona4;
-	JButton btnK4;
-	JButton btnK3;
+	private static JButton btnK4;
+	private static JButton btnK3;
+	private static JButton btnK2;
+	private static JButton btnK1;
 	private static JTextPane textLog;
 	private static JButton btnDado1;
 	private static JButton btnDado2;
@@ -43,8 +45,14 @@ public class Game {
 	private JButton btnFineTurno2;
 	private JButton btnFineTurno3;
 	private JButton btnFineTurno4;
+	private static JLabel lblSoldi1;
+	private static JLabel lblSoldi2;
+	private static JLabel lblPunti1;
+	private static JLabel lblPunti2;
 	private static JLabel lblPunti3;
 	private static JLabel lblPunti4;
+	private static JLabel lblVita1;
+	private static JLabel lblVita2;
 	private static JLabel lblVita3;
 	private static JLabel lblVita4;
 	private static JLabel lblSoldi3;
@@ -181,19 +189,19 @@ public class Game {
 		framePlancia.getContentPane().add(lblNome1);
 		textLog.setText(textLog.getText() + nome1 + " Pronto!\n");
 		
-		JLabel lblSoldi1 = new JLabel(soldi.toString());
+		lblSoldi1 = new JLabel(soldi.toString());
 		lblSoldi1.setBounds(151, 37, 46, 14);
 		framePlancia.getContentPane().add(lblSoldi1);
 		
-		JLabel lblVita1 = new JLabel(vita.toString());
+		lblVita1 = new JLabel(vita.toString());
 		lblVita1.setBounds(265, 37, 46, 14);
 		framePlancia.getContentPane().add(lblVita1);
 		
-		JLabel lblPunti1 = new JLabel("0");
+		lblPunti1 = new JLabel("0");
 		lblPunti1.setBounds(87, 78, 25, 14);
 		framePlancia.getContentPane().add(lblPunti1);
 		
-		JButton btnK1 = new JButton("");
+		btnK1 = new JButton("");
 		btnK1.setBounds(23, 107, 89, 89);
 		framePlancia.getContentPane().add(btnK1);
 		
@@ -241,19 +249,19 @@ public class Game {
 		framePlancia.getContentPane().add(lblNome2);
 		textLog.setText(textLog.getText() + nome2 + " Pronto!\n");
 		
-		JLabel lblSoldi2 = new JLabel(soldi.toString());
+		lblSoldi2 = new JLabel(soldi.toString());
 		lblSoldi2.setBounds(586, 37, 46, 14);
 		framePlancia.getContentPane().add(lblSoldi2);
 		
-		JLabel lblVita2 = new JLabel(vita.toString());
+		lblVita2 = new JLabel(vita.toString());
 		lblVita2.setBounds(715, 37, 46, 14);
 		framePlancia.getContentPane().add(lblVita2);
 		
-		JLabel lblPunti2 = new JLabel("0");
+		lblPunti2 = new JLabel("0");
 		lblPunti2.setBounds(533, 78, 25, 14);
 		framePlancia.getContentPane().add(lblPunti2);
 		
-		JButton btnK2 = new JButton("");
+		btnK2 = new JButton("");
 		btnK2.setBounds(469, 107, 89, 89);
 		framePlancia.getContentPane().add(btnK2);
 		
@@ -423,6 +431,7 @@ public class Game {
 		Turn.setPoints(lblPunti1, lblPunti2, lblPunti3, lblPunti4);
 		Turn.setLifeLbl(lblVita1, lblVita2, lblVita3, lblVita4);
 		Turn.setMoneyLbl(lblSoldi1, lblSoldi2, lblSoldi3, lblSoldi4);
+		Turn.setCrown(btnK1, btnK2, btnK3, btnK4);
 		
 		//imposto l'immagine del king
 		if(vec == 0) {
@@ -467,6 +476,10 @@ public class Game {
 	/*metodo per scrivere i log*/
 	public static void logger(String log) {
 		textLog.setText(textLog.getText() + log + "\n");
+	}
+	
+	public static JFrame getFrame() {
+		return framePlancia;
 	}
 	
 }
