@@ -17,6 +17,8 @@ public class PlayerImpl implements Player {
     private boolean king; // flag to know if the player is the King
     private final List<Card> playerCards; // player's cards
     private final int maxLife;
+   
+    private int hash;
     /**
      * complete costructor, with all fields.
      * @param name Player's name.
@@ -34,31 +36,26 @@ public class PlayerImpl implements Player {
 
     @Override
     public String getName() {
-
         return this.name;
     }
 
     @Override
     public int getLife() {
-
         return this.life;
     }
 
     @Override
     public int getMoney() {
-
         return this.money;
     }
 
     @Override
     public int getPoints() {
-
         return this.level;
     }
 
     @Override
     public List<Card> getPlayerCards() {
-
         return this.playerCards;
     }
 
@@ -83,8 +80,6 @@ public class PlayerImpl implements Player {
         this.money = decrease(this.money, money);
     }
 
-    
-
 	@Override
     public void earnMoney(final int money) {
         loseMoney(-money);
@@ -97,7 +92,6 @@ public class PlayerImpl implements Player {
 
     @Override
     public void rechargeLife(final int life) {
-
         // controllo se supero il valore massimo di vita, in quel caso la vita =
         // MAX
         this.life = this.life + life > maxLife ? maxLife : this.life + life;
@@ -105,13 +99,11 @@ public class PlayerImpl implements Player {
 
     @Override
     public void decreasePoints(final int points) {
-
         this.level = decrease(this.level, points);
     }
 
     @Override
     public void increasePoints(final int point) {
-
         decreasePoints(-point);
     }
 
@@ -141,9 +133,29 @@ public class PlayerImpl implements Player {
     public boolean isKing() {
         return this.king;
     }
-    private int decrease(int value, int loss) {
-		// TODO Auto-generated method stub
+    
+    @Override
+    public int hashCode() {
+        if (hash == 0) {
+            hash = name.hashCode() ^ life ^ money ^ level ^ playerCards.hashCode() ^ maxLife;
+        }
+        return hash;
+    }
+    
+    @Override
+    public boolean equals(final Object o) {
+        if (o instanceof PlayerImpl) {
+            final PlayerImpl p = (PlayerImpl) o;
+            return this.name.equals(p.getName())
+                    && this.life == p.getLife()
+                    && this.money == p.getMoney()
+                    && this.level == p.getPoints()
+                    && this.playerCards.equals(p.getPlayerCards());
+        }
+        return false;
+    }
+    
+    private int decrease(final int value, final int loss) {
 		return value - loss < 0 ? 0 : value - loss;
 	}
-
 }
