@@ -1,42 +1,84 @@
 package view;
 
-import java.awt.EventQueue;
 import java.awt.GraphicsEnvironment;
 import java.awt.Rectangle;
+import java.util.Random;
 
-import javax.swing.JFrame;
-import java.awt.GridBagLayout;
-import javax.swing.BoxLayout;
-import javax.swing.JLabel;
-import javax.swing.JButton;
-import javax.swing.JTextPane;
-import javax.swing.JComboBox;
 import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JTextPane;
+
+import controller.Turn;
 
 public class Game {
 
-	JFrame framePlancia;
-
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					Game window = new Game();
-					window.framePlancia.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
-
+	static JFrame framePlancia;
+	private String nome1;
+	private String nome2;
+	private String nome3;
+	private String nome4;
+	private Integer punti;
+	private Integer soldi;
+	private Integer vita;
+	private static int numero;
+	private String icona1;
+	private String icona2;
+	private String icona3;
+	private String icona4;
+	private static JButton btnK4;
+	private static JButton btnK3;
+	private static JButton btnK2;
+	private static JButton btnK1;
+	private static JTextPane textLog;
+	private static JButton btnDado1;
+	private static JButton btnDado2;
+	private static JButton btnDado3;
+	private static JButton btnDado4;
+	private static JButton btnDado5;
+	private static JButton btnDado6;
+	private JButton btnLanciaDadi;
+	private JButton btnConfermaLancio;
+	private JButton btnFineTurno1;
+	private JButton btnFineTurno2;
+	private JButton btnFineTurno3;
+	private JButton btnFineTurno4;
+	private static JLabel lblSoldi1;
+	private static JLabel lblSoldi2;
+	private static JLabel lblPunti1;
+	private static JLabel lblPunti2;
+	private static JLabel lblPunti3;
+	private static JLabel lblPunti4;
+	private static JLabel lblVita1;
+	private static JLabel lblVita2;
+	private static JLabel lblVita3;
+	private static JLabel lblVita4;
+	private static JLabel lblSoldi3;
+	private static JLabel lblSoldi4;
+	
 	/**
 	 * Create the application.
 	 */
 	public Game() {
+		initialize();
+	}
+	
+	/*costruttore con elementi*/
+	public Game(String nome1, String nome2, String nome3, String nome4, int vita, int punti, int soldi, int numero, String icona1, String icona2, String icona3, String icona4) {
+		this.nome1 = nome1;
+		this.nome2 = nome2;
+		this.nome3 = nome3;
+		this.nome4 = nome4;
+		this.vita = vita;
+		this.soldi = soldi;
+		this.punti = punti;
+		this.numero = numero;
+		this.icona1 = icona1;
+		this.icona2 = icona2;
+		this.icona3 = icona3;
+		this.icona4 = icona4;
 		initialize();
 	}
 
@@ -44,6 +86,8 @@ public class Game {
 	 * Initialize the contents of the frame.
 	 */
 	private void initialize() {
+		Turn.setMaxLife(vita); //setto nel turno il valore massimo della vita
+	
 		framePlancia = new JFrame();
 		GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
 		Rectangle r = env.getMaximumWindowBounds();
@@ -51,235 +95,391 @@ public class Game {
 		framePlancia.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		framePlancia.getContentPane().setLayout(null);
 		
-		JButton btnNewButton = new JButton("1");
-		btnNewButton.setBounds(905, 96, 46, 23);
-		framePlancia.getContentPane().add(btnNewButton);
+		//pannello log
+		textLog = new JTextPane();
+		textLog.setBounds(977, 185, 327, 474);
+		textLog.setText("Che la battaglia per Forlì abbia inizio!" + "\n");
+		framePlancia.getContentPane().add(textLog);
+		//pannello log
 		
-		JButton btnNewButton_1 = new JButton("2");
-		btnNewButton_1.setBounds(977, 96, 46, 23);
-		framePlancia.getContentPane().add(btnNewButton_1);
+		//bottoni dadi
+		btnDado1 = new JButton("1");
+		btnDado1.setBounds(905, 96, 46, 23);
+		framePlancia.getContentPane().add(btnDado1);
 		
-		JButton btnNewButton_2 = new JButton("3");
-		btnNewButton_2.setBounds(1045, 96, 46, 23);
-		framePlancia.getContentPane().add(btnNewButton_2);
+		btnDado2 = new JButton("2");
+		btnDado2.setBounds(977, 96, 46, 23);
+		framePlancia.getContentPane().add(btnDado2);
 		
-		JButton btnNewButton_3 = new JButton("4");
-		btnNewButton_3.setBounds(1116, 96, 46, 23);
-		framePlancia.getContentPane().add(btnNewButton_3);
+		btnDado3 = new JButton("3");
+		btnDado3.setBounds(1045, 96, 46, 23);
+		framePlancia.getContentPane().add(btnDado3);
 		
-		JButton btnNewButton_4 = new JButton("5");
-		btnNewButton_4.setBounds(1190, 96, 46, 23);
-		framePlancia.getContentPane().add(btnNewButton_4);
+		btnDado4 = new JButton("4");
+		btnDado4.setBounds(1116, 96, 46, 23);
+		framePlancia.getContentPane().add(btnDado4);
 		
-		JButton btnNewButton_5 = new JButton("6");
-		btnNewButton_5.setBounds(1258, 96, 46, 23);
-		framePlancia.getContentPane().add(btnNewButton_5);
+		btnDado5 = new JButton("5");
+		btnDado5.setBounds(1190, 96, 46, 23);
+		framePlancia.getContentPane().add(btnDado5);
 		
-		JButton btnNewButton_6 = new JButton("Lancia");
-		btnNewButton_6.setBounds(977, 140, 114, 23);
-		framePlancia.getContentPane().add(btnNewButton_6);
+		btnDado6 = new JButton("6");
+		btnDado6.setBounds(1258, 96, 46, 23);
+		framePlancia.getContentPane().add(btnDado6);
 		
-		JButton btnNewButton_7 = new JButton("Conferma");
-		btnNewButton_7.setBounds(1116, 140, 120, 23);
-		framePlancia.getContentPane().add(btnNewButton_7);
+		btnLanciaDadi = new JButton("Lancia");
+		btnLanciaDadi.setBounds(977, 140, 114, 23);
+		framePlancia.getContentPane().add(btnLanciaDadi);
+		
+		btnConfermaLancio = new JButton("Conferma");
+		btnConfermaLancio.setBounds(1116, 140, 120, 23);
+		btnConfermaLancio.addActionListener(e->{
+			Turn.solveDice();
+		});
+		framePlancia.getContentPane().add(btnConfermaLancio);
 		
 		JLabel lblDadi = new JLabel("Dadi");
 		lblDadi.setBounds(1088, 11, 46, 14);
 		framePlancia.getContentPane().add(lblDadi);
+				//immagini dadi
+				JLabel lblDado1 = new JLabel("");
+				lblDado1.setIcon(new ImageIcon(Game.class.getResource("/res/1.png")));
+				lblDado1.setBounds(905, 45, 46, 40);
+				framePlancia.getContentPane().add(lblDado1);
+				
+				JLabel lblDado2 = new JLabel("");
+				lblDado2.setIcon(new ImageIcon(Game.class.getResource("/res/2.png")));
+				lblDado2.setBounds(977, 45, 46, 40);
+				framePlancia.getContentPane().add(lblDado2);
+				
+				JLabel lblDado3 = new JLabel("");
+				lblDado3.setIcon(new ImageIcon(Game.class.getResource("/res/3.png")));
+				lblDado3.setBounds(1045, 45, 46, 40);
+				framePlancia.getContentPane().add(lblDado3);
+				
+				JLabel lblDado4 = new JLabel("");
+				lblDado4.setIcon(new ImageIcon(Game.class.getResource("/res/4.png")));
+				lblDado4.setBounds(1116, 45, 46, 40);
+				framePlancia.getContentPane().add(lblDado4);
+				
+				JLabel lblDado5 = new JLabel("");
+				lblDado5.setIcon(new ImageIcon(Game.class.getResource("/res/5.png")));
+				lblDado5.setBounds(1190, 45, 46, 40);
+				framePlancia.getContentPane().add(lblDado5);
+				
+				JLabel lblDado6 = new JLabel("");
+				lblDado6.setIcon(new ImageIcon(Game.class.getResource("/res/6.png")));
+				lblDado6.setBounds(1258, 45, 46, 40);
+				framePlancia.getContentPane().add(lblDado6);
+				//immagini dadi
+				Turn.setDices(lblDado1, lblDado2, lblDado3, lblDado4, lblDado5, lblDado6);
+				Turn.setBtnDice(btnDado1, btnDado2, btnDado3, btnDado4, btnDado5, btnDado6);
+		//bottoni dadi
 		
-		JTextPane textPane = new JTextPane();
-		textPane.setBounds(977, 185, 327, 474);
-		framePlancia.getContentPane().add(textPane);
 		
-		JLabel lblNewLabel_6 = new JLabel("Nome 1");
-		lblNewLabel_6.setBounds(32, 37, 46, 14);
-		framePlancia.getContentPane().add(lblNewLabel_6);
 		
-		JLabel lblNewLabel_7 = new JLabel("Soldi 1 ");
-		lblNewLabel_7.setBounds(151, 37, 46, 14);
-		framePlancia.getContentPane().add(lblNewLabel_7);
+		//random scelta del king
+		Random k = new Random();
+		int vec = k.nextInt(numero);
+		//random scelta del king
 		
-		JLabel lblNewLabel_8 = new JLabel("Vita 1");
-		lblNewLabel_8.setBounds(245, 37, 46, 14);
-		framePlancia.getContentPane().add(lblNewLabel_8);
+		//giocatore 1
+		JLabel lblNome1 = new JLabel(nome1);
+		lblNome1.setBounds(32, 37, 60, 14);
+		framePlancia.getContentPane().add(lblNome1);
+		textLog.setText(textLog.getText() + nome1 + " Pronto!\n");
 		
-		JLabel lblNewLabel_9 = new JLabel("Punti 1");
-		lblNewLabel_9.setBounds(32, 78, 46, 14);
-		framePlancia.getContentPane().add(lblNewLabel_9);
+		lblSoldi1 = new JLabel(soldi.toString());
+		lblSoldi1.setBounds(151, 37, 46, 14);
+		framePlancia.getContentPane().add(lblSoldi1);
 		
-		JLabel lblNome = new JLabel("Nome 2");
-		lblNome.setBounds(469, 37, 46, 14);
-		framePlancia.getContentPane().add(lblNome);
+		lblVita1 = new JLabel(vita.toString());
+		lblVita1.setBounds(265, 37, 46, 14);
+		framePlancia.getContentPane().add(lblVita1);
 		
-		JLabel lblSoldi = new JLabel("Soldi 2 ");
-		lblSoldi.setBounds(586, 37, 46, 14);
-		framePlancia.getContentPane().add(lblSoldi);
+		lblPunti1 = new JLabel("0");
+		lblPunti1.setBounds(87, 78, 25, 14);
+		framePlancia.getContentPane().add(lblPunti1);
 		
-		JLabel lblVita = new JLabel("Vita 2");
-		lblVita.setBounds(715, 37, 46, 14);
-		framePlancia.getContentPane().add(lblVita);
+		btnK1 = new JButton("");
+		btnK1.setBounds(23, 107, 89, 89);
+		framePlancia.getContentPane().add(btnK1);
 		
-		JLabel lblPunti = new JLabel("Punti 2");
-		lblPunti.setBounds(469, 78, 46, 14);
-		framePlancia.getContentPane().add(lblPunti);
+		JLabel lblMostro1 = new JLabel("Mostro 1");
+		lblMostro1.setIcon(new ImageIcon(Game.class.getResource("/res/"+icona1+".png")));
+		lblMostro1.setBounds(151, 78, 193, 118);
+		framePlancia.getContentPane().add(lblMostro1);
 		
-		JLabel lblNome_1 = new JLabel("Nome 3");
-		lblNome_1.setBounds(32, 371, 46, 14);
-		framePlancia.getContentPane().add(lblNome_1);
+		JButton btnCompraCarta1 = new JButton("Compra Carta");
+		btnCompraCarta1.setBounds(469, 234, 157, 23);
+		framePlancia.getContentPane().add(btnCompraCarta1);
 		
-		JLabel lblSoldi_1 = new JLabel("Soldi 3");
-		lblSoldi_1.setBounds(151, 371, 46, 14);
-		framePlancia.getContentPane().add(lblSoldi_1);
+		btnFineTurno1 = new JButton("Fine Turno");
+		btnFineTurno1.setBounds(190, 234, 154, 23);
+		btnFineTurno1.addActionListener(e->{
+			Turn.fineTurno();
+		});
+		framePlancia.getContentPane().add(btnFineTurno1);
 		
-		JLabel lblVita_1 = new JLabel("Vita 3");
-		lblVita_1.setBounds(245, 371, 46, 14);
-		framePlancia.getContentPane().add(lblVita_1);
+		JComboBox comboMano1 = new JComboBox();
+		comboMano1.setToolTipText("Mano");
+		comboMano1.setBounds(636, 268, 159, 20);
+		framePlancia.getContentPane().add(comboMano1);
 		
-		JLabel lblPunti_1 = new JLabel("Punti 3");
-		lblPunti_1.setBounds(32, 415, 46, 14);
-		framePlancia.getContentPane().add(lblPunti_1);
+		JButton btnUsaCarta1 = new JButton("Usa Carta");
+		btnUsaCarta1.setBounds(23, 268, 157, 23);
+		framePlancia.getContentPane().add(btnUsaCarta1);
 		
-		JLabel lblNome_2 = new JLabel("Nome 4");
-		lblNome_2.setBounds(469, 371, 46, 14);
-		framePlancia.getContentPane().add(lblNome_2);
-		
-		JLabel lblSoldi_2 = new JLabel("Soldi 4");
-		lblSoldi_2.setBounds(586, 371, 46, 14);
-		framePlancia.getContentPane().add(lblSoldi_2);
-		
-		JLabel lblVita_2 = new JLabel("Vita 4");
-		lblVita_2.setBounds(715, 371, 46, 14);
-		framePlancia.getContentPane().add(lblVita_2);
-		
-		JLabel lblPunti_2 = new JLabel("Punti 4");
-		lblPunti_2.setBounds(469, 415, 46, 14);
-		framePlancia.getContentPane().add(lblPunti_2);
-		
-		JButton btnK = new JButton("K");
-		btnK.setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
-		btnK.setBounds(23, 107, 89, 89);
-		framePlancia.getContentPane().add(btnK);
-		
-		JButton btnK_1 = new JButton("");
-		btnK_1.setBounds(469, 107, 89, 89);
-		framePlancia.getContentPane().add(btnK_1);
-		
-		JButton btnK_2 = new JButton("");
-		btnK_2.setBounds(32, 440, 89, 89);
-		framePlancia.getContentPane().add(btnK_2);
-		
-		JButton btnK_3 = new JButton("");
-		btnK_3.setBounds(469, 440, 89, 89);
-		framePlancia.getContentPane().add(btnK_3);
-		
-		JLabel lblMostro = new JLabel("Mostro 3");
-		lblMostro.setBounds(151, 440, 140, 89);
-		framePlancia.getContentPane().add(lblMostro);
-		
-		JLabel lblMostro_1 = new JLabel("Mostro 4");
-		lblMostro_1.setBounds(586, 440, 175, 89);
-		framePlancia.getContentPane().add(lblMostro_1);
-		
-		JLabel lblMostro_2 = new JLabel("Mostro 1");
-		lblMostro_2.setBounds(151, 111, 140, 85);
-		framePlancia.getContentPane().add(lblMostro_2);
-		
-		JLabel lblMostro_3 = new JLabel("Mostro 2");
-		lblMostro_3.setBounds(586, 111, 175, 85);
-		framePlancia.getContentPane().add(lblMostro_3);
-		
-		JButton btnCompraCarta = new JButton("Compra Carta");
-		btnCompraCarta.setBounds(469, 234, 114, 23);
-		framePlancia.getContentPane().add(btnCompraCarta);
-		
-		JButton btnFineTurno = new JButton("Fine Turno");
-		btnFineTurno.setBounds(696, 234, 99, 23);
-		framePlancia.getContentPane().add(btnFineTurno);
-		
-		JComboBox comboBox = new JComboBox();
-		comboBox.setToolTipText("Mano");
-		comboBox.setBounds(593, 235, 93, 20);
-		framePlancia.getContentPane().add(comboBox);
-		
-		JButton btnCompraCarta_1 = new JButton("Compra Carta");
-		btnCompraCarta_1.setBounds(23, 234, 114, 23);
-		framePlancia.getContentPane().add(btnCompraCarta_1);
-		
-		JButton btnNewButton_8 = new JButton("Fine Turno");
-		btnNewButton_8.setBounds(245, 234, 99, 23);
-		framePlancia.getContentPane().add(btnNewButton_8);
-		
-		JComboBox comboBox_1 = new JComboBox();
-		comboBox_1.setToolTipText("Mano");
-		comboBox_1.setBounds(151, 235, 84, 20);
-		framePlancia.getContentPane().add(comboBox_1);
-		
-		JButton btnNewButton_9 = new JButton("Compra Carta");
-		btnNewButton_9.setBounds(32, 557, 114, 23);
-		framePlancia.getContentPane().add(btnNewButton_9);
-		
-		JButton btnNewButton_10 = new JButton("Fine Turno");
-		btnNewButton_10.setBounds(245, 557, 99, 23);
-		framePlancia.getContentPane().add(btnNewButton_10);
-		
-		JButton btnNewButton_11 = new JButton("Compra Carta");
-		btnNewButton_11.setBounds(469, 557, 114, 23);
-		framePlancia.getContentPane().add(btnNewButton_11);
-		
-		JButton btnNewButton_12 = new JButton("Fine Turno");
-		btnNewButton_12.setBounds(696, 557, 99, 23);
-		framePlancia.getContentPane().add(btnNewButton_12);
-		
-		JComboBox comboBox_2 = new JComboBox();
-		comboBox_2.setToolTipText("Mano");
-		comboBox_2.setBounds(151, 558, 89, 20);
-		framePlancia.getContentPane().add(comboBox_2);
-		
-		JComboBox comboBox_3 = new JComboBox();
-		comboBox_3.setToolTipText("Mano");
-		comboBox_3.setBounds(591, 558, 99, 20);
-		framePlancia.getContentPane().add(comboBox_3);
-		
-		JLabel lblNewLabel = new JLabel("");
-		lblNewLabel.setIcon(new ImageIcon(Game.class.getResource("/res/uno-png.png")));
-		lblNewLabel.setBounds(905, 45, 46, 40);
+		JLabel lblNewLabel = new JLabel("Soldi:");
+		lblNewLabel.setBounds(109, 37, 32, 14);
 		framePlancia.getContentPane().add(lblNewLabel);
 		
-		JLabel lblNewLabel_2 = new JLabel("");
-		lblNewLabel_2.setIcon(new ImageIcon(Game.class.getResource("/res/due-png.png")));
-		lblNewLabel_2.setBounds(977, 45, 46, 40);
-		framePlancia.getContentPane().add(lblNewLabel_2);
-		
-		JLabel lblNewLabel_1 = new JLabel("");
-		lblNewLabel_1.setIcon(new ImageIcon(Game.class.getResource("/res/tre-png.png")));
-		lblNewLabel_1.setBounds(1045, 45, 46, 40);
+		JLabel lblNewLabel_1 = new JLabel("Vita:");
+		lblNewLabel_1.setBounds(234, 37, 32, 14);
 		framePlancia.getContentPane().add(lblNewLabel_1);
 		
-		JLabel lblNewLabel_3 = new JLabel("");
-		lblNewLabel_3.setIcon(new ImageIcon(Game.class.getResource("/res/schiaffo-png.png")));
-		lblNewLabel_3.setBounds(1116, 45, 46, 40);
-		framePlancia.getContentPane().add(lblNewLabel_3);
+		JLabel lblDenaro = new JLabel("Punti:");
+		lblDenaro.setBounds(32, 78, 46, 14);
+		framePlancia.getContentPane().add(lblDenaro);
+		//giocatore 1
 		
-		JLabel lblNewLabel_4 = new JLabel("");
-		lblNewLabel_4.setIcon(new ImageIcon(Game.class.getResource("/res/vita-png.png")));
-		lblNewLabel_4.setBounds(1190, 45, 46, 40);
-		framePlancia.getContentPane().add(lblNewLabel_4);
+		//giocatore 2
+		JLabel lblNome2 = new JLabel(nome2);
+		lblNome2.setBounds(469, 37, 60, 14);
+		framePlancia.getContentPane().add(lblNome2);
+		textLog.setText(textLog.getText() + nome2 + " Pronto!\n");
 		
-		JLabel lblNewLabel_5 = new JLabel("");
-		lblNewLabel_5.setIcon(new ImageIcon(Game.class.getResource("/res/soldo-png.png")));
-		lblNewLabel_5.setBounds(1258, 45, 46, 40);
-		framePlancia.getContentPane().add(lblNewLabel_5);
+		lblSoldi2 = new JLabel(soldi.toString());
+		lblSoldi2.setBounds(586, 37, 46, 14);
+		framePlancia.getContentPane().add(lblSoldi2);
 		
-		JLabel lblNewLabel_10 = new JLabel("Carta 1");
-		lblNewLabel_10.setBounds(851, 207, 46, 14);
-		framePlancia.getContentPane().add(lblNewLabel_10);
+		lblVita2 = new JLabel(vita.toString());
+		lblVita2.setBounds(715, 37, 46, 14);
+		framePlancia.getContentPane().add(lblVita2);
 		
-		JLabel lblNewLabel_11 = new JLabel("Carta 2");
-		lblNewLabel_11.setBounds(851, 371, 46, 14);
-		framePlancia.getContentPane().add(lblNewLabel_11);
+		lblPunti2 = new JLabel("0");
+		lblPunti2.setBounds(533, 78, 25, 14);
+		framePlancia.getContentPane().add(lblPunti2);
 		
-		JLabel lblNewLabel_12 = new JLabel("Carta 3");
-		lblNewLabel_12.setBounds(851, 541, 46, 14);
-		framePlancia.getContentPane().add(lblNewLabel_12);
+		btnK2 = new JButton("");
+		btnK2.setBounds(469, 107, 89, 89);
+		framePlancia.getContentPane().add(btnK2);
+		
+		JLabel lblMostro2 = new JLabel("Mostro 2");
+		lblMostro2.setIcon(new ImageIcon(Game.class.getResource("/res/"+icona2+".png")));
+		lblMostro2.setBounds(586, 78, 193, 118);
+		framePlancia.getContentPane().add(lblMostro2);
+		
+		JComboBox comboMano2 = new JComboBox();
+		comboMano2.setToolTipText("Mano");
+		comboMano2.setBounds(190, 268, 154, 20);
+		framePlancia.getContentPane().add(comboMano2);
+		
+		JButton btnCompraCarta2 = new JButton("Compra Carta");
+		btnCompraCarta2.setBounds(23, 234, 157, 23);
+		framePlancia.getContentPane().add(btnCompraCarta2);
+		
+		JButton btnUsaCarta2 = new JButton("Usa Carta");
+		btnUsaCarta2.setBounds(469, 268, 157, 23);
+		framePlancia.getContentPane().add(btnUsaCarta2);
+		
+		btnFineTurno2 = new JButton("Fine Turno");
+		btnFineTurno2.setBounds(636, 234, 159, 23);
+		btnFineTurno2.addActionListener(e->{
+			Turn.fineTurno();
+		});
+		framePlancia.getContentPane().add(btnFineTurno2);
+		
+		JLabel label_6 = new JLabel("Punti:");
+		label_6.setBounds(469, 78, 46, 14);
+		framePlancia.getContentPane().add(label_6);
+		
+		JLabel label_1 = new JLabel("Soldi:");
+		label_1.setBounds(552, 37, 32, 14);
+		framePlancia.getContentPane().add(label_1);
+		
+		JLabel label_5 = new JLabel("Vita:");
+		label_5.setBounds(673, 37, 32, 14);
+		framePlancia.getContentPane().add(label_5);
+		//giocatore 2
+		
+		if(numero>2) {
+		// giocatore 3
+		JLabel lblNome3 = new JLabel(nome3);
+		lblNome3.setBounds(32, 371, 60, 14);
+		framePlancia.getContentPane().add(lblNome3);
+		textLog.setText(textLog.getText() + nome3 + " Pronto!\n");
+		
+		lblSoldi3 = new JLabel(soldi.toString());
+		lblSoldi3.setBounds(151, 371, 46, 14);
+		framePlancia.getContentPane().add(lblSoldi3);
+		
+		lblVita3 = new JLabel(vita.toString());
+		lblVita3.setBounds(245, 371, 46, 14);
+		framePlancia.getContentPane().add(lblVita3);
+		
+		lblPunti3 = new JLabel("0");
+		lblPunti3.setBounds(96, 411, 25, 14);
+		framePlancia.getContentPane().add(lblPunti3);
+		
+		btnK3 = new JButton("");
+		btnK3.setBounds(32, 440, 89, 89);
+		framePlancia.getContentPane().add(btnK3);
+		
+		JLabel lblMostro3 = new JLabel("Mostro 3");
+		lblMostro3.setIcon(new ImageIcon(Game.class.getResource("/res/"+icona3+".png")));
+		lblMostro3.setBounds(151, 411, 193, 118);
+		framePlancia.getContentPane().add(lblMostro3);
+		
+		JButton btnCompraCarta3 = new JButton("Compra Carta");
+		btnCompraCarta3.setBounds(32, 557, 148, 23);
+		framePlancia.getContentPane().add(btnCompraCarta3);
+		
+		btnFineTurno3 = new JButton("Fine Turno");
+		btnFineTurno3.setBounds(190, 557, 154, 23);
+		btnFineTurno3.addActionListener(e->{
+			Turn.fineTurno();
+		});
+		framePlancia.getContentPane().add(btnFineTurno3);
+		
+		JComboBox comboMano3 = new JComboBox();
+		comboMano3.setToolTipText("Mano");
+		comboMano3.setBounds(190, 591, 154, 20);
+		framePlancia.getContentPane().add(comboMano3);
+		
+		JButton btnUsaCarta3 = new JButton("Usa Carta");
+		btnUsaCarta3.setBounds(32, 591, 148, 23);
+		framePlancia.getContentPane().add(btnUsaCarta3);
+		
+		JLabel label = new JLabel("Soldi:");
+		label.setBounds(109, 371, 32, 14);
+		framePlancia.getContentPane().add(label);
+		
+		JLabel label_3 = new JLabel("Vita:");
+		label_3.setBounds(207, 371, 32, 14);
+		framePlancia.getContentPane().add(label_3);
+		
+		JLabel label_7 = new JLabel("Punti:");
+		label_7.setBounds(32, 411, 46, 14);
+		framePlancia.getContentPane().add(label_7);
+		//giocatore 3
+		}
+		
+		if(numero>3) {
+		//giocatore 4
+		JLabel lblNome4 = new JLabel(nome4);
+		lblNome4.setBounds(469, 371, 60, 14);
+		framePlancia.getContentPane().add(lblNome4);
+		textLog.setText(textLog.getText() + nome4 + " Pronto!\n");
+		
+		lblSoldi4 = new JLabel(soldi.toString());
+		lblSoldi4.setBounds(586, 371, 46, 14);
+		framePlancia.getContentPane().add(lblSoldi4);
+		
+		lblVita4 = new JLabel(vita.toString());
+		lblVita4.setBounds(715, 371, 46, 14);
+		framePlancia.getContentPane().add(lblVita4);
+		
+		lblPunti4 = new JLabel("0");
+		lblPunti4.setBounds(533, 411, 25, 14);
+		framePlancia.getContentPane().add(lblPunti4);
+		
+		btnK4 = new JButton("");
+		btnK4.setBounds(469, 440, 89, 89);
+		framePlancia.getContentPane().add(btnK4);
+		
+		JLabel lblMostro4 = new JLabel("Mostro 4");
+		lblMostro4.setIcon(new ImageIcon(Game.class.getResource("/res/"+icona4+".png")));
+		lblMostro4.setBounds(586, 411, 193, 118);
+		framePlancia.getContentPane().add(lblMostro4);	
+		
+		JButton btnCompraCarta4 = new JButton("Compra Carta");
+		btnCompraCarta4.setBounds(469, 557, 157, 23);
+		framePlancia.getContentPane().add(btnCompraCarta4);
+		
+		btnFineTurno4 = new JButton("Fine Turno");
+		btnFineTurno4.setBounds(636, 557, 159, 23);
+		btnFineTurno4.addActionListener(e->{
+			Turn.fineTurno();
+		});
+		framePlancia.getContentPane().add(btnFineTurno4);
+		
+		JComboBox comboMano4 = new JComboBox();
+		comboMano4.setToolTipText("Mano");
+		comboMano4.setBounds(636, 591, 159, 20);
+		framePlancia.getContentPane().add(comboMano4);
+		
+		JButton btnUsaCarta4 = new JButton("Usa Carta");
+		btnUsaCarta4.setBounds(469, 591, 157, 23);
+		framePlancia.getContentPane().add(btnUsaCarta4);
+		
+		JLabel label_2 = new JLabel("Soldi:");
+		label_2.setBounds(544, 371, 32, 14);
+		framePlancia.getContentPane().add(label_2);
+		
+		JLabel label_4 = new JLabel("Vita:");
+		label_4.setBounds(673, 371, 32, 14);
+		framePlancia.getContentPane().add(label_4);
+		
+		JLabel label_8 = new JLabel("Punti:");
+		label_8.setBounds(469, 411, 46, 14);
+		framePlancia.getContentPane().add(label_8);
+		//giocatore 4
+		}
+		
+		//passo le label dei vari valori
+		Turn.setPoints(lblPunti1, lblPunti2, lblPunti3, lblPunti4);
+		Turn.setLifeLbl(lblVita1, lblVita2, lblVita3, lblVita4);
+		Turn.setMoneyLbl(lblSoldi1, lblSoldi2, lblSoldi3, lblSoldi4);
+		Turn.setCrown(btnK1, btnK2, btnK3, btnK4);
+		
+		//imposto l'immagine del king
+		if(vec == 0) {
+			btnK1.setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
+		}else if(vec == 1) {
+			btnK2.setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
+		}else if(vec == 2) {
+			btnK3.setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
+		}else if(vec == 3) {
+			btnK4.setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
+		}
+		System.out.println(k);
+		System.out.println(vec);
+		Turn.setKing(vec);
+		//imposto l'immagine del king
+		
+		//carte
+		JButton btnCarta1 = new JButton("");
+		btnCarta1.setBounds(830, 182, 89, 128);
+		btnCarta1.setEnabled(false);
+		btnCarta1.setIcon(new ImageIcon(Game.class.getResource("/res/img031.png")));
+		framePlancia.getContentPane().add(btnCarta1);
+		
+		JButton btnCarta2 = new JButton("");
+		btnCarta2.setBounds(830, 337, 89, 128);
+		btnCarta2.setEnabled(false);
+		btnCarta2.setIcon(new ImageIcon(Game.class.getResource("/res/img032.png")));
+		framePlancia.getContentPane().add(btnCarta2);
+		
+		JButton btnCarta3 = new JButton("");
+		btnCarta3.setBounds(830, 493, 89, 128);
+		btnCarta3.setEnabled(false);
+		btnCarta3.setIcon(new ImageIcon(Game.class.getResource("/res/img040.png")));
+		btnCarta3.setToolTipText("Carta 3");
+		framePlancia.getContentPane().add(btnCarta3);	
+		//carte
+			
+		btnLanciaDadi.addActionListener(e->{
+			Turn.rollDice();
+		});
+		}
+	/*metodo per scrivere i log*/
+	public static void logger(String log) {
+		textLog.setText(textLog.getText() + log + "\n");
 	}
+	
+	public static JFrame getFrame() {
+		return framePlancia;
+	}
+	
 }

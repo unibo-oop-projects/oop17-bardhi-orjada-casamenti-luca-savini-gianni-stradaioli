@@ -1,38 +1,57 @@
 package view;
 
 import java.awt.EventQueue;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.util.stream.IntStream;
+
+import javax.swing.WindowConstants;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JComboBox;
 import javax.swing.JButton;
-import javax.swing.JSpinner;
-import javax.swing.SpinnerNumberModel;
+import controller.Turn;
+public class TestForm extends Home{
 
-public class TestForm {
-
-	JFrame frame;
-
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					TestForm window = new TestForm();
-					window.frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
+	class WindowEventHandler extends WindowAdapter {
+		  public void windowClosing(WindowEvent evt) { // operazione che si attiva alla chiusura della finestra
+			  EventQueue.invokeLater(new Runnable() {
+					public void run() {
+						try {
+							Home window = new Home();
+							window.frameHome.setVisible(true);
+						} catch (Exception e) {
+							e.printStackTrace();
+						}
+					}
+				});
+	      	  System.out.println(btnStart.getText());
+		  }
 	}
+	
+	JFrame frame;
+	public JComboBox<Integer> comboPlayer;
+	public JComboBox<Integer> comboPoint;
+	public JComboBox<Integer> comboLife;
+	public JComboBox<Integer> comboCash;
+	private static int nPlayer = 2;
+	private static int Life = 10;
+	private static int Cash = 0;
+	private static int Point = 20;
 
 	/**
 	 * Create the application.
 	 */
 	public TestForm() {
+		initialize();
+	}
+	/* costruttore con elementi*/
+	public TestForm(int nPlayer, int Life, int Cash, int Point) {
+		this.nPlayer = nPlayer;
+		this.Life = Life;
+		this.Cash = Cash;
+		this.Point = Point;
 		initialize();
 	}
 
@@ -42,7 +61,10 @@ public class TestForm {
 	private void initialize() {
 		frame = new JFrame();
 		frame.setBounds(100, 100, 450, 300);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frame.addWindowListener(new WindowEventHandler());
+		
+		frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+		
 		frame.getContentPane().setLayout(null);
 		
 		JLabel lblWelcome = new JLabel("Benvenuti in King of Forli'!");
@@ -52,30 +74,31 @@ public class TestForm {
 		JLabel lblPlayer = new JLabel("Seleziona il numero di giocatori: ");
 		lblPlayer.setBounds(46, 63, 243, 15);
 		frame.getContentPane().add(lblPlayer);
-		
-		JComboBox comboPlayer = new JComboBox();
+	
+		comboPlayer = new JComboBox<>();
 		comboPlayer.setBounds(354, 58, 50, 24);
-		comboPlayer.addItem("2");
-		comboPlayer.addItem("3");
-		comboPlayer.addItem("4");
+		IntStream.range(2, 5).forEach(comboPlayer::addItem);
+		comboPlayer.setSelectedItem(nPlayer);
+
 		frame.getContentPane().add(comboPlayer);
 		
 		JLabel lblPoint = new JLabel("Seleziona il punteggio da raggiungere: ");
 		lblPoint.setBounds(46, 99, 290, 15);
 		frame.getContentPane().add(lblPoint);
 		
-		JComboBox comboPoint = new JComboBox();
+		comboPoint = new JComboBox<>();
 		comboPoint.setBounds(354, 94, 50, 24);
-		comboPoint.addItem("10");
-		comboPoint.addItem("15");
-		comboPoint.addItem("20");
-		comboPoint.addItem("25");
-		comboPoint.addItem("30");
+		IntStream.range(2, 7).map(i -> i*5).forEach(comboPoint::addItem);
+		comboPoint.setSelectedItem(Point);
 		frame.getContentPane().add(comboPoint);
 		
 		JButton btnAvanti = new JButton("Avanti");
-		btnAvanti.setBounds(172, 230, 117, 25);
+		btnAvanti.setBounds(240, 230, 117, 25);
 		frame.getContentPane().add(btnAvanti);
+		
+		JButton btnIndietro = new JButton("Indietro");
+		btnIndietro.setBounds(80, 230, 117, 25);
+		frame.getContentPane().add(btnIndietro);
 		
 		//SpinnerNumberModel model1 = new SpinnerNumberModel(10.0, 0.0, 30.0, 1.0); 
 		//SpinnerNumberModel model2 = new SpinnerNumberModel(10.0, 0.0, 30.0, 1.0); 
@@ -88,39 +111,54 @@ public class TestForm {
 		lblCash.setBounds(46, 165, 218, 15);
 		frame.getContentPane().add(lblCash);
 		
-		JComboBox comboCash = new JComboBox();
+		comboCash = new JComboBox<>();
 		comboCash.setBounds(354, 160, 50, 24);
+		IntStream.range(0, 11).forEach(comboCash::addItem);
+		comboCash.setSelectedItem(Cash);
 		frame.getContentPane().add(comboCash);
-		comboCash.addItem("0");
-		comboCash.addItem("1");
-		comboCash.addItem("2");
-		comboCash.addItem("3");
-		comboCash.addItem("4");
-		comboCash.addItem("5");
-		comboCash.addItem("6");
-		comboCash.addItem("7");
-		comboCash.addItem("8");
-		comboCash.addItem("9");
-		comboCash.addItem("10");
+
 		
-		JComboBox comboLife = new JComboBox();
+		comboLife = new JComboBox<>();
 		comboLife.setBounds(354, 127, 50, 24);
+		IntStream.range(2, 5).map(i -> i*5).forEach(comboLife::addItem);
+		comboLife.setSelectedItem(Life);
 		frame.getContentPane().add(comboLife);
-		comboLife.addItem("10");
-		comboLife.addItem("15");
-		comboLife.addItem("20");
+//		comboLife.addItem(10);
+//		comboLife.addItem(15);
+//		comboLife.addItem(20);
 		
-		btnAvanti.addActionListener(e ->{
+		btnAvanti.addActionListener(e ->{	
+			
 			EventQueue.invokeLater(new Runnable() {
 				public void run() {
 					try {
-						NameForm window = new NameForm();
+						NameForm window = new NameForm((int)comboPlayer.getSelectedItem(), (int)comboLife.getSelectedItem(),(int)comboCash.getSelectedItem(), (int)comboPoint.getSelectedItem() );
+						System.out.println("combo   " + comboPlayer.getSelectedItem());
 						window.frameName.setVisible(true);
 					} catch (Exception e) {
 						e.printStackTrace();
 					}
 				}
 			});
+			frame.dispose();
+		});
+		
+		btnIndietro.addActionListener(f -> {
+			System.out.println(comboPlayer.getSelectedItem());
+			System.out.println(comboPoint.getSelectedItem());
+			System.out.println(comboLife.getSelectedItem());
+			System.out.println(comboCash.getSelectedItem());
+			EventQueue.invokeLater(new Runnable() {
+				public void run() {
+					try {
+						Home window = new Home();
+						window.frameHome.setVisible(true);
+					} catch (Exception e) {
+						e.printStackTrace();
+					}
+				}
+			});
+			frame.dispose();
 		});
 	}
 }
