@@ -1,109 +1,116 @@
 package model.player;
 
 import java.util.List;
-import java.util.Set;
 
 import model.deck.Card;
 import model.dice.Dice;
+
+/**
+ * 
+ * This interface represents the contract of Player class, or rather all action which Player can does.
+ *
+ */
 public interface Player {
 
     /**
      * Returns the player's name.
-     * @return
+     * @return Player's name.
      */
-    public String getName();
+    String getName();
 
     /**
      * Return player's life points.
-     * @return
+     * @return Player's life.
      */
-    public int getLife();
+    int getLife();
 
     /**
      * Return player's  money.
-     * @return
+     * @return Player's moneys.
      */
-    public int getMoney();
+    int getMoney();
 
     /**
      * Return player's  points.
-     * @return
+     * @return Player's points.
      */
-    public int getPoints();
+    int getPoints();
 
     /**
      * Return player's equipment cards.
-     * @return
+     * @return All player's cards. 
      */
-    public List<Card> getPlayerCards();
+    List<Card> getPlayerCards();
 
     /**
      * That allows a player to active the effect of the card.
+     * @param indice is number of card to active.
      */
-	void useCard(int indice);
+    void useCard(int indice);
 
     /**
      * Decreases the player's money.
-     * @param money
+     * @param money is how many money player loses.
      */
-    public void loseMoney(int money);
+    void loseMoney(int money);
 
     /**
      * Increases the player's money.
-     * @param money
+     * @param money is how many money player earns.
      */
-    public void earnMoney(int money);
+    void earnMoney(int money);
 
     /**
      * Decrease the player's life points.
-     * @param damage
+     * @param damage is how many damage player takes.
      */
-    public void takeDamages(int damage);
+    void takeDamages(int damage);
 
     /**
      * Increases the player's life points.
-     * @param life
+     * @param life is how many life player reufull's himself.
      */
-    public void rechargeLife(int life);
+    void rechargeLife(int life);
 
     /**
      * Decreases the player's points.
      * @param point
      */
-    public void decreasePoints(int point);
+    void decreasePoints(int point);
 
     /**
      * Inecreases the player's points.
      * @param point
      */
-    public void increasePoints(int point);
+    void increasePoints(int point);
 
     /**
      * Roll all the dices; it returns the  result.
      * @return
      */
-    public List<Dice> rollDices();
+    List<Dice> rollDices();
     /**
      * Re-rolls the selected dices; it returns the  result.
      * @param dices 
      * @return
      */
-    public List<Dice> rerollDices(List<Dice> dices);
+    List<Dice> rerollDices(List<Dice> dices);
 
     /**
      * Changes the  state from normal player to king, or from king to normal player.
      */
-    public void changeRule();
+    void changeRule();
 
     /**
      * This method permits a player to buy a card on the filed if the player has enough money. Otherwise it throws  the "NotEnoughMoneyException" exception.
+     * @param players TODO
      */
-    public void pickCard(Card card);
-
+    void pickCard(Card card, List<Player> players);
     /**
-     * This method return if player is alive or dead
+     * This method return if player is alive or dead.
+     * @return true if player is alive (life > 0), false otherwise.
      */
-    public boolean isAlive();
+    boolean isAlive();
     /**
      * 
      * @return true if the player is king, false otherwise.
