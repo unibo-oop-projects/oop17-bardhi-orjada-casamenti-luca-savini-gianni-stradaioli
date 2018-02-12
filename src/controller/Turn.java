@@ -312,6 +312,10 @@ public class Turn extends TestForm{
 			}
 			System.out.println(index);
 			currentPlayer = players.get(index);
+			if(currentPlayer.isKing()) {
+				currentPlayer.increasePoints(2);
+				points.get(index).setText(String.valueOf(players.get(index).getPoints()));
+			}
 			System.out.println(currentPlayer.getName()+" - "+currentPlayer.getLife()+ " - "+currentPlayer.getMoney()+ " - "+currentPlayer.getPoints());
 			otherPlayer.clear();
 			for (int i = 0; i < players.size(); i++) {
@@ -346,7 +350,7 @@ public class Turn extends TestForm{
 	public static void setKing(int k) {
 		index = k;
 		players.get(k).changeRule();
-		players.get(k).increasePoints(2);
+		players.get(k).increasePoints(1);
 		currentPlayer = players.get(k);
 		//otherPlayer = players.stream().filter(p->!p.isKing()).collect(Collectors.toList());
 		for (int i = 0; i < players.size(); i++) {
@@ -403,7 +407,7 @@ public class Turn extends TestForm{
 			  }
 		  });
 		  currentPlayer.changeRule();
-		  currentPlayer.increasePoints(2);
+		  currentPlayer.increasePoints(1);
 		  btnCrown.forEach(b->b.setIcon(null));
 		  btnCrown.get(index).setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
 		  for (int i = 0; i < players.size(); i++) {
