@@ -321,6 +321,7 @@ public class Turn extends TestForm{
 				}
 			}
 			//otherPlayer = players.stream().filter(p->!p.equals(currentPlayer)).collect(Collectors.toList());
+			Game.clearLog();
 			Game.logger(currentPlayer.getName() + " INIZIO TURNO");
 			endDice = false;
 			lanci = 0;
