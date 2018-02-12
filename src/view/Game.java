@@ -207,7 +207,7 @@ public class Game {
 		
 		JLabel lblMostro1 = new JLabel("Mostro 1");
 		lblMostro1.setIcon(new ImageIcon(Game.class.getResource("/res/"+icona1+".png")));
-		lblMostro1.setBounds(151, 78, 193, 118);
+		lblMostro1.setBounds(141, 78, 118, 118);
 		framePlancia.getContentPane().add(lblMostro1);
 		
 		JButton btnCompraCarta1 = new JButton("Compra Carta");
@@ -267,7 +267,7 @@ public class Game {
 		
 		JLabel lblMostro2 = new JLabel("Mostro 2");
 		lblMostro2.setIcon(new ImageIcon(Game.class.getResource("/res/"+icona2+".png")));
-		lblMostro2.setBounds(586, 78, 193, 118);
+		lblMostro2.setBounds(586, 78, 118, 118);
 		framePlancia.getContentPane().add(lblMostro2);
 		
 		JComboBox comboMano2 = new JComboBox();
@@ -328,7 +328,7 @@ public class Game {
 		
 		JLabel lblMostro3 = new JLabel("Mostro 3");
 		lblMostro3.setIcon(new ImageIcon(Game.class.getResource("/res/"+icona3+".png")));
-		lblMostro3.setBounds(151, 411, 193, 118);
+		lblMostro3.setBounds(151, 411, 118, 118);
 		framePlancia.getContentPane().add(lblMostro3);
 		
 		JButton btnCompraCarta3 = new JButton("Compra Carta");
@@ -390,7 +390,7 @@ public class Game {
 		
 		JLabel lblMostro4 = new JLabel("Mostro 4");
 		lblMostro4.setIcon(new ImageIcon(Game.class.getResource("/res/"+icona4+".png")));
-		lblMostro4.setBounds(586, 411, 193, 118);
+		lblMostro4.setBounds(586, 411, 118, 118);
 		framePlancia.getContentPane().add(lblMostro4);	
 		
 		JButton btnCompraCarta4 = new JButton("Compra Carta");
