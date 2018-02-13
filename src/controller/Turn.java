@@ -3,6 +3,7 @@ package controller;
 import java.awt.EventQueue;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.stream.Collectors;
 
 import javax.swing.ImageIcon;
@@ -110,9 +111,13 @@ public class Turn extends TestForm{
 		btnCard.add(c2);
 		btnCard.add(c3);
 		mazzo.createDeck();
+		mazzo.showFieldCards().forEach(e-> {
+			Game.logger("Inserita carta "+e.getName()+" al prezzo di "+e.getPrice());
+		});
 		for (int i = 0; i < 3; i++) {
 			System.out.println("p -"+mazzo.showFieldCards().get(i).getPrice());
 		}
+		actionBtn();
 	}
 	
 	public static void setBtnDice(JButton d1,JButton d2,JButton d3,JButton d4,JButton d5,JButton d6) {
@@ -349,6 +354,7 @@ public class Turn extends TestForm{
 			Game.logger(currentPlayer.getName() + " INIZIO TURNO");
 			endDice = false;
 			lanci = 0;
+			btnCard.forEach(c -> c.setEnabled(false));
 		}
 	}
 	/*fine turno*/
@@ -453,6 +459,32 @@ public class Turn extends TestForm{
 		indiceCarte = 0;
 	}
 	
+	public static void actionBtn() {
+		btnCard.forEach(c -> {
+			c.addActionListener(e-> {
+				mazzo.showFieldCards().get(btnCard.indexOf(c)).activeCard(currentPlayer, otherPlayer);
+				currentPlayer.loseMoney(mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice());
+				System.out.println("attivata carta "+btnCard.indexOf(c) + " da "+currentPlayer.getName());
+				mazzo.showFieldCards().remove(btnCard.indexOf(c));
+				mazzo.addCard(btnCard.indexOf(c));
+				Game.logger("Aggiunta al campo carta " + mazzo.showFieldCards().get(btnCard.indexOf(c)).getName()+" - costo "+mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice());
+				btnCard.forEach(b ->{
+					if(mazzo.showFieldCards().get(btnCard.indexOf(b)).getPrice()>currentPlayer.getMoney()) {
+						b.setEnabled(false);
+					}
+				});
+				Random icon = new Random();
+				int nomeIcona = icon.nextInt(18)+31;
+				c.setIcon(new ImageIcon(Game.class.getResource("/res/"+String.valueOf(nomeIcona)+".png")));
+				for (int i = 0; i < players.size(); i++) {
+					playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
+					money.get(i).setText(String.valueOf(players.get(i).getMoney()));
+					points.get(i).setText(String.valueOf(players.get(i).getPoints()));
+			  }
+			});
+		});
+		mazzo.showFieldCards().forEach(b -> System.out.println(b.getPrice() +"  " + b.getName()));
+	}
 	
 	
 

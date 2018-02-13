@@ -459,19 +459,19 @@ public class Game {
 		btnCarta1 = new JButton("");
 		btnCarta1.setBounds(830, 182, 89, 128);
 		btnCarta1.setEnabled(false);
-		btnCarta1.setIcon(new ImageIcon(Game.class.getResource("/res/img031.png")));
+		btnCarta1.setIcon(new ImageIcon(Game.class.getResource("/res/31.png")));
 		framePlancia.getContentPane().add(btnCarta1);
 		
 		btnCarta2 = new JButton("");
 		btnCarta2.setBounds(830, 337, 89, 128);
 		btnCarta2.setEnabled(false);
-		btnCarta2.setIcon(new ImageIcon(Game.class.getResource("/res/img032.png")));
+		btnCarta2.setIcon(new ImageIcon(Game.class.getResource("/res/32.png")));
 		framePlancia.getContentPane().add(btnCarta2);
 		
 		btnCarta3 = new JButton("");
 		btnCarta3.setBounds(830, 493, 89, 128);
 		btnCarta3.setEnabled(false);
-		btnCarta3.setIcon(new ImageIcon(Game.class.getResource("/res/img040.png")));
+		btnCarta3.setIcon(new ImageIcon(Game.class.getResource("/res/33.png")));
 		btnCarta3.setToolTipText("Carta 3");
 		framePlancia.getContentPane().add(btnCarta3);	
 		
