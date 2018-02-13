@@ -14,6 +14,7 @@ import view.*;
 import model.*;
 import model.deck.Card;
 import model.deck.Deck;
+import model.deck.DeckImpl;
 import model.dice.Dice;
 import model.player.*;
 
@@ -49,8 +50,10 @@ public class Turn extends TestForm{
 	/*vettore con le label dei punti*/
 	private static List<JLabel> points = new ArrayList<>();
 	private static int index;
-	/*vettore con il mazzo di carte*/
-	private static List<Card> mazzo = new ArrayList<>();
+	/*variabile per il mazzo*/
+	private static Deck mazzo = new DeckImpl(8);
+	private static int indiceCarte;
+	private static List<Card> carteInCampo = new ArrayList<>();
 	
 	public Turn(Integer n, Integer l, Integer c, Integer p) {
 		this.nPlayer = n;
@@ -106,6 +109,10 @@ public class Turn extends TestForm{
 		btnCard.add(c1);
 		btnCard.add(c2);
 		btnCard.add(c3);
+		mazzo.createDeck();
+		for (int i = 0; i < 3; i++) {
+			System.out.println("p -"+mazzo.showFieldCards().get(i).getPrice());
+		}
 	}
 	
 	public static void setBtnDice(JButton d1,JButton d2,JButton d3,JButton d4,JButton d5,JButton d6) {
@@ -429,6 +436,21 @@ public class Turn extends TestForm{
 				points.get(i).setText(String.valueOf(players.get(i).getPoints()));
 		  }
 	  }
+	}
+
+
+
+	public static void canBuyCard() {
+		indiceCarte = 0;
+		mazzo.showFieldCards().forEach(c->{
+			System.out.println("p "+currentPlayer.getMoney()+" - c " + c.getPrice());
+			if(currentPlayer.getMoney() >= c.getPrice()) {
+				System.out.println("p "+currentPlayer.getMoney()+" - c " + c.getPrice());
+				btnCard.get(indiceCarte).setEnabled(true);
+			}
+			indiceCarte++;
+		});
+		indiceCarte = 0;
 	}
 	
 	
