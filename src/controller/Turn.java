@@ -12,6 +12,8 @@ import javax.swing.JOptionPane;
 
 import view.*;
 import model.*;
+import model.deck.Card;
+import model.deck.Deck;
 import model.dice.Dice;
 import model.player.*;
 
@@ -33,7 +35,8 @@ public class Turn extends TestForm{
 	private static List<JLabel> dices = new ArrayList<>(); //label dei dadi
 	private static List<Dice> realDices = new ArrayList<>(); //dadi reali
 	private static List<JButton> btnDices = new ArrayList<>(); //bottoni dei dadi
-	private static List<JButton> btnCrown = new ArrayList<>();
+	private static List<JButton> btnCrown = new ArrayList<>(); //bottoni per le corone del king
+	private static List<JButton> btnCard = new ArrayList<>(); //bottoni delle carte
 	//contatore numero lanci dai dadi
 	private static int lanci = 0;
 	private static boolean endDice = false;
@@ -46,6 +49,8 @@ public class Turn extends TestForm{
 	/*vettore con le label dei punti*/
 	private static List<JLabel> points = new ArrayList<>();
 	private static int index;
+	/*vettore con il mazzo di carte*/
+	private static List<Card> mazzo = new ArrayList<>();
 	
 	public Turn(Integer n, Integer l, Integer c, Integer p) {
 		this.nPlayer = n;
@@ -53,6 +58,8 @@ public class Turn extends TestForm{
 		this.startCash = c;
 		this.reachPoint = p;
 	}
+	
+	
 	
 	//carico la lista dei dadi
 	public static void setDices(JLabel d1,JLabel d2,JLabel d3,JLabel d4,JLabel d5,JLabel d6) {
@@ -93,6 +100,12 @@ public class Turn extends TestForm{
 		playersLife.add(p2);
 		playersLife.add(p3);
 		playersLife.add(p4);
+	}
+	
+	public static void setFieldCards(JButton c1,JButton c2,JButton c3) {
+		btnCard.add(c1);
+		btnCard.add(c2);
+		btnCard.add(c3);
 	}
 	
 	public static void setBtnDice(JButton d1,JButton d2,JButton d3,JButton d4,JButton d5,JButton d6) {
