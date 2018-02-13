@@ -1,8 +1,8 @@
 package model.tests;
 
 import static model.deck.SimpleEffect.DECREASE_POINTS_SMALL_OTHER;
-import static model.deck.SimpleEffect.GLI_ALTRI_MOSTRI_PERDONO_2_PUNTI_VITA;
-import static model.deck.SimpleEffect.TU_GUADAGNI_1_PUNTO_VITA;
+import static model.deck.SimpleEffect.GLI_ALTRI_MOSTRI_PERDONO_2_VITE;
+import static model.deck.SimpleEffect.TU_GUADAGNI_1_VITA;
 import static model.deck.SimpleEffect.TU_GUADAGNI_5_SOLDI;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -47,15 +47,15 @@ public class TestPlayer {
 
 		// create 3 new Istant Card
 		Card c1 = new IstantCard("Birra e spada", 7,
-				Arrays.asList(TU_GUADAGNI_1_PUNTO_VITA, GLI_ALTRI_MOSTRI_PERDONO_2_PUNTI_VITA, TU_GUADAGNI_5_SOLDI));
-		Card c2 = new IstantCard("Birra", 1, Arrays.asList(TU_GUADAGNI_1_PUNTO_VITA));
+				Arrays.asList(TU_GUADAGNI_1_VITA, GLI_ALTRI_MOSTRI_PERDONO_2_VITE, TU_GUADAGNI_5_SOLDI));
+		Card c2 = new IstantCard("Birra", 1, Arrays.asList(TU_GUADAGNI_1_VITA));
 		Card c3 = new IstantCard("Birra doppio leader", 3,
-				Arrays.asList(TU_GUADAGNI_1_PUNTO_VITA, DECREASE_POINTS_SMALL_OTHER));
+				Arrays.asList(TU_GUADAGNI_1_VITA, DECREASE_POINTS_SMALL_OTHER));
 
 		// create 2 new Equipment Card
 		Card c4 = new EquipmentCard("Scudo del goblin",
-				Arrays.asList(TU_GUADAGNI_1_PUNTO_VITA, GLI_ALTRI_MOSTRI_PERDONO_2_PUNTI_VITA, TU_GUADAGNI_5_SOLDI), 7);
-		Card c5 = new EquipmentCard("Armatura del gargoyle", Arrays.asList(TU_GUADAGNI_1_PUNTO_VITA), 4);
+				Arrays.asList(TU_GUADAGNI_1_VITA, GLI_ALTRI_MOSTRI_PERDONO_2_VITE, TU_GUADAGNI_5_SOLDI), 7);
+		Card c5 = new EquipmentCard("Armatura del gargoyle", Arrays.asList(TU_GUADAGNI_1_VITA), 4);
 
 		assertEquals(p1.getPlayerCards().size(), 0);
 		assertEquals(p2.getPlayerCards().size(), 0);

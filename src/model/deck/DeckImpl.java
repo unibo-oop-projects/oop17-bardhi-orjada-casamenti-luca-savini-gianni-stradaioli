@@ -1,13 +1,17 @@
 package model.deck;
 
+import static model.deck.SimpleEffect.*;
+
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 public class DeckImpl implements Deck {
 
-	public Set<Card> fieldCards = new HashSet<>(3); 
+	public List<Card> fieldCards = new ArrayList<>(3); 
 	private List<Card> deckCards = new ArrayList<>(); 
 	private int ncards;
 	
@@ -16,13 +20,35 @@ public class DeckImpl implements Deck {
 	}
 	
 	@Override
-	public void createDeck(int ncards) {
+	public void createDeck() {
+	    //soldi
+	    deckCards.add(new IstantCard("Crollo Finanziario",3, Arrays.asList(GLI_ALTRI_MOSTRI_PERDONO_2_SOLDI)));
+	    deckCards.add(new IstantCard("Imprenditore",3, Arrays.asList(TU_GUADAGNI_5_SOLDI)));
+	    
+	    //vita
+	    deckCards.add(new IstantCard("Carneficina",4, Arrays.asList(TUTTI_PERDONO_3_VITE)));
+	    deckCards.add(new IstantCard("Bomba a grappolo",4, Arrays.asList(GLI_ALTRI_MOSTRI_PERDONO_2_VITE)));
+	    deckCards.add(new IstantCard("Birra",2, Arrays.asList(TU_GUADAGNI_1_VITA)));
+        deckCards.add(new IstantCard("Birra Doppio Malto",3, Arrays.asList(TU_GUADAGNI_2_VITE)));
+        deckCards.add(new IstantCard("Birra del dragone",4, Arrays.asList(TU_GUADAGNI_3_VITE)));
 		
-		for (int i = 0; i < ncards; i++) {
-//			da implementare con la creazione
-//			di un deck di tot carte
-			
-		}
+        //punti
+		deckCards.add(new IstantCard("Biscottino",1, Arrays.asList(TU_GUADAGNI_1_PUNTO)));
+		deckCards.add(new IstantCard("Cocchini",2, Arrays.asList(TU_GUADAGNI_2_PUNTI)));
+		deckCards.add(new IstantCard("CheeseCake",4, Arrays.asList(TU_GUADAGNI_4_PUNTI)));
+		deckCards.add(new IstantCard("Benefattore",3, Arrays.asList(TUTTI_GUADAGNANO_2_PUNTI)));
+		
+		//composte
+		deckCards.add(new IstantCard("Impavido",4, Arrays.asList(TU_GUADAGNI_3_PUNTI,TU_PERDI_2_VITE)));
+		deckCards.add(new IstantCard("Squallido",4, Arrays.asList(GLI_ALTRI_MOSTRI_PERDONO_3_PUNTI,TU_PERDI_2_VITE)));
+		deckCards.add(new IstantCard("Steroidi",6, Arrays.asList(TU_GUADAGNI_2_PUNTI,TU_GUADAGNI_2_VITE,GLI_ALTRI_MOSTRI_PERDONO_2_SOLDI)));
+		deckCards.add(new IstantCard("Potere degli Dei",8, Arrays.asList(TU_GUADAGNI_4_VITE,TU_GUADAGNI_4_PUNTI,GLI_ALTRI_MOSTRI_PERDONO_3_VITE)));
+		deckCards.add(new IstantCard("Succube",4, Arrays.asList(TU_GUADAGNI_3_VITE,GLI_ALTRI_MOSTRI_GUADAGNANO_2_PUNTI)));
+		deckCards.add(new IstantCard("Parassita",3, Arrays.asList(TU_GUADAGNI_1_PUNTO,TU_GUADAGNI_1_VITA,GLI_ALTRI_MOSTRI_PERDONO_1_PUNTO,GLI_ALTRI_MOSTRI_PERDONO_1_VITA)));
+		deckCards.add(new IstantCard("Investimento",4, Arrays.asList(TU_GUADAGNI_5_SOLDI,GLI_ALTRI_MOSTRI_GUADAGNANO_2_PUNTI)));
+		
+		Collections.shuffle(deckCards);
+		
 		for (int i = 0; i < 3; i++) {
 			//put the first three cards of deck into fieldcards set
 			fieldCards.add(deckCards.get(0));
@@ -31,23 +57,26 @@ public class DeckImpl implements Deck {
 	}
 
 	@Override
-	public void addCard() {
-		// TODO Auto-generated method stub
-			fieldCards.add(deckCards.get(0));
+	public void addCard(int index) {
+			fieldCards.add(index,deckCards.get(0));
 			deckCards.remove(0);
 	}
 
 	@Override
 	public Card showCards() {
-		// TODO Auto-generated method stub
 		return deckCards.get(0);
 	}
 
 	@Override
-	public Set<Card> showFieldCards() {
-		// TODO Auto-generated method stub
+	public List<Card> showFieldCards() {
 		return this.fieldCards;
 	}
+
+    @Override
+    public void removeCard(int index) {
+        this.fieldCards.remove(index);
+        this.addCard(index);
+    }
 
 
 	
