@@ -60,6 +60,10 @@ public class Game {
 	private static JButton btnCarta1;
 	private static JButton btnCarta2;
 	private static JButton btnCarta3;
+	private static JButton btnCompraCarta1;
+	private static JButton btnCompraCarta2;
+	private static JButton btnCompraCarta3;
+	private static JButton btnCompraCarta4;
 	
 	/**
 	 * Create the application.
@@ -213,7 +217,7 @@ public class Game {
 		lblMostro1.setBounds(141, 78, 118, 118);
 		framePlancia.getContentPane().add(lblMostro1);
 		
-		JButton btnCompraCarta1 = new JButton("Compra Carta");
+		btnCompraCarta1 = new JButton("Compra Carta");
 		btnCompraCarta1.setBounds(469, 234, 157, 23);
 		framePlancia.getContentPane().add(btnCompraCarta1);
 		
@@ -278,7 +282,7 @@ public class Game {
 		comboMano2.setBounds(190, 268, 154, 20);
 		framePlancia.getContentPane().add(comboMano2);
 		
-		JButton btnCompraCarta2 = new JButton("Compra Carta");
+		btnCompraCarta2 = new JButton("Compra Carta");
 		btnCompraCarta2.setBounds(23, 234, 157, 23);
 		framePlancia.getContentPane().add(btnCompraCarta2);
 		
@@ -334,7 +338,7 @@ public class Game {
 		lblMostro3.setBounds(151, 411, 118, 118);
 		framePlancia.getContentPane().add(lblMostro3);
 		
-		JButton btnCompraCarta3 = new JButton("Compra Carta");
+		btnCompraCarta3 = new JButton("Compra Carta");
 		btnCompraCarta3.setBounds(32, 557, 148, 23);
 		framePlancia.getContentPane().add(btnCompraCarta3);
 		
@@ -396,7 +400,7 @@ public class Game {
 		lblMostro4.setBounds(586, 411, 118, 118);
 		framePlancia.getContentPane().add(lblMostro4);	
 		
-		JButton btnCompraCarta4 = new JButton("Compra Carta");
+		btnCompraCarta4 = new JButton("Compra Carta");
 		btnCompraCarta4.setBounds(469, 557, 157, 23);
 		framePlancia.getContentPane().add(btnCompraCarta4);
 		
@@ -455,25 +459,31 @@ public class Game {
 		btnCarta1 = new JButton("");
 		btnCarta1.setBounds(830, 182, 89, 128);
 		btnCarta1.setEnabled(false);
-		btnCarta1.setIcon(new ImageIcon(Game.class.getResource("/res/img031.png")));
+		btnCarta1.setIcon(new ImageIcon(Game.class.getResource("/res/31.png")));
 		framePlancia.getContentPane().add(btnCarta1);
 		
 		btnCarta2 = new JButton("");
 		btnCarta2.setBounds(830, 337, 89, 128);
 		btnCarta2.setEnabled(false);
-		btnCarta2.setIcon(new ImageIcon(Game.class.getResource("/res/img032.png")));
+		btnCarta2.setIcon(new ImageIcon(Game.class.getResource("/res/32.png")));
 		framePlancia.getContentPane().add(btnCarta2);
 		
 		btnCarta3 = new JButton("");
 		btnCarta3.setBounds(830, 493, 89, 128);
 		btnCarta3.setEnabled(false);
-		btnCarta3.setIcon(new ImageIcon(Game.class.getResource("/res/img040.png")));
+		btnCarta3.setIcon(new ImageIcon(Game.class.getResource("/res/33.png")));
 		btnCarta3.setToolTipText("Carta 3");
 		framePlancia.getContentPane().add(btnCarta3);	
 		
 		Turn.setFieldCards(btnCarta1, btnCarta2, btnCarta3);
 		//carte
 			
+		btnCompraCarta1.addActionListener(e->Turn.canBuyCard());
+		btnCompraCarta2.addActionListener(e->Turn.canBuyCard());
+		btnCompraCarta3.addActionListener(e->Turn.canBuyCard());
+		btnCompraCarta4.addActionListener(e->Turn.canBuyCard());
+		
+		
 		btnLanciaDadi.addActionListener(e->{
 			Turn.rollDice();
 		});
