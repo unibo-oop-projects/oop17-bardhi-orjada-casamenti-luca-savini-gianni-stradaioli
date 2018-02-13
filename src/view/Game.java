@@ -57,6 +57,9 @@ public class Game {
 	private static JLabel lblVita4;
 	private static JLabel lblSoldi3;
 	private static JLabel lblSoldi4;
+	private static JButton btnCarta1;
+	private static JButton btnCarta2;
+	private static JButton btnCarta3;
 	
 	/**
 	 * Create the application.
@@ -449,24 +452,26 @@ public class Game {
 		//imposto l'immagine del king
 		
 		//carte
-		JButton btnCarta1 = new JButton("");
+		btnCarta1 = new JButton("");
 		btnCarta1.setBounds(830, 182, 89, 128);
 		btnCarta1.setEnabled(false);
 		btnCarta1.setIcon(new ImageIcon(Game.class.getResource("/res/img031.png")));
 		framePlancia.getContentPane().add(btnCarta1);
 		
-		JButton btnCarta2 = new JButton("");
+		btnCarta2 = new JButton("");
 		btnCarta2.setBounds(830, 337, 89, 128);
 		btnCarta2.setEnabled(false);
 		btnCarta2.setIcon(new ImageIcon(Game.class.getResource("/res/img032.png")));
 		framePlancia.getContentPane().add(btnCarta2);
 		
-		JButton btnCarta3 = new JButton("");
+		btnCarta3 = new JButton("");
 		btnCarta3.setBounds(830, 493, 89, 128);
 		btnCarta3.setEnabled(false);
 		btnCarta3.setIcon(new ImageIcon(Game.class.getResource("/res/img040.png")));
 		btnCarta3.setToolTipText("Carta 3");
 		framePlancia.getContentPane().add(btnCarta3);	
+		
+		Turn.setFieldCards(btnCarta1, btnCarta2, btnCarta3);
 		//carte
 			
 		btnLanciaDadi.addActionListener(e->{
