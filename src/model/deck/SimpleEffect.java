@@ -79,9 +79,9 @@ public enum SimpleEffect implements Effect {
     //positivi
     //tu
     TU_GUADAGNI_1_PUNTO(Target.ME, p-> p.increasePoints(MIN)),
-    TU_GUADAGNI_2_PUNTO(Target.ME, p-> p.increasePoints(SMALL)),
-    TU_GUADAGNI_3_PUNTO(Target.ME, p-> p.increasePoints(MEDIUM)),
-    TU_GUADAGNI_4_PUNTO(Target.ME, p-> p.increasePoints(HIGH)),
+    TU_GUADAGNI_2_PUNTI(Target.ME, p-> p.increasePoints(SMALL)),
+    TU_GUADAGNI_3_PUNTI(Target.ME, p-> p.increasePoints(MEDIUM)),
+    TU_GUADAGNI_4_PUNTI(Target.ME, p-> p.increasePoints(HIGH)),
     
     //tutti
     TUTTI_GUADAGNANO_1_PUNTO(Target.ALL, p-> p.increasePoints(MIN)),
