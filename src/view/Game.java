@@ -340,6 +340,7 @@ public class Game {
 		
 		btnCompraCarta3 = new JButton("Compra Carta");
 		btnCompraCarta3.setBounds(32, 557, 148, 23);
+		btnCompraCarta3.addActionListener(e->Turn.canBuyCard());
 		framePlancia.getContentPane().add(btnCompraCarta3);
 		
 		btnFineTurno3 = new JButton("Fine Turno");
@@ -402,6 +403,7 @@ public class Game {
 		
 		btnCompraCarta4 = new JButton("Compra Carta");
 		btnCompraCarta4.setBounds(469, 557, 157, 23);
+		btnCompraCarta4.addActionListener(e->Turn.canBuyCard());
 		framePlancia.getContentPane().add(btnCompraCarta4);
 		
 		btnFineTurno4 = new JButton("Fine Turno");
@@ -480,8 +482,8 @@ public class Game {
 			
 		btnCompraCarta1.addActionListener(e->Turn.canBuyCard());
 		btnCompraCarta2.addActionListener(e->Turn.canBuyCard());
-		btnCompraCarta3.addActionListener(e->Turn.canBuyCard());
-		btnCompraCarta4.addActionListener(e->Turn.canBuyCard());
+		
+		
 		
 		
 		btnLanciaDadi.addActionListener(e->{
