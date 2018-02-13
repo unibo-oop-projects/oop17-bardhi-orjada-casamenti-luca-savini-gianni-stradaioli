@@ -31,31 +31,66 @@ public enum SimpleEffect implements Effect {
 	
 	//EFFETTI NEGATIVI SULLA VITA
 	//tu perdi vita
-	TU_PERDI_1_PUNTO_VITA(Target.ME, p ->  p.takeDamages(MIN)),
-	TU_PERDI_2_PUNTI_VITA(Target.ME, p ->  p.takeDamages(SMALL)),
-	TU_PERDI_3_PUNTI_VITA(Target.ME, p ->  p.takeDamages(MEDIUM)),
+	TU_PERDI_1_VITA(Target.ME, p ->  p.takeDamages(MIN)),
+	TU_PERDI_2_VITE(Target.ME, p ->  p.takeDamages(SMALL)),
+	TU_PERDI_3_VITE(Target.ME, p ->  p.takeDamages(MEDIUM)),
 	
 	//tutti perdono vita
-	TUTTI_PERDONO_1_PUNTO_VITA(Target.ALL, p ->  p.takeDamages(MIN)),
-	TUTTI_PERDONO_2_PUNTI_VITA(Target.ALL, p ->  p.takeDamages(SMALL)),
-	TUTTI_PERDONO_3_PUNTI_VITA(Target.ALL, p ->  p.takeDamages(MEDIUM)),
+	TUTTI_PERDONO_1_VITA(Target.ALL, p ->  p.takeDamages(MIN)),
+	TUTTI_PERDONO_2_VITE(Target.ALL, p ->  p.takeDamages(SMALL)),
+	TUTTI_PERDONO_3_VITE(Target.ALL, p ->  p.takeDamages(MEDIUM)),
 
 	//gli altri perdono vita
-	GLI_ALTRI_MOSTRI_PERDONO_1_PUNTO_VITA(Target.OTHER, p ->  p.takeDamages(MIN)),
-	GLI_ALTRI_MOSTRI_PERDONO_2_PUNTI_VITA(Target.OTHER, p ->  p.takeDamages(SMALL)),
-	GLI_ALTRI_MOSTRI_PERDONO_3_PUNTI_VITA(Target.OTHER, p ->  p.takeDamages(MEDIUM)),
+	GLI_ALTRI_MOSTRI_PERDONO_1_VITA(Target.OTHER, p ->  p.takeDamages(MIN)),
+	GLI_ALTRI_MOSTRI_PERDONO_2_VITE(Target.OTHER, p ->  p.takeDamages(SMALL)),
+	GLI_ALTRI_MOSTRI_PERDONO_3_VITE(Target.OTHER, p ->  p.takeDamages(MEDIUM)),
 	
 	//EFFETTI POSITIVI ULLA VITA
 	//tu guadagni vita
-	TU_GUADAGNI_1_PUNTO_VITA(Target.ME, p ->  p.rechargeLife(MIN)),
-	TU_GUADAGNI_2_PUNTI_VITA(Target.ME, p ->  p.rechargeLife(SMALL)),
-	TU_GUADAGNI_3_PUNTI_VITA(Target.ME, p ->  p.rechargeLife(MEDIUM)),
-	TU_GUADAGNI_4_PUNTI_VITA(Target.ME, p ->  p.rechargeLife(HIGH)),
+	TU_GUADAGNI_1_VITA(Target.ME, p ->  p.rechargeLife(MIN)),
+	TU_GUADAGNI_2_VITE(Target.ME, p ->  p.rechargeLife(SMALL)),
+	TU_GUADAGNI_3_VITE(Target.ME, p ->  p.rechargeLife(MEDIUM)),
+	TU_GUADAGNI_4_VITE(Target.ME, p ->  p.rechargeLife(HIGH)),
 		
 	//EFFETTI SUI SOLDI
+	//gli altri
+	GLI_ALTRI_MOSTRI_PERDONO_2_SOLDI(Target.OTHER, p -> p.loseMoney(SMALL)),
+	GLI_ALTRI_MOSTRI_PERDONO_3_SOLDI(Target.OTHER, p -> p.loseMoney(MEDIUM)),
 	//tu
-	TU_GUADAGNI_5_SOLDI(Target.ME, p ->  p.earnMoney(MAX));
+	TU_GUADAGNI_5_SOLDI(Target.ME, p ->  p.earnMoney(MAX)),
     
+    //EFFETTI sui punti
+	//negativi
+    //tu
+    TU_PERDI_1_PUNTO(Target.ME,p -> p.decreasePoints(MIN)),
+    TU_PERDI_2_PUNTI(Target.ME,p -> p.decreasePoints(SMALL)),
+    TU_PERDI_3_PUNTI(Target.ME,p -> p.decreasePoints(MEDIUM)),
+    //altri
+    GLI_ALTRI_MOSTRI_PERDONO_1_PUNTO(Target.OTHER, p-> p.decreasePoints(MIN)),
+    GLI_ALTRI_MOSTRI_PERDONO_2_PUNTI(Target.OTHER, p-> p.decreasePoints(SMALL)),
+    GLI_ALTRI_MOSTRI_PERDONO_3_PUNTI(Target.OTHER, p-> p.decreasePoints(MEDIUM)),
+    GLI_ALTRI_MOSTRI_PERDONO_4_PUNTI(Target.OTHER, p-> p.decreasePoints(HIGH)),
+    //tutti
+    TUTTI_PERDONO_1_PUNTO(Target.ALL, p-> p.decreasePoints(MIN)),
+    TUTTI_PERDONO_2_PUNTI(Target.ALL, p-> p.decreasePoints(SMALL)),
+    TUTTI_PERDONO_3_PUNTI(Target.ALL, p-> p.decreasePoints(MEDIUM)),
+    TUTTI_PERDONO_4_PUNTI(Target.ALL, p-> p.decreasePoints(HIGH)),
+    
+    //positivi
+    //tu
+    TU_GUADAGNI_1_PUNTO(Target.ME, p-> p.increasePoints(MIN)),
+    TU_GUADAGNI_2_PUNTO(Target.ME, p-> p.increasePoints(SMALL)),
+    TU_GUADAGNI_3_PUNTO(Target.ME, p-> p.increasePoints(MEDIUM)),
+    TU_GUADAGNI_4_PUNTO(Target.ME, p-> p.increasePoints(HIGH)),
+    
+    //tutti
+    TUTTI_GUADAGNANO_1_PUNTO(Target.ALL, p-> p.increasePoints(MIN)),
+    TUTTI_GUADAGNANO_2_PUNTI(Target.ALL, p-> p.increasePoints(SMALL)),
+    
+    //altri
+    GLI_ALTRI_MOSTRI_GUADAGNANO_1_PUNTO(Target.OTHER, p-> p.increasePoints(MIN)),
+    GLI_ALTRI_MOSTRI_GUADAGNANO_2_PUNTI(Target.OTHER, p-> p.increasePoints(SMALL));
+
 	private Target t;
 	private Consumer<Player> f;
 	
