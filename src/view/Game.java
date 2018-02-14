@@ -20,7 +20,7 @@ public class Game {
 	private String nome2;
 	private String nome3;
 	private String nome4;
-	private Integer punti;
+	private static Integer punti;
 	private Integer soldi;
 	private Integer vita;
 	private static int numero;
@@ -41,10 +41,10 @@ public class Game {
 	private static JButton btnDado6;
 	private JButton btnLanciaDadi;
 	private JButton btnConfermaLancio;
-	private JButton btnFineTurno1;
-	private JButton btnFineTurno2;
-	private JButton btnFineTurno3;
-	private JButton btnFineTurno4;
+	private static JButton btnFineTurno1;
+	private static JButton btnFineTurno2;
+	private static JButton btnFineTurno3;
+	private static JButton btnFineTurno4;
 	private static JLabel lblSoldi1;
 	private static JLabel lblSoldi2;
 	private static JLabel lblPunti1;
@@ -57,6 +57,21 @@ public class Game {
 	private static JLabel lblVita4;
 	private static JLabel lblSoldi3;
 	private static JLabel lblSoldi4;
+	private static JButton btnCarta1;
+	private static JButton btnCarta2;
+	private static JButton btnCarta3;
+	private static JButton btnCompraCarta1;
+	private static JButton btnCompraCarta2;
+	private static JButton btnCompraCarta3;
+	private static JButton btnCompraCarta4;
+	private static JLabel lblMostro1;
+	private static JLabel lblMostro2;
+	private static JLabel lblMostro3;
+	private static JLabel lblMostro4;
+	private static JButton btnUsaCarta1;
+	private static JButton btnUsaCarta2;
+	private static JButton btnUsaCarta3;
+	private static JButton btnUsaCarta4;
 	
 	/**
 	 * Create the application.
@@ -205,13 +220,13 @@ public class Game {
 		btnK1.setBounds(23, 107, 89, 89);
 		framePlancia.getContentPane().add(btnK1);
 		
-		JLabel lblMostro1 = new JLabel("Mostro 1");
+		lblMostro1 = new JLabel("Mostro 1");
 		lblMostro1.setIcon(new ImageIcon(Game.class.getResource("/res/"+icona1+".png")));
-		lblMostro1.setBounds(151, 78, 193, 118);
+		lblMostro1.setBounds(141, 78, 118, 118);
 		framePlancia.getContentPane().add(lblMostro1);
 		
-		JButton btnCompraCarta1 = new JButton("Compra Carta");
-		btnCompraCarta1.setBounds(469, 234, 157, 23);
+		btnCompraCarta1 = new JButton("Compra Carta");
+		btnCompraCarta1.setBounds(23, 234, 157, 23);
 		framePlancia.getContentPane().add(btnCompraCarta1);
 		
 		btnFineTurno1 = new JButton("Fine Turno");
@@ -226,7 +241,7 @@ public class Game {
 		comboMano1.setBounds(636, 268, 159, 20);
 		framePlancia.getContentPane().add(comboMano1);
 		
-		JButton btnUsaCarta1 = new JButton("Usa Carta");
+		btnUsaCarta1 = new JButton("Usa Carta");
 		btnUsaCarta1.setBounds(23, 268, 157, 23);
 		framePlancia.getContentPane().add(btnUsaCarta1);
 		
@@ -265,9 +280,9 @@ public class Game {
 		btnK2.setBounds(469, 107, 89, 89);
 		framePlancia.getContentPane().add(btnK2);
 		
-		JLabel lblMostro2 = new JLabel("Mostro 2");
+		lblMostro2 = new JLabel("Mostro 2");
 		lblMostro2.setIcon(new ImageIcon(Game.class.getResource("/res/"+icona2+".png")));
-		lblMostro2.setBounds(586, 78, 193, 118);
+		lblMostro2.setBounds(586, 78, 118, 118);
 		framePlancia.getContentPane().add(lblMostro2);
 		
 		JComboBox comboMano2 = new JComboBox();
@@ -275,11 +290,11 @@ public class Game {
 		comboMano2.setBounds(190, 268, 154, 20);
 		framePlancia.getContentPane().add(comboMano2);
 		
-		JButton btnCompraCarta2 = new JButton("Compra Carta");
-		btnCompraCarta2.setBounds(23, 234, 157, 23);
+		btnCompraCarta2 = new JButton("Compra Carta");
+		btnCompraCarta2.setBounds(469, 234, 157, 23);
 		framePlancia.getContentPane().add(btnCompraCarta2);
 		
-		JButton btnUsaCarta2 = new JButton("Usa Carta");
+		btnUsaCarta2 = new JButton("Usa Carta");
 		btnUsaCarta2.setBounds(469, 268, 157, 23);
 		framePlancia.getContentPane().add(btnUsaCarta2);
 		
@@ -326,13 +341,14 @@ public class Game {
 		btnK3.setBounds(32, 440, 89, 89);
 		framePlancia.getContentPane().add(btnK3);
 		
-		JLabel lblMostro3 = new JLabel("Mostro 3");
+		lblMostro3 = new JLabel("Mostro 3");
 		lblMostro3.setIcon(new ImageIcon(Game.class.getResource("/res/"+icona3+".png")));
-		lblMostro3.setBounds(151, 411, 193, 118);
+		lblMostro3.setBounds(151, 411, 118, 118);
 		framePlancia.getContentPane().add(lblMostro3);
 		
-		JButton btnCompraCarta3 = new JButton("Compra Carta");
+		btnCompraCarta3 = new JButton("Compra Carta");
 		btnCompraCarta3.setBounds(32, 557, 148, 23);
+		btnCompraCarta3.addActionListener(e->Turn.canBuyCard());
 		framePlancia.getContentPane().add(btnCompraCarta3);
 		
 		btnFineTurno3 = new JButton("Fine Turno");
@@ -347,7 +363,7 @@ public class Game {
 		comboMano3.setBounds(190, 591, 154, 20);
 		framePlancia.getContentPane().add(comboMano3);
 		
-		JButton btnUsaCarta3 = new JButton("Usa Carta");
+		btnUsaCarta3 = new JButton("Usa Carta");
 		btnUsaCarta3.setBounds(32, 591, 148, 23);
 		framePlancia.getContentPane().add(btnUsaCarta3);
 		
@@ -388,13 +404,14 @@ public class Game {
 		btnK4.setBounds(469, 440, 89, 89);
 		framePlancia.getContentPane().add(btnK4);
 		
-		JLabel lblMostro4 = new JLabel("Mostro 4");
+		lblMostro4 = new JLabel("Mostro 4");
 		lblMostro4.setIcon(new ImageIcon(Game.class.getResource("/res/"+icona4+".png")));
-		lblMostro4.setBounds(586, 411, 193, 118);
+		lblMostro4.setBounds(586, 411, 118, 118);
 		framePlancia.getContentPane().add(lblMostro4);	
 		
-		JButton btnCompraCarta4 = new JButton("Compra Carta");
+		btnCompraCarta4 = new JButton("Compra Carta");
 		btnCompraCarta4.setBounds(469, 557, 157, 23);
+		btnCompraCarta4.addActionListener(e->Turn.canBuyCard());
 		framePlancia.getContentPane().add(btnCompraCarta4);
 		
 		btnFineTurno4 = new JButton("Fine Turno");
@@ -409,7 +426,7 @@ public class Game {
 		comboMano4.setBounds(636, 591, 159, 20);
 		framePlancia.getContentPane().add(comboMano4);
 		
-		JButton btnUsaCarta4 = new JButton("Usa Carta");
+		btnUsaCarta4 = new JButton("Usa Carta");
 		btnUsaCarta4.setBounds(469, 591, 157, 23);
 		framePlancia.getContentPane().add(btnUsaCarta4);
 		
@@ -428,10 +445,27 @@ public class Game {
 		}
 		
 		//passo le label dei vari valori
-		Turn.setPoints(lblPunti1, lblPunti2, lblPunti3, lblPunti4);
-		Turn.setLifeLbl(lblVita1, lblVita2, lblVita3, lblVita4);
-		Turn.setMoneyLbl(lblSoldi1, lblSoldi2, lblSoldi3, lblSoldi4);
-		Turn.setCrown(btnK1, btnK2, btnK3, btnK4);
+		
+		
+		
+		if(numero == 4) {
+			Turn.setCrown(btnK1, btnK2, btnK3, btnK4);
+			Turn.setPoints(lblPunti1, lblPunti2, lblPunti3, lblPunti4);
+			Turn.setLifeLbl(lblVita1, lblVita2, lblVita3, lblVita4);
+			Turn.setMoneyLbl(lblSoldi1, lblSoldi2, lblSoldi3, lblSoldi4);
+		}
+		if(numero == 3) {
+			Turn.setCrown(btnK1, btnK2, btnK3, null);
+			Turn.setPoints(lblPunti1, lblPunti2, lblPunti3, null);
+			Turn.setLifeLbl(lblVita1, lblVita2, lblVita3, null);
+			Turn.setMoneyLbl(lblSoldi1, lblSoldi2, lblSoldi3, null);
+		}
+		if(numero == 2) {
+			Turn.setCrown(btnK1, btnK2, null, null);
+			Turn.setPoints(lblPunti1, lblPunti2, null, null);
+			Turn.setLifeLbl(lblVita1, lblVita2, null, null);
+			Turn.setMoneyLbl(lblSoldi1, lblSoldi2, null, null);
+		}
 		
 		//imposto l'immagine del king
 		if(vec == 0) {
@@ -449,26 +483,34 @@ public class Game {
 		//imposto l'immagine del king
 		
 		//carte
-		JButton btnCarta1 = new JButton("");
+		btnCarta1 = new JButton("");
 		btnCarta1.setBounds(830, 182, 89, 128);
 		btnCarta1.setEnabled(false);
-		btnCarta1.setIcon(new ImageIcon(Game.class.getResource("/res/img031.png")));
+		btnCarta1.setIcon(new ImageIcon(Game.class.getResource("/res/31.png")));
 		framePlancia.getContentPane().add(btnCarta1);
 		
-		JButton btnCarta2 = new JButton("");
+		btnCarta2 = new JButton("");
 		btnCarta2.setBounds(830, 337, 89, 128);
 		btnCarta2.setEnabled(false);
-		btnCarta2.setIcon(new ImageIcon(Game.class.getResource("/res/img032.png")));
+		btnCarta2.setIcon(new ImageIcon(Game.class.getResource("/res/32.png")));
 		framePlancia.getContentPane().add(btnCarta2);
 		
-		JButton btnCarta3 = new JButton("");
+		btnCarta3 = new JButton("");
 		btnCarta3.setBounds(830, 493, 89, 128);
 		btnCarta3.setEnabled(false);
-		btnCarta3.setIcon(new ImageIcon(Game.class.getResource("/res/img040.png")));
+		btnCarta3.setIcon(new ImageIcon(Game.class.getResource("/res/33.png")));
 		btnCarta3.setToolTipText("Carta 3");
 		framePlancia.getContentPane().add(btnCarta3);	
+		
+		Turn.setFieldCards(btnCarta1, btnCarta2, btnCarta3);
 		//carte
 			
+		btnCompraCarta1.addActionListener(e->Turn.canBuyCard());
+		btnCompraCarta2.addActionListener(e->Turn.canBuyCard());
+		
+		Turn.setReachPoint(punti);
+		Turn.setnPlayer(numero);
+		
 		btnLanciaDadi.addActionListener(e->{
 			Turn.rollDice();
 		});
@@ -476,6 +518,41 @@ public class Game {
 	/*metodo per scrivere i log*/
 	public static void logger(String log) {
 		textLog.setText(textLog.getText() + log + "\n");
+	}
+	
+	public static void clearLog() {
+		textLog.setText("");
+	}
+	
+	public static void dead(int i) {
+		if(i == 0) {
+			lblMostro1.setIcon(new ImageIcon(Game.class.getResource("/res/dead.png")));
+			btnCompraCarta1.setEnabled(false);
+			btnK1.setEnabled(false);
+			btnUsaCarta1.setEnabled(false);
+			btnFineTurno1.setEnabled(false);
+		} 
+		if(i == 1) {
+			lblMostro2.setIcon(new ImageIcon(Game.class.getResource("/res/dead.png")));
+			btnCompraCarta2.setEnabled(false);
+			btnK2.setEnabled(false);
+			btnUsaCarta2.setEnabled(false);
+			btnFineTurno2.setEnabled(false);
+		}
+		if(i == 2) {
+			lblMostro3.setIcon(new ImageIcon(Game.class.getResource("/res/dead.png")));
+			btnCompraCarta3.setEnabled(false);
+			btnK3.setEnabled(false);
+			btnUsaCarta3.setEnabled(false);
+			btnFineTurno3.setEnabled(false);
+		} 
+		if(i == 3) {
+			lblMostro4.setIcon(new ImageIcon(Game.class.getResource("/res/dead.png")));
+			btnCompraCarta4.setEnabled(false);
+			btnK4.setEnabled(false);
+			btnUsaCarta4.setEnabled(false);
+			btnFineTurno4.setEnabled(false);
+		}
 	}
 	
 	public static JFrame getFrame() {

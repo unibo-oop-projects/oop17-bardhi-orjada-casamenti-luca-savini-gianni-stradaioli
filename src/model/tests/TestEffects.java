@@ -15,8 +15,6 @@ public class TestEffects {
 		Player p2 = new PlayerImpl("Nico", 10, 0);
 		Player p3 = new PlayerImpl("Dada", 10, 0);
 		
-		System.out.println(SimpleEffect.TUTTI_PERDONO_2_PUNTI_VITA.toString());
-		
 		SimpleEffect.REFULL_LIFE_MEDIUM_ME.active(p1, Arrays.asList(p2, p3));
 		
 		assertEquals(p1.getLife(),10);//il primo guadagna 3 punti vita

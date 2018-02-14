@@ -3,34 +3,45 @@ package model.deck;
 import java.util.List;
 
 import model.player.Player;
-
+/**
+ * 
+ */
 public interface Card {
 
-	/**
-	 * active the effect of the Card
-	 * @param player TODO
-	 * @param players TODO
-	 */
-	public void activeCard(Player player, List<Player> players);
+    /**
+     * active the effect of the Card.
+     * 
+     * @param player
+     *            TODO
+     * @param players
+     *            TODO
+     */
+    void activeCard(Player player, List<Player> players);
 
-	/**
-	 * Destroy thi "single-use" card
-	 */
-	public void destroyCard();
+    /**
+     * Destroy this "single-use" card.
+     */
+    void destroyCard();
 
-	/**
-	 * return the price of Card
-	 */
-	public int getPrice();
-	
-	/**
-	 * return if card is istant or equipment
-	 */
-	public boolean isSingleUse();
-	
-	/**
-	 * return the name of card
-	 */
-	public String getName();
+    /**
+     * @return the price of Card.
+     */
+    int getPrice();
+
+    /**
+     * @return if card is istant or equipment.
+     */
+    boolean isSingleUse();
+
+    /**
+     * @return the name of card.
+     */
+    String getName();
+
+    /**
+     * 
+     * @return A string which describes card effects.
+     */
+    String getDescription();
 
 }

@@ -89,10 +89,13 @@ public class NameForm extends Home{
 		textName1.setColumns(10);
 		comboMostro1 = new JComboBox<>();
 		comboMostro1.setBounds(330, 61, 100, 19);
-		comboMostro1.addItem("gatta");
-		comboMostro1.addItem("zombie");
-		comboMostro1.addItem("alieno");
-		comboMostro1.addItem("gigazaur");
+		comboMostro1.addItem("CyberKitty");
+		comboMostro1.addItem("TheKing");
+		comboMostro1.addItem("MecaDragon");
+		comboMostro1.addItem("SpacePenguin");
+		comboMostro1.addItem("IronRook");
+		comboMostro1.addItem("Alienoid");
+		comboMostro1.addItem("Gigazaur");
 		frameName.getContentPane().add(comboMostro1);
 		
 		
@@ -102,11 +105,16 @@ public class NameForm extends Home{
 		textName2.setColumns(10);
 		comboMostro2 = new JComboBox<>();
 		comboMostro2.setBounds(330, 92, 100, 19);
-		comboMostro2.addItem("gatta");
-		comboMostro2.addItem("zombie");
-		comboMostro2.addItem("alieno");
-		comboMostro2.addItem("gigazaur");
+		comboMostro2.addItem("CyberKitty");
+		comboMostro2.addItem("TheKing");
+		comboMostro2.addItem("MecaDragon");
+		comboMostro2.addItem("SpacePenguin");
+		comboMostro2.addItem("IronRook");
+		comboMostro2.addItem("Alienoid");
+		comboMostro2.addItem("Gigazaur");
 		frameName.getContentPane().add(comboMostro2);
+		
+		
 		System.out.println("name" + nPlayer);
 		if(nPlayer > 2) {
 			textName3 = new JTextField();
@@ -115,10 +123,13 @@ public class NameForm extends Home{
 			textName3.setColumns(10);
 			comboMostro3 = new JComboBox<>();
 			comboMostro3.setBounds(330, 123, 100, 19);
-			comboMostro3.addItem("gatta");
-			comboMostro3.addItem("zombie");
-			comboMostro3.addItem("alieno");
-			comboMostro3.addItem("gigazaur");
+			comboMostro3.addItem("CyberKitty");
+			comboMostro3.addItem("TheKing");
+			comboMostro3.addItem("MecaDragon");
+			comboMostro3.addItem("SpacePenguin");
+			comboMostro3.addItem("IronRook");
+			comboMostro3.addItem("Alienoid");
+			comboMostro3.addItem("Gigazaur");
 			frameName.getContentPane().add(comboMostro3);
 			
 			JLabel lblName3 = new JLabel("Giocatore 3:");
@@ -132,10 +143,13 @@ public class NameForm extends Home{
 			textName4.setColumns(10);
 			comboMostro4 = new JComboBox<>();
 			comboMostro4.setBounds(330, 154, 100, 19);
-			comboMostro4.addItem("gatta");
-			comboMostro4.addItem("zombie");
-			comboMostro4.addItem("alieno");
-			comboMostro4.addItem("gigazaur");
+			comboMostro4.addItem("CyberKitty");
+			comboMostro4.addItem("TheKing");
+			comboMostro4.addItem("MecaDragon");
+			comboMostro4.addItem("SpacePenguin");
+			comboMostro4.addItem("IronRook");
+			comboMostro4.addItem("Alienoid");
+			comboMostro4.addItem("Gigazaur");
 			frameName.getContentPane().add(comboMostro4);
 			
 			JLabel lblName4 = new JLabel("Giocatore 4:");
