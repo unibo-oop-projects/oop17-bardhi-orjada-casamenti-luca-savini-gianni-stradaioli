@@ -28,6 +28,7 @@ public class Turn extends TestForm{
 	private int startCash;
 	private static int reachPoint;
 	private static ArrayList<Player> players = new ArrayList<>();
+	private static ArrayList<Player> tmpPlayers = new ArrayList<>();
 	//il king
 	//il giocatore di turno
 	private static Player currentPlayer;
@@ -334,15 +335,22 @@ public class Turn extends TestForm{
 				Game.logger(currentPlayer.getName() + " ha guadagnato " + vita + " di vita");
 				//playersLife.get(index).setText(String.valueOf(currentPlayer.getLife()));
 			}
+			
+			Player k = players.stream().filter(p->p.isKing()).findAny().get();
+			if(dmgKingX == true && k.getLife() > 0) {
+				System.out.println("KL - "+k.getLife());
+				dmgKing();
+			}
+			
 			for (int i = 0; i < players.size(); i++) {
 				playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
+				if(players.get(i).getLife() <= 0) {
+					morte(i);
+				}
 				money.get(i).setText(String.valueOf(players.get(i).getMoney()));
 				points.get(i).setText(String.valueOf(players.get(i).getPoints()));
 			}
 			
-			if(dmgKingX == true) {
-				dmgKing();
-			}
 			endDice = true;
 			canEndTurn = true;
 			dmgKingX = false;
@@ -413,7 +421,8 @@ public class Turn extends TestForm{
 	
 	//creazione di player con le info della view
 	public static void createPlayers(ArrayList<String> names, int life, int cash) {
-		names.forEach(n ->players.add(new PlayerImpl(n,life,cash)));		
+		names.forEach(n ->players.add(new PlayerImpl(n,life,cash)));
+		tmpPlayers.addAll(players);
 	}
 	
 	public Integer getNPlayer() {
@@ -532,12 +541,32 @@ public class Turn extends TestForm{
 				c.setIcon(new ImageIcon(Game.class.getResource("/res/"+String.valueOf(nomeIcona)+".png")));
 				for (int i = 0; i < players.size(); i++) {
 					playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
+					if(players.get(i).getLife() <= 0) {
+						morte(i);
+					}
 					money.get(i).setText(String.valueOf(players.get(i).getMoney()));
 					points.get(i).setText(String.valueOf(players.get(i).getPoints()));
-			  }
+				}
 			});
 		});
 		mazzo.showFieldCards().forEach(b -> System.out.println(b.getPrice() +"  " + b.getName()));
+	}
+
+	private static void morte(int i) {
+		if(i <= index) {
+			index--;
+		}
+		Game.logger(players.get(i).getName() + " è morto!");
+		int dead = tmpPlayers.indexOf(players.get(i));
+		players.remove(i);
+		btnCrown.remove(i);
+		money.remove(i);
+		playersLife.remove(i);
+		points.remove(i);	
+		currentPlayer.changeRule();
+		btnCrown.get(players.indexOf(currentPlayer)).setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
+		Game.logger("dead "+ dead);
+		Game.dead(dead);
 	}
 	
 	
