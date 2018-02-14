@@ -133,7 +133,7 @@ public class TestForm extends Home{
 				public void run() {
 					try {
 						NameForm window = new NameForm((int)comboPlayer.getSelectedItem(), (int)comboLife.getSelectedItem(),(int)comboCash.getSelectedItem(), (int)comboPoint.getSelectedItem() );
-						System.out.println("combo   " + comboPlayer.getSelectedItem());
+						System.out.println("combo -  " + (int)comboPlayer.getSelectedItem());
 						window.frameName.setVisible(true);
 					} catch (Exception e) {
 						e.printStackTrace();

@@ -20,7 +20,7 @@ public class Game {
 	private String nome2;
 	private String nome3;
 	private String nome4;
-	private Integer punti;
+	private static Integer punti;
 	private Integer soldi;
 	private Integer vita;
 	private static int numero;
@@ -437,10 +437,27 @@ public class Game {
 		}
 		
 		//passo le label dei vari valori
-		Turn.setPoints(lblPunti1, lblPunti2, lblPunti3, lblPunti4);
-		Turn.setLifeLbl(lblVita1, lblVita2, lblVita3, lblVita4);
-		Turn.setMoneyLbl(lblSoldi1, lblSoldi2, lblSoldi3, lblSoldi4);
-		Turn.setCrown(btnK1, btnK2, btnK3, btnK4);
+		
+		
+		
+		if(numero == 4) {
+			Turn.setCrown(btnK1, btnK2, btnK3, btnK4);
+			Turn.setPoints(lblPunti1, lblPunti2, lblPunti3, lblPunti4);
+			Turn.setLifeLbl(lblVita1, lblVita2, lblVita3, lblVita4);
+			Turn.setMoneyLbl(lblSoldi1, lblSoldi2, lblSoldi3, lblSoldi4);
+		}
+		if(numero == 3) {
+			Turn.setCrown(btnK1, btnK2, btnK3, null);
+			Turn.setPoints(lblPunti1, lblPunti2, lblPunti3, null);
+			Turn.setLifeLbl(lblVita1, lblVita2, lblVita3, null);
+			Turn.setMoneyLbl(lblSoldi1, lblSoldi2, lblSoldi3, null);
+		}
+		if(numero == 2) {
+			Turn.setCrown(btnK1, btnK2, null, null);
+			Turn.setPoints(lblPunti1, lblPunti2, null, null);
+			Turn.setLifeLbl(lblVita1, lblVita2, null, null);
+			Turn.setMoneyLbl(lblSoldi1, lblSoldi2, null, null);
+		}
 		
 		//imposto l'immagine del king
 		if(vec == 0) {
@@ -483,8 +500,8 @@ public class Game {
 		btnCompraCarta1.addActionListener(e->Turn.canBuyCard());
 		btnCompraCarta2.addActionListener(e->Turn.canBuyCard());
 		
-		
-		
+		Turn.setReachPoint(punti);
+		Turn.setnPlayer(numero);
 		
 		btnLanciaDadi.addActionListener(e->{
 			Turn.rollDice();
