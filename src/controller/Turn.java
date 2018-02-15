@@ -29,6 +29,7 @@ public class Turn extends TestForm{
 	private static int reachPoint;
 	private static ArrayList<Player> players = new ArrayList<>();
 	private static ArrayList<Player> tmpPlayers = new ArrayList<>();
+	private static boolean roll = false; //controllo se un giocatore ha lanciato almeno una volta i dadi
 	//il king
 	//il giocatore di turno
 	private static Player currentPlayer;
@@ -70,6 +71,14 @@ public class Turn extends TestForm{
 	
 	public static void setnPlayer(int np) {
 		nPlayer = players.size();
+	}
+	
+	public static boolean getRoll() {
+		return roll;
+	}
+	
+	public static int getCurrentInt() {
+		return tmpPlayers.indexOf(currentPlayer);
 	}
 	
 	//carico la lista dei dadi
@@ -170,6 +179,7 @@ public class Turn extends TestForm{
 	public static void rollDice() {
 		if(lanci<=2 && endDice==false) {
 			lanci++;
+			roll = true;
 			// realDices.forEach(d->d.rollDice());
 			for (int i = 0; i < 6; i++) {
 				if (dices.get(i).isEnabled()) {
@@ -361,6 +371,7 @@ public class Turn extends TestForm{
 		if(canEndTurn == false) {
 			Game.logger("CONFERMARE LANCIO DADI");
 		} else {
+			roll = false;
 			System.out.println(index);
 			Game.logger(currentPlayer.getName()+" FINISCE IL TURNO");
 			dices.forEach(d->d.setEnabled(true));
@@ -386,6 +397,7 @@ public class Turn extends TestForm{
 			Game.clearLog();
 			Game.logger(currentPlayer.getName() + " INIZIO TURNO");
 			endDice = false;
+			canEndTurn = false;
 			lanci = 0;
 			btnCard.forEach(c -> c.setEnabled(false));
 			players.forEach(p->{
