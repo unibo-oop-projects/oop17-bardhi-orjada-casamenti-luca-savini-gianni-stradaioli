@@ -149,7 +149,9 @@ public class Game {
 		btnConfermaLancio = new JButton("Conferma");
 		btnConfermaLancio.setBounds(1116, 140, 120, 23);
 		btnConfermaLancio.addActionListener(e->{
-			Turn.solveDice();
+			if(Turn.getRoll()) {
+				Turn.solveDice();
+			}
 		});
 		framePlancia.getContentPane().add(btnConfermaLancio);
 		
@@ -232,7 +234,9 @@ public class Game {
 		btnFineTurno1 = new JButton("Fine Turno");
 		btnFineTurno1.setBounds(190, 234, 154, 23);
 		btnFineTurno1.addActionListener(e->{
-			Turn.fineTurno();
+			if(Turn.getCurrentInt() == 0) {
+				Turn.fineTurno();
+			}
 		});
 		framePlancia.getContentPane().add(btnFineTurno1);
 		
@@ -301,7 +305,9 @@ public class Game {
 		btnFineTurno2 = new JButton("Fine Turno");
 		btnFineTurno2.setBounds(636, 234, 159, 23);
 		btnFineTurno2.addActionListener(e->{
-			Turn.fineTurno();
+			if(Turn.getCurrentInt() == 1) {
+				Turn.fineTurno();
+			}
 		});
 		framePlancia.getContentPane().add(btnFineTurno2);
 		
@@ -354,7 +360,9 @@ public class Game {
 		btnFineTurno3 = new JButton("Fine Turno");
 		btnFineTurno3.setBounds(190, 557, 154, 23);
 		btnFineTurno3.addActionListener(e->{
-			Turn.fineTurno();
+			if(Turn.getCurrentInt() == 2) {
+				Turn.fineTurno();
+			}
 		});
 		framePlancia.getContentPane().add(btnFineTurno3);
 		
@@ -417,7 +425,9 @@ public class Game {
 		btnFineTurno4 = new JButton("Fine Turno");
 		btnFineTurno4.setBounds(636, 557, 159, 23);
 		btnFineTurno4.addActionListener(e->{
-			Turn.fineTurno();
+			if(Turn.getCurrentInt() == 3) {
+				Turn.fineTurno();
+			}
 		});
 		framePlancia.getContentPane().add(btnFineTurno4);
 		
