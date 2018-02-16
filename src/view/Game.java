@@ -72,6 +72,10 @@ public class Game {
 	private static JButton btnUsaCarta2;
 	private static JButton btnUsaCarta3;
 	private static JButton btnUsaCarta4;
+	private static JComboBox comboMano1;
+	private static JComboBox comboMano2;
+	private static JComboBox comboMano3;
+	private static JComboBox comboMano4;
 	
 	/**
 	 * Create the application.
@@ -229,6 +233,11 @@ public class Game {
 		
 		btnCompraCarta1 = new JButton("Compra Carta");
 		btnCompraCarta1.setBounds(23, 234, 157, 23);
+		btnCompraCarta1.addActionListener(e->{
+			if(Turn.getCurrentInt() == 0) {
+				Turn.canBuyCard();
+			}
+		});
 		framePlancia.getContentPane().add(btnCompraCarta1);
 		
 		btnFineTurno1 = new JButton("Fine Turno");
@@ -240,14 +249,14 @@ public class Game {
 		});
 		framePlancia.getContentPane().add(btnFineTurno1);
 		
-		JComboBox comboMano1 = new JComboBox();
+		comboMano1 = new JComboBox();
 		comboMano1.setToolTipText("Mano");
-		comboMano1.setBounds(636, 268, 159, 20);
+		comboMano1.setBounds(23, 268, 320, 20);
 		framePlancia.getContentPane().add(comboMano1);
 		
-		btnUsaCarta1 = new JButton("Usa Carta");
-		btnUsaCarta1.setBounds(23, 268, 157, 23);
-		framePlancia.getContentPane().add(btnUsaCarta1);
+//		btnUsaCarta1 = new JButton("Usa Carta");
+//		btnUsaCarta1.setBounds(23, 268, 157, 23);
+//		framePlancia.getContentPane().add(btnUsaCarta1);
 		
 		JLabel lblNewLabel = new JLabel("Soldi:");
 		lblNewLabel.setBounds(109, 37, 32, 14);
@@ -289,21 +298,26 @@ public class Game {
 		lblMostro2.setBounds(586, 78, 118, 118);
 		framePlancia.getContentPane().add(lblMostro2);
 		
-		JComboBox comboMano2 = new JComboBox();
+		comboMano2 = new JComboBox();
 		comboMano2.setToolTipText("Mano");
-		comboMano2.setBounds(190, 268, 154, 20);
+		comboMano2.setBounds(469, 268, 322, 20);
 		framePlancia.getContentPane().add(comboMano2);
 		
 		btnCompraCarta2 = new JButton("Compra Carta");
 		btnCompraCarta2.setBounds(469, 234, 157, 23);
+		btnCompraCarta2.addActionListener(e->{
+			if(Turn.getCurrentInt() == 1) {
+				Turn.canBuyCard();
+			}
+		});
 		framePlancia.getContentPane().add(btnCompraCarta2);
 		
-		btnUsaCarta2 = new JButton("Usa Carta");
-		btnUsaCarta2.setBounds(469, 268, 157, 23);
-		framePlancia.getContentPane().add(btnUsaCarta2);
+//		btnUsaCarta2 = new JButton("Usa Carta");
+//		btnUsaCarta2.setBounds(469, 268, 157, 23);
+//		framePlancia.getContentPane().add(btnUsaCarta2);
 		
 		btnFineTurno2 = new JButton("Fine Turno");
-		btnFineTurno2.setBounds(636, 234, 159, 23);
+		btnFineTurno2.setBounds(636, 234, 155, 23);
 		btnFineTurno2.addActionListener(e->{
 			if(Turn.getCurrentInt() == 1) {
 				Turn.fineTurno();
@@ -354,7 +368,11 @@ public class Game {
 		
 		btnCompraCarta3 = new JButton("Compra Carta");
 		btnCompraCarta3.setBounds(32, 557, 148, 23);
-		btnCompraCarta3.addActionListener(e->Turn.canBuyCard());
+		btnCompraCarta3.addActionListener(e->{
+			if(Turn.getCurrentInt() == 2) {
+				Turn.canBuyCard();
+			}
+		});
 		framePlancia.getContentPane().add(btnCompraCarta3);
 		
 		btnFineTurno3 = new JButton("Fine Turno");
@@ -366,14 +384,14 @@ public class Game {
 		});
 		framePlancia.getContentPane().add(btnFineTurno3);
 		
-		JComboBox comboMano3 = new JComboBox();
+		comboMano3 = new JComboBox();
 		comboMano3.setToolTipText("Mano");
-		comboMano3.setBounds(190, 591, 154, 20);
+		comboMano3.setBounds(32, 591, 312, 20);
 		framePlancia.getContentPane().add(comboMano3);
 		
-		btnUsaCarta3 = new JButton("Usa Carta");
-		btnUsaCarta3.setBounds(32, 591, 148, 23);
-		framePlancia.getContentPane().add(btnUsaCarta3);
+//		btnUsaCarta3 = new JButton("Usa Carta");
+//		btnUsaCarta3.setBounds(32, 591, 148, 23);
+//		framePlancia.getContentPane().add(btnUsaCarta3);
 		
 		JLabel label = new JLabel("Soldi:");
 		label.setBounds(109, 371, 32, 14);
@@ -419,7 +437,11 @@ public class Game {
 		
 		btnCompraCarta4 = new JButton("Compra Carta");
 		btnCompraCarta4.setBounds(469, 557, 157, 23);
-		btnCompraCarta4.addActionListener(e->Turn.canBuyCard());
+		btnCompraCarta4.addActionListener(e->{
+			if(Turn.getCurrentInt() == 3) {
+				Turn.canBuyCard();
+			}
+		});
 		framePlancia.getContentPane().add(btnCompraCarta4);
 		
 		btnFineTurno4 = new JButton("Fine Turno");
@@ -431,14 +453,14 @@ public class Game {
 		});
 		framePlancia.getContentPane().add(btnFineTurno4);
 		
-		JComboBox comboMano4 = new JComboBox();
+		comboMano4 = new JComboBox();
 		comboMano4.setToolTipText("Mano");
-		comboMano4.setBounds(636, 591, 159, 20);
+		comboMano4.setBounds(469, 591, 325, 20);
 		framePlancia.getContentPane().add(comboMano4);
 		
-		btnUsaCarta4 = new JButton("Usa Carta");
-		btnUsaCarta4.setBounds(469, 591, 157, 23);
-		framePlancia.getContentPane().add(btnUsaCarta4);
+//		btnUsaCarta4 = new JButton("Usa Carta");
+//		btnUsaCarta4.setBounds(469, 591, 157, 23);
+//		framePlancia.getContentPane().add(btnUsaCarta4);
 		
 		JLabel label_2 = new JLabel("Soldi:");
 		label_2.setBounds(544, 371, 32, 14);
@@ -515,8 +537,8 @@ public class Game {
 		Turn.setFieldCards(btnCarta1, btnCarta2, btnCarta3);
 		//carte
 			
-		btnCompraCarta1.addActionListener(e->Turn.canBuyCard());
-		btnCompraCarta2.addActionListener(e->Turn.canBuyCard());
+		
+		
 		
 		Turn.setReachPoint(punti);
 		Turn.setnPlayer(numero);
