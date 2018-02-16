@@ -116,5 +116,10 @@ public interface Player {
      * @return true if the player is king, false otherwise.
      */
     boolean isKing();
+	/**
+	 * 
+	 * @return Current player's bonus.
+	 */
+	Bonus getBonus();
 
 }

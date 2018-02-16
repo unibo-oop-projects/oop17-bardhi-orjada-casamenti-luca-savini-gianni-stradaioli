@@ -17,6 +17,7 @@ public class PlayerImpl implements Player {
     private boolean king; // flag to know if the player is the King
     private final List<Card> playerCards; // player's cards
     private final int maxLife;
+    private final Bonus bonus;
    
     private int hash;
     /**
@@ -32,6 +33,7 @@ public class PlayerImpl implements Player {
         this.level = 0;
         this.playerCards = new ArrayList<>();
         maxLife = life;
+        bonus = new BonusImpl();
     }
 
     @Override
@@ -60,6 +62,11 @@ public class PlayerImpl implements Player {
     }
 
     @Override
+    public Bonus getBonus() {
+    	return this.bonus;
+    }
+    
+    @Override
     public void pickCard(final Card card,final List<Player> players) {
         if (this.money >= card.getPrice()) {
             this.loseMoney(card.getPrice());
@@ -77,24 +84,24 @@ public class PlayerImpl implements Player {
 
     @Override
     public void loseMoney(final int money) {
-        this.money = decrease(this.money, money);
+        this.money = decrease(this.money, money - bonus.getCashSale());
     }
 
 	@Override
     public void earnMoney(final int money) {
-        loseMoney(-money);
+        loseMoney(-money - bonus.getBonusCash());
     }
 
     @Override
     public void takeDamages(final int damage) {
-        this.life = decrease(this.life, damage);
+        this.life = decrease(this.life, damage - bonus.getArmor());
     }
 
     @Override
     public void rechargeLife(final int life) {
         // controllo se supero il valore massimo di vita, in quel caso la vita =
         // MAX
-        this.life = this.life + life > maxLife ? maxLife : this.life + life;
+        this.life = this.life + life > maxLife + bonus.getBonusLife()? maxLife : this.life + life;
     }
 
     @Override
@@ -104,7 +111,7 @@ public class PlayerImpl implements Player {
 
     @Override
     public void increasePoints(final int point) {
-        decreasePoints(-point);
+        decreasePoints(-point - bonus.getBonusPoints());
     }
 
     @Override
