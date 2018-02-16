@@ -74,13 +74,29 @@ public class TestBonus {
         p1.takeDamages(3);
         assertEquals(p1.getLife(), 8);
         
-        PowerBonusImpl.BUYS_CARDS_WITH_A DISCOUNT_OF_1.power(p2);
+        PowerBonusImpl.BUYS_CARDS_WITH_A_DISCOUNT_OF_1.power(p2);
         
         p2.earnMoney(4);
         p2.loseMoney(5);
         
         assertEquals(p1.getMoney(), 0);
         
+        PowerBonusImpl.WHEN_YOU_EARN_POINTS_EARN_1_MORE.power(p3);
         
+        p3.increasePoints(4);
+        
+        assertEquals(p3.getPoints(), 5);
+        
+        PowerBonusImpl.WHEN_YOU_EARN_MONEY_EARN_1_MORE.power(p3);
+        
+        p3.earnMoney(4);
+        
+        assertEquals(p3.getMoney(), 5);
+        
+        PowerBonusImpl.INCREASE_THE_MAXIMUM_LIFE_OF_1.power(p4);
+        
+        p4.rechargeLife(4);
+        
+        assertEquals(p4.getLife(), 11);
     }
 }
