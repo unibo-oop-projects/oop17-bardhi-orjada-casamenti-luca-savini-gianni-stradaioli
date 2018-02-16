@@ -68,10 +68,6 @@ public class Game {
 	private static JLabel lblMostro2;
 	private static JLabel lblMostro3;
 	private static JLabel lblMostro4;
-	private static JButton btnUsaCarta1;
-	private static JButton btnUsaCarta2;
-	private static JButton btnUsaCarta3;
-	private static JButton btnUsaCarta4;
 	private static JComboBox comboMano1;
 	private static JComboBox comboMano2;
 	private static JComboBox comboMano3;
@@ -254,10 +250,6 @@ public class Game {
 		comboMano1.setBounds(23, 268, 320, 20);
 		framePlancia.getContentPane().add(comboMano1);
 		
-//		btnUsaCarta1 = new JButton("Usa Carta");
-//		btnUsaCarta1.setBounds(23, 268, 157, 23);
-//		framePlancia.getContentPane().add(btnUsaCarta1);
-		
 		JLabel lblNewLabel = new JLabel("Soldi:");
 		lblNewLabel.setBounds(109, 37, 32, 14);
 		framePlancia.getContentPane().add(lblNewLabel);
@@ -311,10 +303,6 @@ public class Game {
 			}
 		});
 		framePlancia.getContentPane().add(btnCompraCarta2);
-		
-//		btnUsaCarta2 = new JButton("Usa Carta");
-//		btnUsaCarta2.setBounds(469, 268, 157, 23);
-//		framePlancia.getContentPane().add(btnUsaCarta2);
 		
 		btnFineTurno2 = new JButton("Fine Turno");
 		btnFineTurno2.setBounds(636, 234, 155, 23);
@@ -389,10 +377,6 @@ public class Game {
 		comboMano3.setBounds(32, 591, 312, 20);
 		framePlancia.getContentPane().add(comboMano3);
 		
-//		btnUsaCarta3 = new JButton("Usa Carta");
-//		btnUsaCarta3.setBounds(32, 591, 148, 23);
-//		framePlancia.getContentPane().add(btnUsaCarta3);
-		
 		JLabel label = new JLabel("Soldi:");
 		label.setBounds(109, 371, 32, 14);
 		framePlancia.getContentPane().add(label);
@@ -457,10 +441,6 @@ public class Game {
 		comboMano4.setToolTipText("Mano");
 		comboMano4.setBounds(469, 591, 325, 20);
 		framePlancia.getContentPane().add(comboMano4);
-		
-//		btnUsaCarta4 = new JButton("Usa Carta");
-//		btnUsaCarta4.setBounds(469, 591, 157, 23);
-//		framePlancia.getContentPane().add(btnUsaCarta4);
 		
 		JLabel label_2 = new JLabel("Soldi:");
 		label_2.setBounds(544, 371, 32, 14);
@@ -561,28 +541,24 @@ public class Game {
 			lblMostro1.setIcon(new ImageIcon(Game.class.getResource("/res/dead.png")));
 			btnCompraCarta1.setEnabled(false);
 			btnK1.setEnabled(false);
-			btnUsaCarta1.setEnabled(false);
 			btnFineTurno1.setEnabled(false);
 		} 
 		if(i == 1) {
 			lblMostro2.setIcon(new ImageIcon(Game.class.getResource("/res/dead.png")));
 			btnCompraCarta2.setEnabled(false);
 			btnK2.setEnabled(false);
-			btnUsaCarta2.setEnabled(false);
 			btnFineTurno2.setEnabled(false);
 		}
 		if(i == 2) {
 			lblMostro3.setIcon(new ImageIcon(Game.class.getResource("/res/dead.png")));
 			btnCompraCarta3.setEnabled(false);
 			btnK3.setEnabled(false);
-			btnUsaCarta3.setEnabled(false);
 			btnFineTurno3.setEnabled(false);
 		} 
 		if(i == 3) {
 			lblMostro4.setIcon(new ImageIcon(Game.class.getResource("/res/dead.png")));
 			btnCompraCarta4.setEnabled(false);
 			btnK4.setEnabled(false);
-			btnUsaCarta4.setEnabled(false);
 			btnFineTurno4.setEnabled(false);
 		}
 	}
