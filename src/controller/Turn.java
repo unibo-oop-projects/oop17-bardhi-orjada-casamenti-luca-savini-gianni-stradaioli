@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
@@ -41,6 +42,7 @@ public class Turn extends TestForm{
 	private static List<JButton> btnDices = new ArrayList<>(); //bottoni dei dadi
 	private static List<JButton> btnCrown = new ArrayList<>(); //bottoni per le corone del king
 	private static List<JButton> btnCard = new ArrayList<>(); //bottoni delle carte
+	private static List<JComboBox<String>> comboEquip= new ArrayList<>();
 	//contatore numero lanci dai dadi
 	private static int lanci = 0;
 	private static boolean endDice = false;
@@ -81,6 +83,12 @@ public class Turn extends TestForm{
 		return tmpPlayers.indexOf(currentPlayer);
 	}
 	
+	public static void setComboEquip(JComboBox<String> c1,JComboBox<String> c2,JComboBox<String> c3,JComboBox<String> c4){
+		comboEquip.add(c1);
+		comboEquip.add(c2);
+		comboEquip.add(c3);
+		comboEquip.add(c4);
+	}
 	//carico la lista dei dadi
 	public static void setDices(JLabel d1,JLabel d2,JLabel d3,JLabel d4,JLabel d5,JLabel d6) {
 		dices.add(d1);
@@ -536,28 +544,51 @@ public class Turn extends TestForm{
 	public static void actionBtn() {
 		btnCard.forEach(c -> {
 			c.addActionListener(e-> {
-				mazzo.showFieldCards().get(btnCard.indexOf(c)).activeCard(currentPlayer, otherPlayer);
-				currentPlayer.loseMoney(mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice());
-				System.out.println("attivata carta "+btnCard.indexOf(c) + " da "+currentPlayer.getName());
-				mazzo.showFieldCards().remove(btnCard.indexOf(c));
-				mazzo.addCard(btnCard.indexOf(c));
-				Game.logger("Aggiunta al campo carta " + mazzo.showFieldCards().get(btnCard.indexOf(c)).getName()+" - costo "+mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice());
-				c.setToolTipText(mazzo.showFieldCards().get(btnCard.indexOf(c)).getName() + " - "+mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice() +" - " + mazzo.showFieldCards().get(btnCard.indexOf(c)).getDescription());
-				btnCard.forEach(b ->{
-					if(mazzo.showFieldCards().get(btnCard.indexOf(b)).getPrice()>currentPlayer.getMoney()) {
-						b.setEnabled(false);
+				if (mazzo.showFieldCards().get(btnCard.indexOf(c)).isSingleUse()) {
+					mazzo.showFieldCards().get(btnCard.indexOf(c)).activeCard(currentPlayer, otherPlayer);
+					currentPlayer.loseMoney(mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice());
+					System.out.println("attivata carta " + btnCard.indexOf(c) + " da " + currentPlayer.getName());
+					mazzo.showFieldCards().remove(btnCard.indexOf(c));
+					mazzo.addCard(btnCard.indexOf(c));
+					Game.logger("Aggiunta al campo carta " + mazzo.showFieldCards().get(btnCard.indexOf(c)).getName()
+							+ " - costo " + mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice());
+					c.setToolTipText(mazzo.showFieldCards().get(btnCard.indexOf(c)).getName() + " - "
+							+ mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice() + " - "
+							+ mazzo.showFieldCards().get(btnCard.indexOf(c)).getDescription());
+					btnCard.forEach(b -> {
+						if (mazzo.showFieldCards().get(btnCard.indexOf(b)).getPrice() > currentPlayer.getMoney()) {
+							b.setEnabled(false);
+						}
+					});
+					Random icon = new Random();
+					int nomeIcona = icon.nextInt(18) + 31;
+					c.setIcon(new ImageIcon(Game.class.getResource("/res/" + String.valueOf(nomeIcona) + ".png")));
+					for (int i = 0; i < players.size(); i++) {
+						playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
+						if (players.get(i).getLife() <= 0) {
+							morte(i);
+						}
+						money.get(i).setText(String.valueOf(players.get(i).getMoney()));
+						points.get(i).setText(String.valueOf(players.get(i).getPoints()));
 					}
-				});
-				Random icon = new Random();
-				int nomeIcona = icon.nextInt(18)+31;
-				c.setIcon(new ImageIcon(Game.class.getResource("/res/"+String.valueOf(nomeIcona)+".png")));
-				for (int i = 0; i < players.size(); i++) {
-					playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
-					if(players.get(i).getLife() <= 0) {
-						morte(i);
-					}
-					money.get(i).setText(String.valueOf(players.get(i).getMoney()));
-					points.get(i).setText(String.valueOf(players.get(i).getPoints()));
+				}else {
+					currentPlayer.pickCard(mazzo.showFieldCards().get(btnCard.indexOf(c)), otherPlayer);
+					comboEquip.get(players.indexOf(currentPlayer)).addItem(mazzo.showFieldCards().get(btnCard.indexOf(c)).getName());
+					mazzo.showFieldCards().remove(btnCard.indexOf(c));
+					mazzo.addCard(btnCard.indexOf(c));
+					Game.logger("Aggiunta al campo carta " + mazzo.showFieldCards().get(btnCard.indexOf(c)).getName()
+							+ " - costo " + mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice());
+					c.setToolTipText(mazzo.showFieldCards().get(btnCard.indexOf(c)).getName() + " - "
+							+ mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice() + " - "
+							+ mazzo.showFieldCards().get(btnCard.indexOf(c)).getDescription());
+					btnCard.forEach(b -> {
+						if (mazzo.showFieldCards().get(btnCard.indexOf(b)).getPrice() > currentPlayer.getMoney()) {
+							b.setEnabled(false);
+						}
+					});
+					Random icon = new Random();
+					int nomeIcona = icon.nextInt(18) + 31;
+					c.setIcon(new ImageIcon(Game.class.getResource("/res/" + String.valueOf(nomeIcona) + ".png")));
 				}
 			});
 		});
