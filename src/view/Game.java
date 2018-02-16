@@ -465,18 +465,21 @@ public class Game {
 			Turn.setPoints(lblPunti1, lblPunti2, lblPunti3, lblPunti4);
 			Turn.setLifeLbl(lblVita1, lblVita2, lblVita3, lblVita4);
 			Turn.setMoneyLbl(lblSoldi1, lblSoldi2, lblSoldi3, lblSoldi4);
+			Turn.setComboEquip(comboMano1,comboMano2,comboMano3,comboMano4);
 		}
 		if(numero == 3) {
 			Turn.setCrown(btnK1, btnK2, btnK3, null);
 			Turn.setPoints(lblPunti1, lblPunti2, lblPunti3, null);
 			Turn.setLifeLbl(lblVita1, lblVita2, lblVita3, null);
 			Turn.setMoneyLbl(lblSoldi1, lblSoldi2, lblSoldi3, null);
+			Turn.setComboEquip(comboMano1,comboMano2,comboMano3,null);
 		}
 		if(numero == 2) {
 			Turn.setCrown(btnK1, btnK2, null, null);
 			Turn.setPoints(lblPunti1, lblPunti2, null, null);
 			Turn.setLifeLbl(lblVita1, lblVita2, null, null);
 			Turn.setMoneyLbl(lblSoldi1, lblSoldi2, null, null);
+			Turn.setComboEquip(comboMano1,comboMano2,null,null);
 		}
 		
 		//imposto l'immagine del king
