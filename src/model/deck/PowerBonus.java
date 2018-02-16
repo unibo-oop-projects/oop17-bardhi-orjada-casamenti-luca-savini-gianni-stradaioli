@@ -1,0 +1,12 @@
+package model.deck;
+
+import model.player.Player;
+
+public interface PowerBonus {
+	
+	/**
+	 * This method power the bonus for the selected player.
+	 * @param player who received bonus.
+	 */
+	void power(Player player);
+}
