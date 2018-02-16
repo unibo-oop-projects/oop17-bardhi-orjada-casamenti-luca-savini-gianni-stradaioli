@@ -6,26 +6,23 @@ import model.player.Player;
 
 public class EquipmentCard extends AbstractCard {
 
-	public EquipmentCard(String name, List<Effect> effects, int price) {
+	private final List<PowerBonus> pb;;
+	
+	public EquipmentCard(final String name, final List<Effect> effects, final int price, final List<PowerBonus> pb) {
 		super(name, price, effects, false);
+		this.pb = pb;
 	}
 
 	@Override
-	public void activeCard(Player player, List<Player> players) {
-		// TODO Auto-generated method stub
-
+	public void activeCard(final Player player, final List<Player> players) {
+		effects.forEach(e -> e.active(player, players));
+		pb.forEach(p -> p.power(player));
 	}
 
 	@Override
 	public void destroyCard() {
 		// TODO Auto-generated method stub
 
-	}
-
-	@Override
-	public int getPrice() {
-		// TODO Auto-generated method stub
-		return 0;
 	}
 
 }
