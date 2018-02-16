@@ -101,7 +101,7 @@ public class PlayerImpl implements Player {
     public void rechargeLife(final int life) {
         // controllo se supero il valore massimo di vita, in quel caso la vita =
         // MAX
-        this.life = this.life + life > maxLife + bonus.getBonusLife()? maxLife : this.life + life;
+        this.life = this.life + life > maxLife + bonus.getBonusLife()? maxLife + bonus.getBonusLife() : this.life + life;
     }
 
     @Override
