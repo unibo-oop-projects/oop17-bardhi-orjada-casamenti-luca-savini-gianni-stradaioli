@@ -5,8 +5,12 @@ import static org.junit.Assert.assertEquals;
 import java.util.Arrays;
 import java.util.List;
 
+import model.deck.PowerBonusImpl;
+import model.deck.SimpleEffect;
 import model.player.Bonus;
 import model.player.BonusImpl;
+import model.player.Player;
+import model.player.PlayerImpl;
 
 public class TestBonus {
     
@@ -46,5 +50,37 @@ public class TestBonus {
         assertEquals(b1.getBonusPoints(), 1);
         assertEquals(b2.getCashSale(), 1);
         assertEquals(b3.getBonusDamages(), 3);   
+    }
+    
+    @org.junit.Test
+    public void testPowerBonus() {
+    	Bonus b1 = new BonusImpl();
+        Bonus b2 = new BonusImpl();
+        Bonus b3 = new BonusImpl();
+        
+        Player p1 = new PlayerImpl("Gianni", 10, 0);
+		Player p2 = new PlayerImpl("Nico", 10, 0);
+		Player p3 = new PlayerImpl("Dada", 10, 0);
+		Player p4 = new PlayerImpl("Malto", 10, 0);
+        
+        PowerBonusImpl.EARN_1_ARMOR.power(p1);
+        
+        //.active(p1, Arrays.asList(p2, p3, p4));
+        p1.takeDamages(1);
+        
+        assertEquals(p1.getBonus().getArmor(), 1);
+        assertEquals(p1.getLife(), 10);
+        
+        p1.takeDamages(3);
+        assertEquals(p1.getLife(), 8);
+        
+        PowerBonusImpl.BUYS_CARDS_WITH_A DISCOUNT_OF_1.power(p2);
+        
+        p2.earnMoney(4);
+        p2.loseMoney(5);
+        
+        assertEquals(p1.getMoney(), 0);
+        
+        
     }
 }
