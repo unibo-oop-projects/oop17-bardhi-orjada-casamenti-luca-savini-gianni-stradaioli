@@ -147,7 +147,7 @@ public class Turn extends TestForm{
 			Game.logger("Inserita carta "+e.getName()+" al prezzo di "+e.getPrice());
 		});
 		for (int i = 0; i < 3; i++) {
-			btnCard.get(i).setToolTipText(mazzo.showFieldCards().get(i).getName() + " - " + mazzo.showFieldCards().get(i).getDescription());
+			btnCard.get(i).setToolTipText(mazzo.showFieldCards().get(i).getName() + " - "+ mazzo.showFieldCards().get(i).getPrice() +" - " + mazzo.showFieldCards().get(i).getDescription());
 		}
 		for (int i = 0; i < 3; i++) {
 			System.out.println("p -"+mazzo.showFieldCards().get(i).getPrice());
@@ -542,7 +542,7 @@ public class Turn extends TestForm{
 				mazzo.showFieldCards().remove(btnCard.indexOf(c));
 				mazzo.addCard(btnCard.indexOf(c));
 				Game.logger("Aggiunta al campo carta " + mazzo.showFieldCards().get(btnCard.indexOf(c)).getName()+" - costo "+mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice());
-				c.setToolTipText(mazzo.showFieldCards().get(btnCard.indexOf(c)).getName() + " - " + mazzo.showFieldCards().get(btnCard.indexOf(c)).getDescription());
+				c.setToolTipText(mazzo.showFieldCards().get(btnCard.indexOf(c)).getName() + " - "+mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice() +" - " + mazzo.showFieldCards().get(btnCard.indexOf(c)).getDescription());
 				btnCard.forEach(b ->{
 					if(mazzo.showFieldCards().get(btnCard.indexOf(b)).getPrice()>currentPlayer.getMoney()) {
 						b.setEnabled(false);
