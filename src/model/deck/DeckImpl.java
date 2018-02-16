@@ -1,6 +1,7 @@
 package model.deck;
 
 import static model.deck.SimpleEffect.*;
+import static model.deck.PowerBonusImpl.*;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -47,6 +48,20 @@ public class DeckImpl implements Deck {
 		deckCards.add(new IstantCard("Parassita",3, Arrays.asList(TU_GUADAGNI_1_PUNTO,TU_GUADAGNI_1_VITA,GLI_ALTRI_MOSTRI_PERDONO_1_PUNTO,GLI_ALTRI_MOSTRI_PERDONO_1_VITA)));
 		deckCards.add(new IstantCard("Investimento",4, Arrays.asList(TU_GUADAGNI_5_SOLDI,GLI_ALTRI_MOSTRI_GUADAGNANO_2_PUNTI)));
 		
+		deckCards.add(new EquipmentCard("Armatura", Collections.emptyList(), 5, Arrays.asList(EARN_1_ARMOR)));
+		deckCards.add(new EquipmentCard("Manager", Collections.emptyList(), 5, Arrays.asList(BUYS_CARDS_WITH_A_DISCOUNT_OF_1)));
+		deckCards.add(new EquipmentCard("Benedizione", Collections.emptyList(), 8, Arrays.asList(WHEN_YOU_EARN_MONEY_EARN_1_MORE, INCREASE_THE_MAXIMUM_LIFE_OF_1)));
+		deckCards.add(new EquipmentCard("Il Primario", Collections.emptyList(), 4, Arrays.asList(INCREASE_THE_MAXIMUM_LIFE_OF_1)));
+		deckCards.add(new EquipmentCard("Jerry Scotti", Collections.emptyList(), 5, Arrays.asList(WHEN_YOU_EARN_POINTS_EARN_1_MORE)));
+		deckCards.add(new EquipmentCard("Strozzino", Arrays.asList(TU_GUADAGNI_5_SOLDI, GLI_ALTRI_MOSTRI_PERDONO_2_SOLDI), 5, Arrays.asList(WHEN_YOU_EARN_MONEY_EARN_1_MORE)));
+		deckCards.add(new EquipmentCard("Reffullatore", Arrays.asList(TU_GUADAGNI_4_VITE), 4, Arrays.asList(INCREASE_THE_MAXIMUM_LIFE_OF_1)));
+		
+		
+		/*
+		 * WHEN_YOU_EARN_POINTS_EARN_1_MORE(b -> b.setBonusPoints(b.getBonusPoints() + BASE_BONUS)),
+			WHEN_YOU_EARN_MONEY_EARN_1_MORE(b -> b.setBonusCash(b.getBonusCash() + BASE_BONUS)),
+			INCREASE_THE_MAXIMUM_LIFE_OF_1
+		 */
 		Collections.shuffle(deckCards);
 		
 		for (int i = 0; i < 3; i++) {
