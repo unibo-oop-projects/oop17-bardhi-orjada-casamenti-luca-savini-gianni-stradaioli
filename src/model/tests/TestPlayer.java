@@ -70,6 +70,7 @@ public class TestPlayer {
 
         p1.pickCard(c1, Arrays.asList(p2, p3, p4));
         p2.pickCard(c2, Arrays.asList(p1, p3, p4));
+        p3.pickCard(c3, Arrays.asList(p4, p1, p2));
 
         // check that instant cards do not go into the player's hand
 
