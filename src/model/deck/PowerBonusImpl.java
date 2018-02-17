@@ -24,5 +24,10 @@ public enum PowerBonusImpl implements PowerBonus {
 	public void power(final Player player) {
 		c.accept(player.getBonus());
 	}
+	
+	@Override
+        public String toString() {
+                return this.name().substring(0, 1) + this.name().substring(1, this.name().length()).toLowerCase().replaceAll("_", " ");
+        }
 
 }
