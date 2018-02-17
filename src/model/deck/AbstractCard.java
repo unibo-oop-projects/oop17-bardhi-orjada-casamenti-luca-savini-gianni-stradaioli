@@ -1,6 +1,7 @@
 package model.deck;
 
 import java.util.List;
+import java.util.Optional;
 
 import model.player.Player;
 /**
@@ -42,7 +43,7 @@ public abstract class AbstractCard implements Card {
 
     @Override
     public String getDescription() {
-        return this.effects.stream().map(Effect::toString).reduce((x,  y) -> x + " " + y).get();
+        return this.effects.stream().map(Effect::toString).reduce((x,  y) -> x + " " + y).orElseGet(String::new);
     }
 
     public abstract void activeCard(Player player, List<Player> players);
