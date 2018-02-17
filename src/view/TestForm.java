@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.Color;
 import java.awt.EventQueue;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -62,7 +63,7 @@ public class TestForm extends Home{
 		frame = new JFrame();
 		frame.setBounds(100, 100, 450, 300);
 		frame.addWindowListener(new WindowEventHandler());
-		
+		frame.getContentPane().setBackground(new Color (176,224,230));
 		frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		
 		frame.getContentPane().setLayout(null);
