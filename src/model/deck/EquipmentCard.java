@@ -2,6 +2,7 @@ package model.deck;
 
 import java.util.List;
 
+import model.bonus.PowerBonus;
 import model.player.Player;
 
 /**

@@ -2,6 +2,7 @@ package model.player;
 
 import java.util.List;
 
+import model.bonus.Bonus;
 import model.deck.Card;
 import model.dice.Dice;
 

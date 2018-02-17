@@ -1,8 +1,7 @@
-package model.deck;
+package model.bonus;
 
 import java.util.function.Consumer;
 
-import model.player.Bonus;
 import model.player.Player;
 
 public enum PowerBonusImpl implements PowerBonus {

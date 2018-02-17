@@ -5,9 +5,9 @@ import static org.junit.Assert.assertEquals;
 import java.util.Arrays;
 import java.util.List;
 
-import model.deck.PowerBonusImpl;
-import model.player.Bonus;
-import model.player.BonusImpl;
+import model.bonus.Bonus;
+import model.bonus.BonusImpl;
+import model.bonus.PowerBonusImpl;
 import model.player.Player;
 import model.player.PlayerImpl;
 /**

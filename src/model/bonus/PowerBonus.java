@@ -1,4 +1,4 @@
-package model.deck;
+package model.bonus;
 
 import model.player.Player;
 
