@@ -1,7 +1,7 @@
 package model.deck;
 
+import static model.bonus.PowerBonusImpl.*;
 import static model.deck.SimpleEffect.*;
-import static model.deck.PowerBonusImpl.*;
 
 import java.util.ArrayList;
 import java.util.Arrays;

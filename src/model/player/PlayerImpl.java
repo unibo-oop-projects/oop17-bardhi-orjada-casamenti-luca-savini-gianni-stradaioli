@@ -3,6 +3,8 @@ package model.player;
 import java.util.ArrayList;
 import java.util.List;
 
+import model.bonus.Bonus;
+import model.bonus.BonusImpl;
 import model.deck.Card;
 import model.dice.Dice;
 /**
