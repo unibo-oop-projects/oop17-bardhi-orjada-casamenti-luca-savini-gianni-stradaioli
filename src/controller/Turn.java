@@ -589,6 +589,11 @@ public class Turn extends TestForm{
 					Random icon = new Random();
 					int nomeIcona = icon.nextInt(18) + 31;
 					c.setIcon(new ImageIcon(Game.class.getResource("/res/" + String.valueOf(nomeIcona) + ".png")));
+					for (int i = 0; i < players.size(); i++) {
+						playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
+						money.get(i).setText(String.valueOf(players.get(i).getMoney()));
+						points.get(i).setText(String.valueOf(players.get(i).getPoints()));
+				  }
 				}
 			});
 		});
