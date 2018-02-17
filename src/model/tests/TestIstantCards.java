@@ -18,14 +18,14 @@ public class TestIstantCards {
      */
     @org.junit.Test
     public void simpleTest() {
-        Player p1 = new PlayerImpl("Gianni", 10, 0);
-        Player p2 = new PlayerImpl("Nico", 10, 0);
-        Player p3 = new PlayerImpl("Dada", 10, 0);
-        Player p4 = new PlayerImpl("Malto", 10, 0);
+        final Player p1 = new PlayerImpl("Gianni", 10, 0);
+        final Player p2 = new PlayerImpl("Nico", 10, 0);
+        final Player p3 = new PlayerImpl("Dada", 10, 0);
+        final Player p4 = new PlayerImpl("Malto", 10, 0);
 
-        Card c1 = new IstantCard("Birra e spada",7, Arrays.asList(TU_GUADAGNI_1_VITA,GLI_ALTRI_MOSTRI_PERDONO_2_VITE, TU_GUADAGNI_5_SOLDI));
-        Card c2 = new IstantCard("Birra",1, Arrays.asList(TU_GUADAGNI_1_VITA));
-        Card c3 = new IstantCard("Birra doppio leader",3, Arrays.asList(TU_GUADAGNI_1_VITA,DECREASE_POINTS_SMALL_OTHER));
+        final Card c1 = new IstantCard("Birra e spada", 7, Arrays.asList(TU_GUADAGNI_1_VITA, GLI_ALTRI_MOSTRI_PERDONO_2_VITE, TU_GUADAGNI_5_SOLDI));
+        final Card c2 = new IstantCard("Birra", 1, Arrays.asList(TU_GUADAGNI_1_VITA));
+        final Card c3 = new IstantCard("Birra doppio leader", 3, Arrays.asList(TU_GUADAGNI_1_VITA, DECREASE_POINTS_SMALL_OTHER));
 
         assertEquals(c1.getPrice(), 7);
         assertEquals(c2.getPrice(), 1);
@@ -81,12 +81,12 @@ public class TestIstantCards {
      */
     @org.junit.Test
     public void effectsNameTest() {
-        Card c1 = new IstantCard("Birra e spada", 7, Arrays.asList(TU_GUADAGNI_1_VITA, GLI_ALTRI_MOSTRI_PERDONO_2_VITE, TU_GUADAGNI_5_SOLDI));
-        Card c2 = new IstantCard("Birra", 1, Arrays.asList(TU_GUADAGNI_1_VITA));
-        Card c3 = new IstantCard("Birra doppio leader", 3, Arrays.asList(TU_GUADAGNI_1_VITA, DECREASE_POINTS_SMALL_OTHER));
+        //final Card c1 = new IstantCard("Birra e spada", 7, Arrays.asList(TU_GUADAGNI_1_VITA, GLI_ALTRI_MOSTRI_PERDONO_2_VITE, TU_GUADAGNI_5_SOLDI));
+        final Card c2 = new IstantCard("Birra", 1, Arrays.asList(TU_GUADAGNI_1_VITA));
+        final Card c3 = new IstantCard("Birra doppio leader", 3, Arrays.asList(TU_GUADAGNI_1_VITA, DECREASE_POINTS_SMALL_OTHER));
 
-        assertEquals(c1.getName(), "Birra e spada");
-        assertEquals(TU_GUADAGNI_1_VITA.toString(), "Tu guadagni 1 punto vita");
+        assertEquals(c2.getName(), "Birra");
+        assertEquals(TU_GUADAGNI_1_VITA.toString(), "Tu guadagni 1 vita");
 
     }
     /**

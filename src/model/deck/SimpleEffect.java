@@ -19,7 +19,7 @@ public enum SimpleEffect implements Effect {
     TAKE_DAMAGES_HIGH_OTHER(Target.OTHER, p -> p.takeDamages(HIGH)),
     TAKE_DAMAGES_MEDIUM_ALL(Target.ALL, p -> p.takeDamages(MEDIUM)),
 
-	
+
     INCREASE_POINTS_SMALL_ME(Target.ME, p -> p.increasePoints(SMALL)),
     INCREASE_POINTS_MEDIUM_ME(Target.ME, p-> p.increasePoints(MEDIUM)),
     INCREASE_POINT_HIGH_ME(Target.ME, p -> p.increasePoints(HIGH)),
