@@ -18,7 +18,7 @@ public class PlayerImpl implements Player {
     private final List<Card> playerCards; // player's cards
     private final int maxLife;
     private final Bonus bonus;
-   
+
     private int hash;
     /**
      * complete costructor, with all fields.
@@ -63,16 +63,16 @@ public class PlayerImpl implements Player {
 
     @Override
     public Bonus getBonus() {
-    	return this.bonus;
+        return this.bonus;
     }
-    
+
     @Override
-    public void pickCard(final Card card,final List<Player> players) {
+    public void pickCard(final Card card, final List<Player> players) {
         if (this.money >= card.getPrice()) {
             this.loseMoney(card.getPrice());
             if (!card.isSingleUse()) {
-            	this.playerCards.add(card);
-			}
+                this.playerCards.add(card);
+            }
             card.activeCard(this, players);
         }
     }
@@ -101,7 +101,7 @@ public class PlayerImpl implements Player {
     public void rechargeLife(final int life) {
         // controllo se supero il valore massimo di vita, in quel caso la vita =
         // MAX
-        this.life = this.life + life > maxLife + bonus.getBonusLife()? maxLife + bonus.getBonusLife() : this.life + life;
+        this.life = this.life + life > maxLife + bonus.getBonusLife() ? maxLife + bonus.getBonusLife() : this.life + life;
     }
 
     @Override
@@ -140,7 +140,7 @@ public class PlayerImpl implements Player {
     public boolean isKing() {
         return this.king;
     }
-    
+
     @Override
     public int hashCode() {
         if (hash == 0) {
@@ -148,7 +148,7 @@ public class PlayerImpl implements Player {
         }
         return hash;
     }
-    
+
     @Override
     public boolean equals(final Object o) {
         if (o instanceof PlayerImpl) {
@@ -161,8 +161,8 @@ public class PlayerImpl implements Player {
         }
         return false;
     }
-    
+
     private int decrease(final int value, final int loss) {
-		return value - loss < 0 ? 0 : value - loss;
-	}
+        return value - loss < 0 ? 0 : value - loss;
+    }
 }

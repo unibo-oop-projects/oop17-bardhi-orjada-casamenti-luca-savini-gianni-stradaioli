@@ -6,8 +6,6 @@ import model.player.Bonus;
 import model.player.Player;
 
 public enum PowerBonusImpl implements PowerBonus {
-
-	
 	
 	EARN_1_ARMOR(b->b.setArmor(b.getArmor() + BASE_BONUS)),
 	BUYS_CARDS_WITH_A_DISCOUNT_OF_1(b -> b.setCashSale(b.getCashSale() + BASE_BONUS)),

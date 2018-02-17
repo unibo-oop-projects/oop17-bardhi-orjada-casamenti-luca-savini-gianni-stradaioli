@@ -74,25 +74,25 @@ public interface Player {
 
     /**
      * Decreases the player's points.
-     * @param point
+     * @param point is how many points player loses.
      */
     void decreasePoints(int point);
 
     /**
-     * Inecreases the player's points.
-     * @param point
+     * Increases the player's points.
+     * @param point is how many points player earn.
      */
     void increasePoints(int point);
 
     /**
      * Roll all the dices; it returns the  result.
-     * @return
+     * @return list of dice.
      */
     List<Dice> rollDices();
     /**
      * Re-rolls the selected dices; it returns the  result.
-     * @param dices 
-     * @return
+     * @param dices is the dice that player wants reroll.
+     * @return list of relaunched dice.
      */
     List<Dice> rerollDices(List<Dice> dices);
 
@@ -103,7 +103,8 @@ public interface Player {
 
     /**
      * This method permits a player to buy a card on the filed if the player has enough money. Otherwise it throws  the "NotEnoughMoneyException" exception.
-     * @param players TODO
+     * @param card is the card that the player has bought.
+     * @param players the list of player that effects could hit.
      */
     void pickCard(Card card, List<Player> players);
     /**
@@ -116,10 +117,11 @@ public interface Player {
      * @return true if the player is king, false otherwise.
      */
     boolean isKing();
-	/**
-	 * 
-	 * @return Current player's bonus.
-	 */
-	Bonus getBonus();
+
+    /**
+     * 
+     * @return Current player's bonus.
+     */
+    Bonus getBonus();
 
 }

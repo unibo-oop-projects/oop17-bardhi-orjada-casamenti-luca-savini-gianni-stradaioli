@@ -1,34 +1,38 @@
 package model.deck;
 
 import java.util.List;
-import java.util.Set;
-
+/**
+ *
+ */
 public interface Deck {
 
-	/**
-     * create the Deck with the numbers of cards
-     */
-	void createDeck();
     /**
-     * return the first card of deck
+     * create the Deck with the numbers of cards.
      */
-    public Card showCards();
+    void createDeck();
 
     /**
-     * return the set of field cards
+     * @return the first card of deck.
      */
-    public List<Card> showFieldCards();
+    Card showCards();
 
     /**
-     * adds a card into fieldcards set
-     * @param index TODO
+     * @return the set of field cards.
      */
-	void addCard(int index);
-	
-	 /**
-     * remove a card into fieldcards set at selected index
+    List<Card> showFieldCards();
+
+    /**
+     * adds a card into fieldcards set.
+     * 
+     * @param index
+     *            TODO
      */
-	public void removeCard(int index);
-	
+    void addCard(int index);
+
+    /**
+     * remove a card into fieldcards set at selected index.
+     * @param index is the card which will removed.
+     */
+    void removeCard(int index);
 
 }

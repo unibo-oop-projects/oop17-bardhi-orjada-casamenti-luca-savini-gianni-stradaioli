@@ -3,18 +3,26 @@ package model.deck;
 import java.util.List;
 
 import model.player.Player;
-
+/**
+ *
+ */
 public abstract class AbstractCard implements Card {
     protected final String name;
     protected final int price;
-    protected final boolean isSingleUse;
+    protected final boolean use;
     protected final List<Effect> effects;
-
-    public AbstractCard(String name, int price, List<Effect> effects, boolean isSingleUse) {
+/**
+ * 
+ * @param name is name of the card.
+ * @param price is how much is this card.
+ * @param effects are all effect of this card.
+ * @param use is true if card is instant, false otherwise.
+ */
+    public AbstractCard(final String name, final int price, final List<Effect> effects, final boolean use) {
         this.name = name;
         this.price = price;
         this.effects = effects;
-        this.isSingleUse = isSingleUse;
+        this.use = use;
     }
 
     @Override
@@ -29,7 +37,7 @@ public abstract class AbstractCard implements Card {
 
     @Override
     public boolean isSingleUse() {
-        return isSingleUse;
+        return use;
     }
 
     @Override
