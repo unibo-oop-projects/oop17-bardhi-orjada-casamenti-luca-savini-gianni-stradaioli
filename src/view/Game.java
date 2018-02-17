@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.Color;
 import java.awt.GraphicsEnvironment;
 import java.awt.Rectangle;
 import java.util.Random;
@@ -107,6 +108,7 @@ public class Game {
 		GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
 		Rectangle r = env.getMaximumWindowBounds();
 		framePlancia.setBounds(r);
+		framePlancia.getContentPane().setBackground(new Color (176,224,230));
 		framePlancia.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		framePlancia.getContentPane().setLayout(null);
 		

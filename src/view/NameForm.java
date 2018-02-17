@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.Color;
 import java.awt.EventQueue;
 import controller.Turn;
 import java.awt.event.WindowAdapter;
@@ -76,6 +77,7 @@ public class NameForm extends Home{
 		frameName = new JFrame();
 		frameName.setBounds(100, 100, 450, 300);
 		frameName.addWindowListener(new WindowEventHandler());
+		frameName.getContentPane().setBackground(new Color (176,224,230));
 		frameName.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		frameName.getContentPane().setLayout(null);
 		
