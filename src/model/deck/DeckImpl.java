@@ -51,13 +51,13 @@ public class DeckImpl implements Deck {
         deckCards.add(new IstantCard("Parassita", 3, Arrays.asList(TU_GUADAGNI_1_PUNTO, TU_GUADAGNI_1_VITA, GLI_ALTRI_MOSTRI_PERDONO_1_PUNTO, GLI_ALTRI_MOSTRI_PERDONO_1_VITA)));
         deckCards.add(new IstantCard("Investimento", 4, Arrays.asList(TU_GUADAGNI_5_SOLDI, GLI_ALTRI_MOSTRI_GUADAGNANO_2_PUNTI)));
 
-        deckCards.add(new EquipmentCard("Armatura", 5, Collections.emptyList(), Arrays.asList(EARN_1_ARMOR)));
-        deckCards.add(new EquipmentCard("Manager", 5, Collections.emptyList(), Arrays.asList(BUYS_CARDS_WITH_A_DISCOUNT_OF_1)));
-        deckCards.add(new EquipmentCard("Benedizione", 8, Collections.emptyList(), Arrays.asList(WHEN_YOU_EARN_MONEY_EARN_1_MORE, INCREASE_THE_MAXIMUM_LIFE_OF_1)));
-        deckCards.add(new EquipmentCard("Il Primario", 4, Collections.emptyList(), Arrays.asList(INCREASE_THE_MAXIMUM_LIFE_OF_1)));
-        deckCards.add(new EquipmentCard("Jerry Scotti", 5, Collections.emptyList(), Arrays.asList(WHEN_YOU_EARN_POINTS_EARN_1_MORE)));
-        deckCards.add(new EquipmentCard("Strozzino", 5, Arrays.asList(TU_GUADAGNI_5_SOLDI, GLI_ALTRI_MOSTRI_PERDONO_2_SOLDI), Arrays.asList(WHEN_YOU_EARN_MONEY_EARN_1_MORE)));
-        deckCards.add(new EquipmentCard("Reffullatore", 4, Arrays.asList(TU_GUADAGNI_4_VITE), Arrays.asList(INCREASE_THE_MAXIMUM_LIFE_OF_1)));
+        deckCards.add(new EquipmentCard("Armatura", 5, Collections.emptyList(), Arrays.asList(GUADAGNI_1_ARMATURA)));
+        deckCards.add(new EquipmentCard("Manager", 5, Collections.emptyList(), Arrays.asList(COMPRI_CARTE_CON_UNO_SCONTO_DI_1)));
+        deckCards.add(new EquipmentCard("Benedizione", 8, Collections.emptyList(), Arrays.asList(QUANDO_GUADAGNI_SOLDI_PRENDI_1_IN_PIU, AUMENTI_LA_VITA_MASSIMA_DI_1)));
+        deckCards.add(new EquipmentCard("Il Primario", 4, Collections.emptyList(), Arrays.asList(AUMENTI_LA_VITA_MASSIMA_DI_1)));
+        deckCards.add(new EquipmentCard("Jerry Scotti", 5, Collections.emptyList(), Arrays.asList(QUANDO_TU_GUADAGNI_PUNTI_GUADAGNI_1_IN_PIU)));
+        deckCards.add(new EquipmentCard("Strozzino", 5, Arrays.asList(TU_GUADAGNI_5_SOLDI, GLI_ALTRI_MOSTRI_PERDONO_2_SOLDI), Arrays.asList(QUANDO_GUADAGNI_SOLDI_PRENDI_1_IN_PIU)));
+        deckCards.add(new EquipmentCard("Reffullatore", 4, Arrays.asList(TU_GUADAGNI_4_VITE), Arrays.asList(AUMENTI_LA_VITA_MASSIMA_DI_1)));
 
         Collections.shuffle(deckCards);
 
