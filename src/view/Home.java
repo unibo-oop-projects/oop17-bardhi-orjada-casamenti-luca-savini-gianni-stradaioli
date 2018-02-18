@@ -22,6 +22,7 @@ public class Home extends JPanel{
 		
 		frameHome.setBounds(0,0,720,720);
 		frameHome.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frameHome.setResizable(false);
 		frameHome.getContentPane().setLayout(null);
 		
 		

@@ -105,10 +105,12 @@ public class Game {
 		Turn.setMaxLife(vita); //setto nel turno il valore massimo della vita
 	
 		framePlancia = new JFrame();
-		GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
-		Rectangle r = env.getMaximumWindowBounds();
-		framePlancia.setBounds(r);
+		//GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
+		//Rectangle r = env.getMaximumWindowBounds();
+		//System.out.println(r);
+		framePlancia.setBounds(0,0,1366,728);
 		framePlancia.getContentPane().setBackground(new Color (176,224,230));
+		framePlancia.setResizable(false);
 		framePlancia.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		framePlancia.getContentPane().setLayout(null);
 		
