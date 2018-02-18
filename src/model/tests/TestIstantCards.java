@@ -24,7 +24,7 @@ public class TestIstantCards {
         final Player p4 = new PlayerImpl("Malto", 10, 0);
 
         final Card c1 = new IstantCard("Birra e spada", 7, Arrays.asList(TU_GUADAGNI_1_VITA, GLI_ALTRI_MOSTRI_PERDONO_2_VITE, TU_GUADAGNI_5_SOLDI));
-        final Card c2 = new IstantCard("Birra", 1, Arrays.asList(TU_GUADAGNI_1_VITA));
+        final Card c2 = new IstantCard("Succo", 1, Arrays.asList(TU_GUADAGNI_1_VITA));
         final Card c3 = new IstantCard("Birra doppio leader", 3, Arrays.asList(TU_GUADAGNI_1_VITA, DECREASE_POINTS_SMALL_OTHER));
 
         assertEquals(c1.getPrice(), 7);
@@ -82,8 +82,8 @@ public class TestIstantCards {
     @org.junit.Test
     public void effectsNameTest() {
         //final Card c1 = new IstantCard("Birra e spada", 7, Arrays.asList(TU_GUADAGNI_1_VITA, GLI_ALTRI_MOSTRI_PERDONO_2_VITE, TU_GUADAGNI_5_SOLDI));
-        final Card c2 = new IstantCard("Birra", 1, Arrays.asList(TU_GUADAGNI_1_VITA));
-        final Card c3 = new IstantCard("Birra doppio leader", 3, Arrays.asList(TU_GUADAGNI_1_VITA, DECREASE_POINTS_SMALL_OTHER));
+        final Card c2 = new IstantCard("Succo", 1, Arrays.asList(TU_GUADAGNI_1_VITA));
+        //final Card c3 = new IstantCard("Birra doppio leader", 3, Arrays.asList(TU_GUADAGNI_1_VITA, DECREASE_POINTS_SMALL_OTHER));
 
         assertEquals(c2.getName(), "Birra");
         assertEquals(TU_GUADAGNI_1_VITA.toString(), "Tu guadagni 1 vita");
@@ -95,8 +95,8 @@ public class TestIstantCards {
     @org.junit.Test
     public void effectsDescrioptionTest() {
         final Card c1 = new IstantCard("Birra e spada", 7, Arrays.asList(TU_GUADAGNI_1_VITA, GLI_ALTRI_MOSTRI_PERDONO_2_VITE, TU_GUADAGNI_5_SOLDI));
-        final Card c2 = new IstantCard("Birra", 1, Arrays.asList(TU_GUADAGNI_1_VITA));
-        final Card c3 = new IstantCard("Birra doppio leader", 3, Arrays.asList(TU_GUADAGNI_1_VITA, DECREASE_POINTS_SMALL_OTHER));
+        //final Card c2 = new IstantCard("Succo", 1, Arrays.asList(TU_GUADAGNI_1_VITA));
+        //final Card c3 = new IstantCard("Birra doppio leader", 3, Arrays.asList(TU_GUADAGNI_1_VITA, DECREASE_POINTS_SMALL_OTHER));
 
         System.out.println(c1.getDescription());
         assertEquals(c1.getDescription(), TU_GUADAGNI_1_VITA.toString()

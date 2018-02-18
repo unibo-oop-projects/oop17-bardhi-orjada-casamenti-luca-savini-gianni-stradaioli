@@ -5,6 +5,8 @@ import static org.junit.Assert.assertEquals;
 import java.util.Arrays;
 import java.util.List;
 
+import org.junit.Test;
+
 import model.bonus.Bonus;
 import model.bonus.BonusImpl;
 import model.bonus.PowerBonusImpl;
@@ -17,7 +19,7 @@ public class TestBonus {
     /**
      * 
      */
-    @org.junit.Test
+    @Test
     public void testBasic() {
         final Bonus b1 = new BonusImpl();
         final Bonus b2 = new BonusImpl();
@@ -35,7 +37,7 @@ public class TestBonus {
     /**
      * 
      */
-    @org.junit.Test
+    @Test
     public void testSetting() {
         final Bonus b1 = new BonusImpl();
         final Bonus b2 = new BonusImpl();
@@ -58,7 +60,7 @@ public class TestBonus {
     /**
      * 
      */
-    @org.junit.Test
+    @Test
     public void testPowerBonus() {
 
         final Player p1 = new PlayerImpl("Gianni", 10, 0);
