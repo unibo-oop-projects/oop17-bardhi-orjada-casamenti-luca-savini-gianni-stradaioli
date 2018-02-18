@@ -15,11 +15,11 @@ public interface Effect {
         ALL, ME, OTHER
     }
 
-    public static final int MIN = 1;
-    public static final int SMALL = 2;
-    public static final int MEDIUM = 3;
-    public static final int HIGH = 4;
-    public static final int MAX = 5;
+    int MIN = 1;
+    int SMALL = 2;
+    int MEDIUM = 3;
+    int HIGH = 4;
+    int MAX = 5;
 
     /**
      * @param player
