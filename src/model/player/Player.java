@@ -124,5 +124,12 @@ public interface Player {
      * @return Current player's bonus.
      */
     Bonus getBonus();
+    /**
+     * If a player would buy a card, it is necessary to know, 
+     * besides the monetary availability, also the discount.
+     * 
+     * @return Current money, and discount for shopping.
+     */
+	int getMoneyAndDiscount();
 
 }
