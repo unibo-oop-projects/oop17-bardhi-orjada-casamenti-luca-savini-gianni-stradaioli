@@ -67,6 +67,11 @@ public class PlayerImpl implements Player {
     public Bonus getBonus() {
         return this.bonus;
     }
+    
+    @Override
+    public int getMoneyAndDiscount() {
+    	return this.money + this.bonus.getCashSale();
+    }
 
     @Override
     public void pickCard(final Card card, final List<Player> players) {
