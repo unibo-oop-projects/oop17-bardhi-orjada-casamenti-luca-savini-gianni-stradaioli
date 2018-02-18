@@ -341,7 +341,9 @@ public class Turn extends TestForm{
 				dmgKingX = true;
 			}
 			
-			currentPlayer.earnMoney(soldi);
+			if(soldi != 0) {
+				currentPlayer.earnMoney(soldi);
+			}
 			//money.get(index).setText(String.valueOf(currentPlayer.getMoney()));
 			Game.logger(currentPlayer.getName() + " ha guadagnato " + soldi + " soldi");
 			
@@ -352,6 +354,12 @@ public class Turn extends TestForm{
 				currentPlayer.rechargeLife(vita);
 				Game.logger(currentPlayer.getName() + " ha guadagnato " + vita + " di vita");
 				//playersLife.get(index).setText(String.valueOf(currentPlayer.getLife()));
+			}
+			
+			for (int i = 0; i < players.size(); i++) {
+				playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
+				money.get(i).setText(String.valueOf(players.get(i).getMoney()));
+				points.get(i).setText(String.valueOf(players.get(i).getPoints()));
 			}
 			
 			Player k = players.stream().filter(p->p.isKing()).findAny().get();
@@ -532,7 +540,7 @@ public class Turn extends TestForm{
 		indiceCarte = 0;
 		mazzo.showFieldCards().forEach(c->{
 			System.out.println("p "+currentPlayer.getMoney()+" - c " + c.getPrice());
-			if(currentPlayer.getMoney() >= c.getPrice()) {
+			if(currentPlayer.getMoneyAndDiscount() >= c.getPrice()) {
 				System.out.println("p "+currentPlayer.getMoney()+" - c " + c.getPrice());
 				btnCard.get(indiceCarte).setEnabled(true);
 			}
@@ -546,6 +554,8 @@ public class Turn extends TestForm{
 			c.addActionListener(e-> {
 				if (mazzo.showFieldCards().get(btnCard.indexOf(c)).isSingleUse()) {
 					mazzo.showFieldCards().get(btnCard.indexOf(c)).activeCard(currentPlayer, otherPlayer);
+					Game.logger(currentPlayer.getName() + " usa "+ mazzo.showFieldCards().get(btnCard.indexOf(c)).getName());
+					Game.logger(mazzo.showFieldCards().get(btnCard.indexOf(c)).getDescription());
 					currentPlayer.loseMoney(mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice());
 					System.out.println("attivata carta " + btnCard.indexOf(c) + " da " + currentPlayer.getName());
 					mazzo.showFieldCards().remove(btnCard.indexOf(c));
@@ -573,6 +583,7 @@ public class Turn extends TestForm{
 					}
 				}else {
 					currentPlayer.pickCard(mazzo.showFieldCards().get(btnCard.indexOf(c)), otherPlayer);
+					Game.logger(currentPlayer.getName() + " usa "+ mazzo.showFieldCards().get(btnCard.indexOf(c)).getName());
 					comboEquip.get(players.indexOf(currentPlayer)).addItem(mazzo.showFieldCards().get(btnCard.indexOf(c)).getName());
 					mazzo.showFieldCards().remove(btnCard.indexOf(c));
 					mazzo.addCard(btnCard.indexOf(c));
@@ -589,6 +600,11 @@ public class Turn extends TestForm{
 					Random icon = new Random();
 					int nomeIcona = icon.nextInt(18) + 31;
 					c.setIcon(new ImageIcon(Game.class.getResource("/res/" + String.valueOf(nomeIcona) + ".png")));
+					for (int i = 0; i < players.size(); i++) {
+						playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
+						money.get(i).setText(String.valueOf(players.get(i).getMoney()));
+						points.get(i).setText(String.valueOf(players.get(i).getPoints()));
+				  }
 				}
 			});
 		});
