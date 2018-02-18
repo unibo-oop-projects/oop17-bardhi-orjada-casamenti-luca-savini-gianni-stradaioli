@@ -341,7 +341,9 @@ public class Turn extends TestForm{
 				dmgKingX = true;
 			}
 			
-			currentPlayer.earnMoney(soldi);
+			if(soldi != 0) {
+				currentPlayer.earnMoney(soldi);
+			}
 			//money.get(index).setText(String.valueOf(currentPlayer.getMoney()));
 			Game.logger(currentPlayer.getName() + " ha guadagnato " + soldi + " soldi");
 			
@@ -538,7 +540,7 @@ public class Turn extends TestForm{
 		indiceCarte = 0;
 		mazzo.showFieldCards().forEach(c->{
 			System.out.println("p "+currentPlayer.getMoney()+" - c " + c.getPrice());
-			if(currentPlayer.getMoney() >= c.getPrice()) {
+			if(currentPlayer.getMoneyAndDiscount() >= c.getPrice()) {
 				System.out.println("p "+currentPlayer.getMoney()+" - c " + c.getPrice());
 				btnCard.get(indiceCarte).setEnabled(true);
 			}
