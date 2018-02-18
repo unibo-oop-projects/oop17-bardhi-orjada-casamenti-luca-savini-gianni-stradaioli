@@ -60,6 +60,13 @@ public class Turn extends TestForm{
 	private static int indiceCarte;
 	private static List<Card> carteInCampo = new ArrayList<>();
 	
+	/**
+	 * Constructor of the class Turn.
+	 * @param n
+	 * @param l
+	 * @param c
+	 * @param p
+	 */
 	public Turn(Integer n, Integer l, Integer c, Integer p) {
 		nPlayer = n.intValue();
 		startLife = l;
@@ -67,29 +74,61 @@ public class Turn extends TestForm{
 		reachPoint = p;
 	}
 	
+	/**
+	 * Set the points that a player has to reach to win the game.
+	 * @param p
+	 */
 	public static void setReachPoint(int p) {
 		reachPoint = p;
 	}
 	
+	/**
+	 * Set the number of player that play the game.
+	 * @param np
+	 */
 	public static void setnPlayer(int np) {
 		nPlayer = players.size();
 	}
 	
+	/**
+	 * Method that return if a player has rolled at least one time dices.
+	 * @return
+	 */
 	public static boolean getRoll() {
 		return roll;
 	}
 	
+	/**
+	 * Method to return the reference of the player.
+	 * @return
+	 */
 	public static int getCurrentInt() {
 		return tmpPlayers.indexOf(currentPlayer);
 	}
 	
+	/**
+	 * Settingd of the set the equipment combo box of the players.
+	 * @param c1
+	 * @param c2
+	 * @param c3
+	 * @param c4
+	 */
 	public static void setComboEquip(JComboBox<String> c1,JComboBox<String> c2,JComboBox<String> c3,JComboBox<String> c4){
 		comboEquip.add(c1);
 		comboEquip.add(c2);
 		comboEquip.add(c3);
 		comboEquip.add(c4);
 	}
-	//carico la lista dei dadi
+
+	/**
+	 * Load the dice of the game table.
+	 * @param d1
+	 * @param d2
+	 * @param d3
+	 * @param d4
+	 * @param d5
+	 * @param d6
+	 */
 	public static void setDices(JLabel d1,JLabel d2,JLabel d3,JLabel d4,JLabel d5,JLabel d6) {
 		dices.add(d1);
 		dices.add(d2);
@@ -103,7 +142,13 @@ public class Turn extends TestForm{
 		Game.logger("Dadi caricati");
 	}
 	
-	//carico la lista di label punti
+	/**
+	 * Set the crown button of the players.
+	 * @param p1
+	 * @param p2
+	 * @param p3
+	 * @param p4
+	 */
 	public static void setCrown(JButton p1,JButton p2,JButton p3,JButton p4) {
 			btnCrown.add(p1);
 			btnCrown.add(p2);
@@ -115,6 +160,13 @@ public class Turn extends TestForm{
 			}
 	}
 	
+	/**
+	 * Set the label of the player's point.
+	 * @param p1
+	 * @param p2
+	 * @param p3
+	 * @param p4
+	 */
 	public static void setPoints(JLabel p1,JLabel p2,JLabel p3,JLabel p4) {
 		points.add(p1);
 		points.add(p2);
@@ -125,6 +177,14 @@ public class Turn extends TestForm{
 			points.add(p4);
 		}			
 	}
+	
+	/**
+	 * Set the label of the player's money.
+	 * @param p1
+	 * @param p2
+	 * @param p3
+	 * @param p4
+	 */
 	public static void setMoneyLbl(JLabel p1,JLabel p2,JLabel p3,JLabel p4) {
 		money.add(p1);
 		money.add(p2);
@@ -135,6 +195,14 @@ public class Turn extends TestForm{
 			money.add(p4);
 		}
 	}
+	
+	/**
+	 * Set the label of the player's life.
+	 * @param p1
+	 * @param p2
+	 * @param p3
+	 * @param p4
+	 */
 	public static void setLifeLbl(JLabel p1,JLabel p2,JLabel p3,JLabel p4) {
 		playersLife.add(p1);
 		playersLife.add(p2);
@@ -146,6 +214,12 @@ public class Turn extends TestForm{
 		}	
 	}
 	
+	/**
+	 * Set the button of the cards on the game table.
+	 * @param c1
+	 * @param c2
+	 * @param c3
+	 */
 	public static void setFieldCards(JButton c1,JButton c2,JButton c3) {
 		btnCard.add(c1);
 		btnCard.add(c2);
@@ -160,6 +234,15 @@ public class Turn extends TestForm{
 		actionBtn();
 	}
 	
+	/**
+	 * Set the dice button, you can disable a dice and it will not be rerolled.
+	 * @param d1
+	 * @param d2
+	 * @param d3
+	 * @param d4
+	 * @param d5
+	 * @param d6
+	 */
 	public static void setBtnDice(JButton d1,JButton d2,JButton d3,JButton d4,JButton d5,JButton d6) {
 		btnDices.add(d1);
 		btnDices.add(d2);
@@ -180,7 +263,9 @@ public class Turn extends TestForm{
 		}
 	}
 	
-	//lancio dei dadi
+	/**
+	 * Method to roll dice.
+	 */
 	public static void rollDice() {
 		if(lanci<=2 && endDice==false) {
 			lanci++;
@@ -203,6 +288,9 @@ public class Turn extends TestForm{
 		}
 	}
 	
+	/**
+	 * Method to solve the results of dice.
+	 */
 	public static void solveDice() {
 		if(endDice==false) {
 			int indice = 0;
@@ -377,6 +465,9 @@ public class Turn extends TestForm{
 		}
 	}
 
+	/**
+	 * Method that end a turn and modifie the reference of currentPlayer and otherPlayer.
+	 */
 	public static void fineTurno() {
 		if(canEndTurn == false) {
 			Game.logger("CONFERMARE LANCIO DADI");
@@ -414,7 +505,10 @@ public class Turn extends TestForm{
 		}
 	}
 	
-	/*Pannello per la vittoria di un giocatore*/
+	/**
+	 * JOptionPane that came out if a player win the game.
+	 * @param vincitore
+	 */
 	private static void vittoria(Player vincitore) {
 		Object[] options = { "OK" };
 		  int choice = JOptionPane.showOptionDialog(Game.getFrame(), 
@@ -432,26 +526,38 @@ public class Turn extends TestForm{
 			  System.exit(0);
 		  }
 	}
-
-
-
-	/*fine turno*/
 	
-	//creazione di player con le info della view
+	/**
+	 * Creation of the players list.
+	 * @param names
+	 * @param life
+	 * @param cash
+	 */
 	public static void createPlayers(ArrayList<String> names, int life, int cash) {
 		names.forEach(n ->players.add(new PlayerImpl(n,life,cash)));
 		tmpPlayers.addAll(players);
 	}
 	
+	/**
+	 * Getter for the number of the players.
+	 * @return
+	 */
 	public Integer getNPlayer() {
 		return this.nPlayer;
 	}
 	
+	/**
+	 * Method that set the max life of the players. You con't go over this number.
+	 * @param maxLife
+	 */
 	public static void setMaxLife(int maxLife) {
 		startLife = maxLife;
 	}
 	
-	//settaggio del king
+	/**
+	 * Method that set the role of the king.
+	 * @param k
+	 */
 	public static void setKing(int k) {
 		index = k;
 		players.get(k).changeRule();
@@ -472,10 +578,18 @@ public class Turn extends TestForm{
 		Game.logger(players.get(k).getName() + " INIZIO TURNO");
 	}
 	
+	/**
+	 * Getter of the maxLife of the player.
+	 * @return
+	 */
 	public static int getMaxLife() {
 		return startLife;
 	}
 	
+	/**
+	 * Main of the application. 
+	 * @param args
+	 */
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
@@ -489,6 +603,10 @@ public class Turn extends TestForm{
 		});
 	}
 
+	/**
+	 * Option pane that appear if the king get damage.
+	 * @throws IllegalStateException
+	 */
 	public static void dmgKing() throws IllegalStateException
 	{
 	  // display the showOptionDialog
@@ -522,8 +640,9 @@ public class Turn extends TestForm{
 	  }
 	}
 
-
-
+	/**
+	 * Method that set the btnCard enabled if the current player can buy it.
+	 */
 	public static void canBuyCard() {
 		indiceCarte = 0;
 		mazzo.showFieldCards().forEach(c->{
@@ -535,6 +654,9 @@ public class Turn extends TestForm{
 		indiceCarte = 0;
 	}
 	
+	/**
+	 * Method that active the effect of the cards.
+	 */
 	public static void actionBtn() {
 		btnCard.forEach(c -> {
 			c.addActionListener(e-> {
@@ -595,6 +717,10 @@ public class Turn extends TestForm{
 		});
 	}
 
+	/**
+	 * Method that remove a player that is dead.
+	 * @param i
+	 */
 	private static void morte(int i) {
 		if(i <= index) {
 			index--;
