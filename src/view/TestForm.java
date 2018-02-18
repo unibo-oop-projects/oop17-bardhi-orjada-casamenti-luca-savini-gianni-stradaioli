@@ -15,6 +15,9 @@ import javax.swing.JButton;
 import controller.Turn;
 public class TestForm extends Home{
 
+	/**
+	 * Method that return at Home if you close the page
+	 */
 	class WindowEventHandler extends WindowAdapter {
 		  public void windowClosing(WindowEvent evt) { // operazione che si attiva alla chiusura della finestra
 			  EventQueue.invokeLater(new Runnable() {

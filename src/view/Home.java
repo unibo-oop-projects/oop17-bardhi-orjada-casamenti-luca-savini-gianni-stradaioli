@@ -13,10 +13,16 @@ public class Home extends JPanel{
 	public final JButton btnStart = new JButton("Start");
 	public boolean avviato = false;
 	
+	/**
+	 * Constructor of the class Home
+	 */
 	public Home() {
 		initialize();
 	}
 	
+	/**
+	 * Method that implements the home of the application
+	 */
 	private void initialize() {
 		frameHome = new JFrame();
 		

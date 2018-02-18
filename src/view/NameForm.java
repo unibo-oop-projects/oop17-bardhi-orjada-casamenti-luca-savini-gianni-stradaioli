@@ -20,6 +20,9 @@ import javax.swing.JComboBox;
 
 public class NameForm extends Home{
 	
+	/**
+	 * Method that return into Home if the form is closed
+	 */
 	class WindowEventHandler extends WindowAdapter {
 		  public void windowClosing(WindowEvent evt) {
 			  EventQueue.invokeLater(new Runnable() {
