@@ -32,7 +32,6 @@ public class NameForm extends Home{
 						}
 					}
 				});
-	      	  System.out.println(btnStart.getText());
 		  }
 	}
 
@@ -117,8 +116,6 @@ public class NameForm extends Home{
 		comboMostro2.addItem("Gigazaur");
 		frameName.getContentPane().add(comboMostro2);
 		
-		
-		System.out.println("name" + nPlayer);
 		if(nPlayer > 2) {
 			textName3 = new JTextField();
 			textName3.setBounds(126, 123, 204, 19);
@@ -184,7 +181,6 @@ public class NameForm extends Home{
 					try {
 						if(nPlayer == 4) {
 							names.addAll(Arrays.asList(textName1.getText(),textName2.getText(),textName3.getText(),textName4.getText()));
-							System.out.println(Life + "    "+ Cash);
 							Turn.createPlayers(names,Life,Cash);
 							Game window = new Game(textName1.getText(),textName2.getText(),textName3.getText(),textName4.getText(), Life, Point, Cash, nPlayer, (String)comboMostro1.getSelectedItem(),(String)comboMostro2.getSelectedItem(),(String)comboMostro3.getSelectedItem(),(String)comboMostro4.getSelectedItem());
 							window.framePlancia.setVisible(true);

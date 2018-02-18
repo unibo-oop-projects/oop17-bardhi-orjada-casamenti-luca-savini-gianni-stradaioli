@@ -157,9 +157,6 @@ public class Turn extends TestForm{
 		for (int i = 0; i < 3; i++) {
 			btnCard.get(i).setToolTipText(mazzo.showFieldCards().get(i).getName() + " - "+ mazzo.showFieldCards().get(i).getPrice() +" - " + mazzo.showFieldCards().get(i).getDescription());
 		}
-		for (int i = 0; i < 3; i++) {
-			System.out.println("p -"+mazzo.showFieldCards().get(i).getPrice());
-		}
 		actionBtn();
 	}
 	
@@ -322,9 +319,7 @@ public class Turn extends TestForm{
 				otherPlayer.forEach(p -> {
 					p.takeDamages(temp);
 				});
-//				for (Player ciao  : players) {
-//					System.out.println(ciao.getLife());
-//				}
+
 				Game.logger(currentPlayer.getName() + " da " + schiaffi + " schiaffi agli altri giocatori");
 			} else {
 				for (int i = 0; i < otherPlayer.size(); i++) {
@@ -364,7 +359,6 @@ public class Turn extends TestForm{
 			
 			Player k = players.stream().filter(p->p.isKing()).findAny().get();
 			if(dmgKingX == true && k.getLife() > 0) {
-				System.out.println("KL - "+k.getLife());
 				dmgKing();
 			}
 			
@@ -388,24 +382,20 @@ public class Turn extends TestForm{
 			Game.logger("CONFERMARE LANCIO DADI");
 		} else {
 			roll = false;
-			System.out.println(index);
 			Game.logger(currentPlayer.getName()+" FINISCE IL TURNO");
 			dices.forEach(d->d.setEnabled(true));
 			index++;
 			if(index>=players.size()) {
 				index = 0;
 			}
-			System.out.println(index);
 			currentPlayer = players.get(index);
 			if(currentPlayer.isKing()) {
 				currentPlayer.increasePoints(2);
 				points.get(index).setText(String.valueOf(players.get(index).getPoints()));
 			}
-			System.out.println(currentPlayer.getName()+" - "+currentPlayer.getLife()+ " - "+currentPlayer.getMoney()+ " - "+currentPlayer.getPoints());
 			otherPlayer.clear();
 			for (int i = 0; i < players.size(); i++) {
 				if (players.get(i) != currentPlayer) {
-					System.out.println(i);
 					otherPlayer.add(players.get(i));
 				}
 			}
@@ -470,7 +460,6 @@ public class Turn extends TestForm{
 		//otherPlayer = players.stream().filter(p->!p.isKing()).collect(Collectors.toList());
 		for (int i = 0; i < players.size(); i++) {
 			if (players.get(i).isKing() == false) {
-				System.out.println(i);
 				otherPlayer.add(players.get(i));
 			}
 		}
@@ -524,7 +513,6 @@ public class Turn extends TestForm{
 		  currentPlayer.changeRule();
 		  currentPlayer.increasePoints(1);
 		  btnCrown.forEach(b->b.setIcon(null));
-		  System.out.println(String.valueOf(players.indexOf(currentPlayer)));
 		  btnCrown.get(players.indexOf(currentPlayer)).setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
 		  for (int i = 0; i < players.size(); i++) {
 				playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
@@ -539,9 +527,7 @@ public class Turn extends TestForm{
 	public static void canBuyCard() {
 		indiceCarte = 0;
 		mazzo.showFieldCards().forEach(c->{
-			System.out.println("p "+currentPlayer.getMoney()+" - c " + c.getPrice());
 			if(currentPlayer.getMoneyAndDiscount() >= c.getPrice()) {
-				System.out.println("p "+currentPlayer.getMoney()+" - c " + c.getPrice());
 				btnCard.get(indiceCarte).setEnabled(true);
 			}
 			indiceCarte++;
@@ -557,7 +543,6 @@ public class Turn extends TestForm{
 					Game.logger(currentPlayer.getName() + " usa "+ mazzo.showFieldCards().get(btnCard.indexOf(c)).getName());
 					Game.logger(mazzo.showFieldCards().get(btnCard.indexOf(c)).getDescription());
 					currentPlayer.loseMoney(mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice());
-					System.out.println("attivata carta " + btnCard.indexOf(c) + " da " + currentPlayer.getName());
 					mazzo.showFieldCards().remove(btnCard.indexOf(c));
 					mazzo.addCard(btnCard.indexOf(c));
 					Game.logger("Aggiunta al campo carta " + mazzo.showFieldCards().get(btnCard.indexOf(c)).getName()
@@ -608,7 +593,6 @@ public class Turn extends TestForm{
 				}
 			});
 		});
-		mazzo.showFieldCards().forEach(b -> System.out.println(b.getPrice() +"  " + b.getName()));
 	}
 
 	private static void morte(int i) {
