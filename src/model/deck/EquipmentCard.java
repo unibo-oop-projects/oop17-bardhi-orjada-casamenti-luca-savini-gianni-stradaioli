@@ -31,9 +31,9 @@ public class EquipmentCard extends AbstractCard {
 
     @Override
     public String getDescription() {
-        return super.getDescription() + this.pb.stream().map(PowerBonus::toString).reduce((x,  y) -> x + " " + y).orElseGet(String::new);
+        return super.getDescription() + " " + this.pb.stream().map(PowerBonus::toString).reduce((x,  y) -> x + " " + y).orElseGet(String::new);
     }
-    
+
     @Override
     public void destroyCard() {
         // TODO Auto-generated method stub
