@@ -90,5 +90,4 @@ public class DeckImpl implements Deck {
         this.addCard(index);
     }
 
-
 }

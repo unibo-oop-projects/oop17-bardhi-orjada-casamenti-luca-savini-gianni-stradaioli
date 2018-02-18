@@ -67,10 +67,10 @@ public class PlayerImpl implements Player {
     public Bonus getBonus() {
         return this.bonus;
     }
-    
+
     @Override
     public int getMoneyAndDiscount() {
-    	return this.money + this.bonus.getCashSale();
+        return this.money + this.bonus.getCashSale();
     }
 
     @Override
@@ -94,7 +94,7 @@ public class PlayerImpl implements Player {
         this.money = decrease(this.money, money - bonus.getCashSale());
     }
 
-	@Override
+    @Override
     public void earnMoney(final int money) {
         loseMoney(-money - bonus.getBonusCash());
     }
