@@ -66,7 +66,7 @@ public class TestBonus {
         final Player p3 = new PlayerImpl("Dada", 10, 0);
         final Player p4 = new PlayerImpl("Malto", 10, 0);
 
-        PowerBonusImpl.EARN_1_ARMOR.power(p1);
+        PowerBonusImpl.GUADAGNI_1_ARMATURA.power(p1);
 
         // .active(p1, Arrays.asList(p2, p3, p4));
         p1.takeDamages(1);
@@ -77,26 +77,26 @@ public class TestBonus {
         p1.takeDamages(3);
         assertEquals(p1.getLife(), 8);
 
-        PowerBonusImpl.BUYS_CARDS_WITH_A_DISCOUNT_OF_1.power(p2);
+        PowerBonusImpl.COMPRI_CARTE_CON_UNO_SCONTO_DI_1.power(p2);
 
         p2.earnMoney(4);
         p2.loseMoney(5);
 
         assertEquals(p1.getMoney(), 0);
 
-        PowerBonusImpl.WHEN_YOU_EARN_POINTS_EARN_1_MORE.power(p3);
+        PowerBonusImpl.QUANDO_TU_GUADAGNI_PUNTI_GUADAGNI_1_IN_PIU.power(p3);
 
         p3.increasePoints(4);
 
         assertEquals(p3.getPoints(), 5);
 
-        PowerBonusImpl.WHEN_YOU_EARN_MONEY_EARN_1_MORE.power(p3);
+        PowerBonusImpl.QUANDO_GUADAGNI_SOLDI_PRENDI_1_IN_PIU.power(p3);
 
         p3.earnMoney(4);
 
         assertEquals(p3.getMoney(), 5);
 
-        PowerBonusImpl.INCREASE_THE_MAXIMUM_LIFE_OF_1.power(p4);
+        PowerBonusImpl.AUMENTI_LA_VITA_MASSIMA_DI_1.power(p4);
 
         p4.rechargeLife(4);
 

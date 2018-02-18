@@ -81,7 +81,21 @@ public class Game {
 		initialize();
 	}
 	
-	/*costruttore con elementi*/
+	/**
+	 * Constructor of the class Game
+	 * @param nome1
+	 * @param nome2
+	 * @param nome3
+	 * @param nome4
+	 * @param vita
+	 * @param punti
+	 * @param soldi
+	 * @param numero
+	 * @param icona1
+	 * @param icona2
+	 * @param icona3
+	 * @param icona4
+	 */
 	public Game(String nome1, String nome2, String nome3, String nome4, int vita, int punti, int soldi, int numero, String icona1, String icona2, String icona3, String icona4) {
 		this.nome1 = nome1;
 		this.nome2 = nome2;
@@ -105,10 +119,9 @@ public class Game {
 		Turn.setMaxLife(vita); //setto nel turno il valore massimo della vita
 	
 		framePlancia = new JFrame();
-		GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
-		Rectangle r = env.getMaximumWindowBounds();
-		framePlancia.setBounds(r);
+		framePlancia.setBounds(0,0,1366,728);
 		framePlancia.getContentPane().setBackground(new Color (176,224,230));
+		framePlancia.setResizable(false);
 		framePlancia.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		framePlancia.getContentPane().setLayout(null);
 		
@@ -209,11 +222,11 @@ public class Game {
 		textLog.setText(textLog.getText() + nome1 + " Pronto!\n");
 		
 		lblSoldi1 = new JLabel(soldi.toString());
-		lblSoldi1.setBounds(151, 37, 46, 14);
+		lblSoldi1.setBounds(150, 37, 50, 14);
 		framePlancia.getContentPane().add(lblSoldi1);
 		
 		lblVita1 = new JLabel(vita.toString());
-		lblVita1.setBounds(265, 37, 46, 14);
+		lblVita1.setBounds(263, 37, 50, 14);
 		framePlancia.getContentPane().add(lblVita1);
 		
 		lblPunti1 = new JLabel("0");
@@ -272,11 +285,11 @@ public class Game {
 		textLog.setText(textLog.getText() + nome2 + " Pronto!\n");
 		
 		lblSoldi2 = new JLabel(soldi.toString());
-		lblSoldi2.setBounds(586, 37, 46, 14);
+		lblSoldi2.setBounds(585, 37, 50, 14);
 		framePlancia.getContentPane().add(lblSoldi2);
 		
 		lblVita2 = new JLabel(vita.toString());
-		lblVita2.setBounds(715, 37, 46, 14);
+		lblVita2.setBounds(714, 37, 50, 14);
 		framePlancia.getContentPane().add(lblVita2);
 		
 		lblPunti2 = new JLabel("0");
@@ -336,11 +349,11 @@ public class Game {
 		textLog.setText(textLog.getText() + nome3 + " Pronto!\n");
 		
 		lblSoldi3 = new JLabel(soldi.toString());
-		lblSoldi3.setBounds(151, 371, 46, 14);
+		lblSoldi3.setBounds(150, 371, 50, 14);
 		framePlancia.getContentPane().add(lblSoldi3);
 		
 		lblVita3 = new JLabel(vita.toString());
-		lblVita3.setBounds(245, 371, 46, 14);
+		lblVita3.setBounds(243, 371, 50, 14);
 		framePlancia.getContentPane().add(lblVita3);
 		
 		lblPunti3 = new JLabel("0");
@@ -401,11 +414,11 @@ public class Game {
 		textLog.setText(textLog.getText() + nome4 + " Pronto!\n");
 		
 		lblSoldi4 = new JLabel(soldi.toString());
-		lblSoldi4.setBounds(586, 371, 46, 14);
+		lblSoldi4.setBounds(585, 371, 50, 14);
 		framePlancia.getContentPane().add(lblSoldi4);
 		
 		lblVita4 = new JLabel(vita.toString());
-		lblVita4.setBounds(715, 371, 46, 14);
+		lblVita4.setBounds(713, 371, 50, 14);
 		framePlancia.getContentPane().add(lblVita4);
 		
 		lblPunti4 = new JLabel("0");
@@ -494,8 +507,6 @@ public class Game {
 		}else if(vec == 3) {
 			btnK4.setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
 		}
-		System.out.println(k);
-		System.out.println(vec);
 		Turn.setKing(vec);
 		//imposto l'immagine del king
 		
@@ -532,15 +543,26 @@ public class Game {
 			Turn.rollDice();
 		});
 		}
-	/*metodo per scrivere i log*/
+	
+	/**
+	 * Method that log events of the game
+	 * @param log
+	 */
 	public static void logger(String log) {
 		textLog.setText(textLog.getText() + log + "\n");
 	}
 	
+	/**
+	 * Method the clear the log textBox
+	 */
 	public static void clearLog() {
 		textLog.setText("");
 	}
 	
+	/**
+	 * Method that disable the play tha lose all life points
+	 * @param i
+	 */
 	public static void dead(int i) {
 		if(i == 0) {
 			lblMostro1.setIcon(new ImageIcon(Game.class.getResource("/res/dead.png")));
@@ -568,6 +590,10 @@ public class Game {
 		}
 	}
 	
+	/**
+	 * Method that return the frame framePlancia
+	 * @return
+	 */
 	public static JFrame getFrame() {
 		return framePlancia;
 	}
