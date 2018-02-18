@@ -341,7 +341,9 @@ public class Turn extends TestForm{
 				dmgKingX = true;
 			}
 			
-			currentPlayer.earnMoney(soldi);
+			if(soldi != 0) {
+				currentPlayer.earnMoney(soldi);
+			}
 			//money.get(index).setText(String.valueOf(currentPlayer.getMoney()));
 			Game.logger(currentPlayer.getName() + " ha guadagnato " + soldi + " soldi");
 			
