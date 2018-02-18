@@ -27,7 +27,6 @@ public class TestForm extends Home{
 						}
 					}
 				});
-	      	  System.out.println(btnStart.getText());
 		  }
 	}
 	
@@ -102,9 +101,6 @@ public class TestForm extends Home{
 		btnIndietro.setBounds(80, 230, 117, 25);
 		frame.getContentPane().add(btnIndietro);
 		
-		//SpinnerNumberModel model1 = new SpinnerNumberModel(10.0, 0.0, 30.0, 1.0); 
-		//SpinnerNumberModel model2 = new SpinnerNumberModel(10.0, 0.0, 30.0, 1.0); 
-		
 		JLabel lblLife = new JLabel("Seleziona la vita di partenza: ");
 		lblLife.setBounds(46, 132, 226, 15);
 		frame.getContentPane().add(lblLife);
@@ -135,7 +131,6 @@ public class TestForm extends Home{
 				public void run() {
 					try {
 						NameForm window = new NameForm((int)comboPlayer.getSelectedItem(), (int)comboLife.getSelectedItem(),(int)comboCash.getSelectedItem(), (int)comboPoint.getSelectedItem() );
-						System.out.println("combo -  " + (int)comboPlayer.getSelectedItem());
 						window.frameName.setVisible(true);
 					} catch (Exception e) {
 						e.printStackTrace();
@@ -146,10 +141,6 @@ public class TestForm extends Home{
 		});
 		
 		btnIndietro.addActionListener(f -> {
-			System.out.println(comboPlayer.getSelectedItem());
-			System.out.println(comboPoint.getSelectedItem());
-			System.out.println(comboLife.getSelectedItem());
-			System.out.println(comboCash.getSelectedItem());
 			EventQueue.invokeLater(new Runnable() {
 				public void run() {
 					try {

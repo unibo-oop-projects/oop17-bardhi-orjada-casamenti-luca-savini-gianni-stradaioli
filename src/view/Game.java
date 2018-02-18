@@ -105,9 +105,6 @@ public class Game {
 		Turn.setMaxLife(vita); //setto nel turno il valore massimo della vita
 	
 		framePlancia = new JFrame();
-		//GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
-		//Rectangle r = env.getMaximumWindowBounds();
-		//System.out.println(r);
 		framePlancia.setBounds(0,0,1366,728);
 		framePlancia.getContentPane().setBackground(new Color (176,224,230));
 		framePlancia.setResizable(false);
@@ -496,8 +493,6 @@ public class Game {
 		}else if(vec == 3) {
 			btnK4.setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
 		}
-		System.out.println(k);
-		System.out.println(vec);
 		Turn.setKing(vec);
 		//imposto l'immagine del king
 		
