@@ -453,6 +453,9 @@ public class Turn extends TestForm{
 			for (int i = 0; i < players.size(); i++) {
 				money.get(i).setText(String.valueOf(players.get(i).getMoney()));
 				points.get(i).setText(String.valueOf(players.get(i).getPoints()));
+				if(players.get(i).getPoints() >= reachPoint) {
+					vittoria(currentPlayer);
+				}
 				playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
 				if(players.get(i).getLife() <= 0) {
 					morte(i);
