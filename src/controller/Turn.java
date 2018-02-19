@@ -482,6 +482,9 @@ public class Turn extends TestForm{
 				}		
 			}
 			
+			if(players.size() == 1) {
+				vittoria(currentPlayer);
+			}
 			endDice = true;
 			canEndTurn = true;
 			dmgKingX = false;
@@ -780,7 +783,6 @@ public class Turn extends TestForm{
 			currentPlayer.changeRule();
 		}
 		btnCrown.get(players.indexOf(currentPlayer)).setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
-		Game.logger("dead "+ dead);
 		Game.dead(dead);
 	}
 	
