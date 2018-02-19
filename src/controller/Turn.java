@@ -451,12 +451,12 @@ public class Turn extends TestForm{
 			}
 			
 			for (int i = 0; i < players.size(); i++) {
+				money.get(i).setText(String.valueOf(players.get(i).getMoney()));
+				points.get(i).setText(String.valueOf(players.get(i).getPoints()));
 				playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
 				if(players.get(i).getLife() <= 0) {
 					morte(i);
-				}
-				money.get(i).setText(String.valueOf(players.get(i).getMoney()));
-				points.get(i).setText(String.valueOf(players.get(i).getPoints()));
+				}		
 			}
 			
 			endDice = true;
@@ -732,6 +732,7 @@ public class Turn extends TestForm{
 		money.remove(i);
 		playersLife.remove(i);
 		points.remove(i);	
+		comboEquip.remove(i);
 		currentPlayer.changeRule();
 		btnCrown.get(players.indexOf(currentPlayer)).setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
 		Game.logger("dead "+ dead);
