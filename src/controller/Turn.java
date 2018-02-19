@@ -60,7 +60,7 @@ public class Turn extends TestForm{
 	private static List<JLabel> points = new ArrayList<>();
 	private static int index;
 	/*variabile per il mazzo*/
-	private static Deck mazzo = new DeckImpl(25);
+	private static Deck mazzo = new DeckImpl();
 	private static int indiceCarte;
 	private static List<Card> carteInCampo = new ArrayList<>();
 	
