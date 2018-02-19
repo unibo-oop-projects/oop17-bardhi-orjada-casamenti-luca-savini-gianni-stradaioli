@@ -25,7 +25,7 @@ public interface Deck {
      * adds a card into fieldcards set.
      * 
      * @param index
-     *            TODO
+     *  the index of fieldcard that has to be changed.
      */
     void addCard(int index);
 
@@ -34,5 +34,11 @@ public interface Deck {
      * @param index is the card which will removed.
      */
     void removeCard(int index);
+
+    /**
+     * Returns all card of Deck.
+     * @return  A List that contains all cards of deck and field.
+     */
+    List<Card> getDeckCards();
 
 }
