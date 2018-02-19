@@ -776,7 +776,9 @@ public class Turn extends TestForm{
 		playersLife.remove(i);
 		points.remove(i);	
 		comboEquip.remove(i);
-		currentPlayer.changeRule();
+		if(!currentPlayer.isKing()) {
+			currentPlayer.changeRule();
+		}
 		btnCrown.get(players.indexOf(currentPlayer)).setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
 		Game.logger("dead "+ dead);
 		Game.dead(dead);
