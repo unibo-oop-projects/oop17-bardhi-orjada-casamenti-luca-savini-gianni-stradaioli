@@ -57,7 +57,7 @@ public class DeckImpl implements Deck {
         deckCards.add(new EquipmentCard("Il Primario", 4, Collections.emptyList(), Arrays.asList(AUMENTI_LA_VITA_MASSIMA_DI_1)));
         deckCards.add(new EquipmentCard("Jerry Scotti", 5, Collections.emptyList(), Arrays.asList(QUANDO_TU_GUADAGNI_PUNTI_GUADAGNI_1_IN_PIU)));
         deckCards.add(new EquipmentCard("Strozzino", 5, Arrays.asList(TU_GUADAGNI_5_SOLDI, GLI_ALTRI_MOSTRI_PERDONO_2_SOLDI), Arrays.asList(QUANDO_GUADAGNI_SOLDI_PRENDI_1_IN_PIU)));
-        deckCards.add(new EquipmentCard("Reffullatore", 4, Arrays.asList(TU_GUADAGNI_4_VITE), Arrays.asList(AUMENTI_LA_VITA_MASSIMA_DI_1)));
+        deckCards.add(new EquipmentCard("Refullatore", 4, Arrays.asList(TU_GUADAGNI_4_VITE), Arrays.asList(AUMENTI_LA_VITA_MASSIMA_DI_1)));
 
         Collections.shuffle(deckCards);
 
