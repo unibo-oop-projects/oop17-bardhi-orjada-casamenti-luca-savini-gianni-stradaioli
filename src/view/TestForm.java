@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.Color;
 import java.awt.EventQueue;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -11,9 +12,16 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JComboBox;
 import javax.swing.JButton;
-import controller.Turn;
 public class TestForm extends Home{
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Method that return at Home if you close the page
+	 */
 	class WindowEventHandler extends WindowAdapter {
 		  public void windowClosing(WindowEvent evt) { // operazione che si attiva alla chiusura della finestra
 			  EventQueue.invokeLater(new Runnable() {
@@ -26,7 +34,6 @@ public class TestForm extends Home{
 						}
 					}
 				});
-	      	  System.out.println(btnStart.getText());
 		  }
 	}
 	
@@ -48,10 +55,10 @@ public class TestForm extends Home{
 	}
 	/* costruttore con elementi*/
 	public TestForm(int nPlayer, int Life, int Cash, int Point) {
-		this.nPlayer = nPlayer;
-		this.Life = Life;
-		this.Cash = Cash;
-		this.Point = Point;
+		TestForm.nPlayer = nPlayer;
+		TestForm.Life = Life;
+		TestForm.Cash = Cash;
+		TestForm.Point = Point;
 		initialize();
 	}
 
@@ -62,7 +69,8 @@ public class TestForm extends Home{
 		frame = new JFrame();
 		frame.setBounds(100, 100, 450, 300);
 		frame.addWindowListener(new WindowEventHandler());
-		
+		frame.getContentPane().setBackground(new Color (176,224,230));
+		frame.setResizable(false);
 		frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		
 		frame.getContentPane().setLayout(null);
@@ -100,9 +108,6 @@ public class TestForm extends Home{
 		btnIndietro.setBounds(80, 230, 117, 25);
 		frame.getContentPane().add(btnIndietro);
 		
-		//SpinnerNumberModel model1 = new SpinnerNumberModel(10.0, 0.0, 30.0, 1.0); 
-		//SpinnerNumberModel model2 = new SpinnerNumberModel(10.0, 0.0, 30.0, 1.0); 
-		
 		JLabel lblLife = new JLabel("Seleziona la vita di partenza: ");
 		lblLife.setBounds(46, 132, 226, 15);
 		frame.getContentPane().add(lblLife);
@@ -133,7 +138,6 @@ public class TestForm extends Home{
 				public void run() {
 					try {
 						NameForm window = new NameForm((int)comboPlayer.getSelectedItem(), (int)comboLife.getSelectedItem(),(int)comboCash.getSelectedItem(), (int)comboPoint.getSelectedItem() );
-						System.out.println("combo -  " + (int)comboPlayer.getSelectedItem());
 						window.frameName.setVisible(true);
 					} catch (Exception e) {
 						e.printStackTrace();
@@ -144,10 +148,6 @@ public class TestForm extends Home{
 		});
 		
 		btnIndietro.addActionListener(f -> {
-			System.out.println(comboPlayer.getSelectedItem());
-			System.out.println(comboPoint.getSelectedItem());
-			System.out.println(comboLife.getSelectedItem());
-			System.out.println(comboCash.getSelectedItem());
 			EventQueue.invokeLater(new Runnable() {
 				public void run() {
 					try {
