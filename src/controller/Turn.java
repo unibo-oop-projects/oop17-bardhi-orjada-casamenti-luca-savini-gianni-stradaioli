@@ -31,12 +31,14 @@ public class Turn extends TestForm{
 	private static ArrayList<Player> players = new ArrayList<>();
 	private static ArrayList<Player> tmpPlayers = new ArrayList<>();
 	private static boolean roll = false; //controllo se un giocatore ha lanciato almeno una volta i dadi
+	private static JButton infoBtn;
 	//il king
 	//il giocatore di turno
 	private static Player currentPlayer;
 	//lista di giocatori che invece non sono di turno
 	private static List<Player> otherPlayer = new ArrayList<>();
 	//lista con il risultato dei dadi
+	private static List<String> carteDesc = new ArrayList<>();
 	private static List<JLabel> dices = new ArrayList<>(); //label dei dadi
 	private static List<Dice> realDices = new ArrayList<>(); //dadi reali
 	private static List<JButton> btnDices = new ArrayList<>(); //bottoni dei dadi
@@ -96,6 +98,16 @@ public class Turn extends TestForm{
 	 */
 	public static boolean getRoll() {
 		return roll;
+	}
+	
+	/**
+	 * Method that set the btn for the info
+	 */
+	public static void setInfo(JButton info) {
+		infoBtn = info;
+		infoBtn.addActionListener(e->{
+			gameInfo();
+		});
 	}
 	
 	/**
@@ -655,6 +667,25 @@ public class Turn extends TestForm{
 			indiceCarte++;
 		});
 		indiceCarte = 0;
+	}
+	
+	/**
+	 * Action listener for the button Info
+	 * @throws IllegalStateException
+	 */
+	public static void gameInfo() throws IllegalStateException
+	{
+	  // display the showOptionDialog
+	  Object[] options = { "Ok" };
+	  int choice = JOptionPane.showOptionDialog(Game.getFrame(), 
+	      "ciao ciao ciao caio\n" + "ciao ciao ciao caio\n" + "ciao ciao ciao caio\n" +"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n", 
+	      "Info", 
+	      JOptionPane.YES_NO_OPTION, 
+	      JOptionPane.QUESTION_MESSAGE, 
+	      null, 
+	      options, 
+	      options[0]);
+		  
 	}
 	
 	/**
