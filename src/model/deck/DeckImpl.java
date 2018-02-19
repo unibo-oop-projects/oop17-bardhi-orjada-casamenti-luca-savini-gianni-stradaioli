@@ -14,15 +14,9 @@ public class DeckImpl implements Deck {
 
     private final List<Card> fieldCards = new ArrayList<>(3);
     private final List<Card> deckCards = new ArrayList<>();
-    private int ncards;
 /**
  * 
- * @param ncards in number of cards of deck.
  */
-    public DeckImpl(final int ncards) {
-        this.ncards = ncards;
-    }
-
     @Override
     public void createDeck() {
         //soldi
@@ -81,13 +75,21 @@ public class DeckImpl implements Deck {
 
     @Override
     public List<Card> showFieldCards() {
-        return this.fieldCards;
+        return new ArrayList<Card>(fieldCards);
     }
 
     @Override
     public void removeCard(final int index) {
         this.fieldCards.remove(index);
         this.addCard(index);
+    }
+
+    @Override
+    public List<Card> getDeckCards() {
+        final ArrayList<Card> mazzocompleto = new ArrayList<>();
+        mazzocompleto.addAll(deckCards);
+        mazzocompleto.addAll(fieldCards);
+        return mazzocompleto;
     }
 
 }

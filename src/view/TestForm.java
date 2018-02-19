@@ -12,8 +12,12 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JComboBox;
 import javax.swing.JButton;
-import controller.Turn;
 public class TestForm extends Home{
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 
 	/**
 	 * Method that return at Home if you close the page
@@ -51,10 +55,10 @@ public class TestForm extends Home{
 	}
 	/* costruttore con elementi*/
 	public TestForm(int nPlayer, int Life, int Cash, int Point) {
-		this.nPlayer = nPlayer;
-		this.Life = Life;
-		this.Cash = Cash;
-		this.Point = Point;
+		TestForm.nPlayer = nPlayer;
+		TestForm.Life = Life;
+		TestForm.Cash = Cash;
+		TestForm.Point = Point;
 		initialize();
 	}
 

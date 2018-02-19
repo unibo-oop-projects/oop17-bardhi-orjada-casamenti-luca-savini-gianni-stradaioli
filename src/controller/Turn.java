@@ -4,8 +4,6 @@ import java.awt.EventQueue;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import java.util.stream.Collectors;
-
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -13,7 +11,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
 import view.*;
-import model.*;
 import model.deck.Card;
 import model.deck.Deck;
 import model.deck.DeckImpl;
@@ -22,21 +19,28 @@ import model.player.*;
 
 public class Turn extends TestForm{
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private static int nPlayer;
 	private static boolean dmgKingX = false;
 	private static int nTurni = 0;
 	private static int startLife;
 	private int startCash;
+	private static String desc="";
 	private static int reachPoint;
 	private static ArrayList<Player> players = new ArrayList<>();
 	private static ArrayList<Player> tmpPlayers = new ArrayList<>();
 	private static boolean roll = false; //controllo se un giocatore ha lanciato almeno una volta i dadi
+	private static JButton infoBtn;
 	//il king
 	//il giocatore di turno
 	private static Player currentPlayer;
 	//lista di giocatori che invece non sono di turno
 	private static List<Player> otherPlayer = new ArrayList<>();
 	//lista con il risultato dei dadi
+	private static List<String> carteDesc = new ArrayList<>();
 	private static List<JLabel> dices = new ArrayList<>(); //label dei dadi
 	private static List<Dice> realDices = new ArrayList<>(); //dadi reali
 	private static List<JButton> btnDices = new ArrayList<>(); //bottoni dei dadi
@@ -56,7 +60,7 @@ public class Turn extends TestForm{
 	private static List<JLabel> points = new ArrayList<>();
 	private static int index;
 	/*variabile per il mazzo*/
-	private static Deck mazzo = new DeckImpl(25);
+	private static Deck mazzo = new DeckImpl();
 	private static int indiceCarte;
 	private static List<Card> carteInCampo = new ArrayList<>();
 	
@@ -97,6 +101,8 @@ public class Turn extends TestForm{
 	public static boolean getRoll() {
 		return roll;
 	}
+	
+	
 	
 	/**
 	 * Method to return the reference of the player.
@@ -232,6 +238,20 @@ public class Turn extends TestForm{
 			btnCard.get(i).setToolTipText(mazzo.showFieldCards().get(i).getName() + " - "+ mazzo.showFieldCards().get(i).getPrice() +" - " + mazzo.showFieldCards().get(i).getDescription());
 		}
 		actionBtn();
+	}
+	
+	/**
+	 * Method that set the btn for the info
+	 */
+	public static void setInfo(JButton info) {
+		infoBtn = info;
+		mazzo.getDeckCards().forEach(c -> {
+			carteDesc.add(c.getName()+" - "+c.getPrice()+" - "+c.getDescription());
+		});
+		carteDesc.forEach(d -> desc += d + "\n");
+		infoBtn.addActionListener(e->{
+			gameInfo();
+		});
 	}
 	
 	/**
@@ -453,6 +473,9 @@ public class Turn extends TestForm{
 			for (int i = 0; i < players.size(); i++) {
 				money.get(i).setText(String.valueOf(players.get(i).getMoney()));
 				points.get(i).setText(String.valueOf(players.get(i).getPoints()));
+				if(players.get(i).getPoints() >= reachPoint) {
+					vittoria(currentPlayer);
+				}
 				playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
 				if(players.get(i).getLife() <= 0) {
 					morte(i);
@@ -543,7 +566,7 @@ public class Turn extends TestForm{
 	 * @return
 	 */
 	public Integer getNPlayer() {
-		return this.nPlayer;
+		return Turn.nPlayer;
 	}
 	
 	/**
@@ -652,6 +675,26 @@ public class Turn extends TestForm{
 			indiceCarte++;
 		});
 		indiceCarte = 0;
+	}
+	
+	/**
+	 * Action listener for the button Info
+	 * @throws IllegalStateException
+	 */
+	public static void gameInfo() throws IllegalStateException
+	{
+		
+	  // display the showOptionDialog
+	  Object[] options = { "Ok" };
+	  int choice = JOptionPane.showOptionDialog(Game.getFrame(), 
+	      desc, 
+	      "Info", 
+	      JOptionPane.YES_NO_OPTION, 
+	      JOptionPane.QUESTION_MESSAGE, 
+	      null, 
+	      options, 
+	      options[0]);
+		  
 	}
 	
 	/**

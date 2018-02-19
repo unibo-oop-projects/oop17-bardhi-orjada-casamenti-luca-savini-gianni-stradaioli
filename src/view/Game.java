@@ -1,8 +1,6 @@
 package view;
 
 import java.awt.Color;
-import java.awt.GraphicsEnvironment;
-import java.awt.Rectangle;
 import java.util.Random;
 
 import javax.swing.ImageIcon;
@@ -29,6 +27,7 @@ public class Game {
 	private String icona2;
 	private String icona3;
 	private String icona4;
+	private static JButton info;
 	private static JButton btnK4;
 	private static JButton btnK3;
 	private static JButton btnK2;
@@ -69,10 +68,10 @@ public class Game {
 	private static JLabel lblMostro2;
 	private static JLabel lblMostro3;
 	private static JLabel lblMostro4;
-	private static JComboBox comboMano1;
-	private static JComboBox comboMano2;
-	private static JComboBox comboMano3;
-	private static JComboBox comboMano4;
+	private static JComboBox<String> comboMano1;
+	private static JComboBox<String> comboMano2;
+	private static JComboBox<String> comboMano3;
+	private static JComboBox<String> comboMano4;
 	
 	/**
 	 * Create the application.
@@ -103,8 +102,8 @@ public class Game {
 		this.nome4 = nome4;
 		this.vita = vita;
 		this.soldi = soldi;
-		this.punti = punti;
-		this.numero = numero;
+		Game.punti = punti;
+		Game.numero = numero;
 		this.icona1 = icona1;
 		this.icona2 = icona2;
 		this.icona3 = icona3;
@@ -117,13 +116,17 @@ public class Game {
 	 */
 	private void initialize() {
 		Turn.setMaxLife(vita); //setto nel turno il valore massimo della vita
-	
+		
 		framePlancia = new JFrame();
 		framePlancia.setBounds(0,0,1366,728);
 		framePlancia.getContentPane().setBackground(new Color (176,224,230));
 		framePlancia.setResizable(false);
 		framePlancia.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		framePlancia.getContentPane().setLayout(null);
+		
+		info = new JButton("Info");
+		info.setBounds(830, 650, 89, 23);
+		framePlancia.getContentPane().add(info);
 		
 		//pannello log
 		textLog = new JTextPane();
@@ -260,7 +263,7 @@ public class Game {
 		});
 		framePlancia.getContentPane().add(btnFineTurno1);
 		
-		comboMano1 = new JComboBox();
+		comboMano1 = new JComboBox<String>();
 		comboMano1.setToolTipText("Mano");
 		comboMano1.setBounds(23, 268, 320, 20);
 		framePlancia.getContentPane().add(comboMano1);
@@ -305,7 +308,7 @@ public class Game {
 		lblMostro2.setBounds(586, 78, 118, 118);
 		framePlancia.getContentPane().add(lblMostro2);
 		
-		comboMano2 = new JComboBox();
+		comboMano2 = new JComboBox<String>();
 		comboMano2.setToolTipText("Mano");
 		comboMano2.setBounds(469, 268, 322, 20);
 		framePlancia.getContentPane().add(comboMano2);
@@ -387,7 +390,7 @@ public class Game {
 		});
 		framePlancia.getContentPane().add(btnFineTurno3);
 		
-		comboMano3 = new JComboBox();
+		comboMano3 = new JComboBox<String>();
 		comboMano3.setToolTipText("Mano");
 		comboMano3.setBounds(32, 591, 312, 20);
 		framePlancia.getContentPane().add(comboMano3);
@@ -452,7 +455,7 @@ public class Game {
 		});
 		framePlancia.getContentPane().add(btnFineTurno4);
 		
-		comboMano4 = new JComboBox();
+		comboMano4 = new JComboBox<String>();
 		comboMano4.setToolTipText("Mano");
 		comboMano4.setBounds(469, 591, 325, 20);
 		framePlancia.getContentPane().add(comboMano4);
@@ -534,7 +537,7 @@ public class Game {
 		//carte
 			
 		
-		
+		Turn.setInfo(info);
 		
 		Turn.setReachPoint(punti);
 		Turn.setnPlayer(numero);
