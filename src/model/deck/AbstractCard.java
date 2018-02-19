@@ -1,6 +1,7 @@
 package model.deck;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 import model.player.Player;
 /**
@@ -42,11 +43,23 @@ public abstract class AbstractCard implements Card {
 
     @Override
     public String getDescription() {
-        return this.effects.stream().map(Effect::toString).reduce((x,  y) -> x + " " + y).orElseGet(String::new);
+        //return this.effects.stream().map(Effect::toString).reduce((x,  y) -> x + " " + y).orElseGet(String::new);
+        return descriptor(effects.stream());
     }
 
-    public abstract void activeCard(Player player, List<Player> players);
+    public void activeCard(Player player, List<Player> players) {
+        effects.forEach(e -> e.active(player, players));
+    }
 
     public abstract void destroyCard();
+    /**
+     * @param <X> a type of object of stream that want convert in a string.
+     * @param stream Stream of X (PowerBonus or Effect).
+     * @return a string that contains card description.
+     */
+    protected <X> String descriptor(final Stream<X> stream) {
+        return stream.map(X::toString).reduce((x,  y) -> x + " " + y).orElseGet(String::new);
+    }
+
 
 }

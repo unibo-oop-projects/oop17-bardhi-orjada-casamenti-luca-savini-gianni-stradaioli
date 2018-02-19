@@ -25,13 +25,13 @@ public class EquipmentCard extends AbstractCard {
 
     @Override
     public void activeCard(final Player player, final List<Player> players) {
-        effects.forEach(e -> e.active(player, players));
+        super.activeCard(player, players);
         pb.forEach(p -> p.power(player));
     }
 
     @Override
     public String getDescription() {
-        return super.getDescription() + " " + this.pb.stream().map(PowerBonus::toString).reduce((x,  y) -> x + " " + y).orElseGet(String::new);
+        return super.getDescription() + " " + this.descriptor(this.pb.stream());
     }
 
     @Override

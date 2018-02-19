@@ -85,7 +85,7 @@ public class TestIstantCards {
         final Card c2 = new IstantCard("Succo", 1, Arrays.asList(TU_GUADAGNI_1_VITA));
         //final Card c3 = new IstantCard("Birra doppio leader", 3, Arrays.asList(TU_GUADAGNI_1_VITA, DECREASE_POINTS_SMALL_OTHER));
 
-        assertEquals(c2.getName(), "Birra");
+        assertEquals(c2.getName(), "Succo");
         assertEquals(TU_GUADAGNI_1_VITA.toString(), "Tu guadagni 1 vita");
 
     }
@@ -98,14 +98,14 @@ public class TestIstantCards {
         //final Card c2 = new IstantCard("Succo", 1, Arrays.asList(TU_GUADAGNI_1_VITA));
         //final Card c3 = new IstantCard("Birra doppio leader", 3, Arrays.asList(TU_GUADAGNI_1_VITA, DECREASE_POINTS_SMALL_OTHER));
 
-        System.out.println(c1.getDescription());
+        //System.out.println(c1.getDescription());
         assertEquals(c1.getDescription(), TU_GUADAGNI_1_VITA.toString()
                 + " " + GLI_ALTRI_MOSTRI_PERDONO_2_VITE.toString()
                 + " " + TU_GUADAGNI_5_SOLDI.toString());
 
-        System.out.println(TU_GUADAGNI_1_VITA.toString()
-                + " " + GLI_ALTRI_MOSTRI_PERDONO_2_VITE.toString()
-                + " " + TU_GUADAGNI_5_SOLDI.toString());
+//        System.out.println(TU_GUADAGNI_1_VITA.toString()
+//                + " " + GLI_ALTRI_MOSTRI_PERDONO_2_VITE.toString()
+//                + " " + TU_GUADAGNI_5_SOLDI.toString());
 
     }
 
