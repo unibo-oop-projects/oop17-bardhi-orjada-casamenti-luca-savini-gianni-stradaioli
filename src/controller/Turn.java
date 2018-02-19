@@ -27,6 +27,7 @@ public class Turn extends TestForm{
 	private static int nTurni = 0;
 	private static int startLife;
 	private int startCash;
+	private static String desc="";
 	private static int reachPoint;
 	private static ArrayList<Player> players = new ArrayList<>();
 	private static ArrayList<Player> tmpPlayers = new ArrayList<>();
@@ -100,15 +101,7 @@ public class Turn extends TestForm{
 		return roll;
 	}
 	
-	/**
-	 * Method that set the btn for the info
-	 */
-	public static void setInfo(JButton info) {
-		infoBtn = info;
-		infoBtn.addActionListener(e->{
-			gameInfo();
-		});
-	}
+	
 	
 	/**
 	 * Method to return the reference of the player.
@@ -244,6 +237,20 @@ public class Turn extends TestForm{
 			btnCard.get(i).setToolTipText(mazzo.showFieldCards().get(i).getName() + " - "+ mazzo.showFieldCards().get(i).getPrice() +" - " + mazzo.showFieldCards().get(i).getDescription());
 		}
 		actionBtn();
+	}
+	
+	/**
+	 * Method that set the btn for the info
+	 */
+	public static void setInfo(JButton info) {
+		infoBtn = info;
+		mazzo.getDeckCards().forEach(c -> {
+			carteDesc.add(c.getName()+" - "+c.getPrice()+" - "+c.getDescription());
+		});
+		carteDesc.forEach(d -> desc += d + "\n");
+		infoBtn.addActionListener(e->{
+			gameInfo();
+		});
 	}
 	
 	/**
@@ -675,10 +682,11 @@ public class Turn extends TestForm{
 	 */
 	public static void gameInfo() throws IllegalStateException
 	{
+		
 	  // display the showOptionDialog
 	  Object[] options = { "Ok" };
 	  int choice = JOptionPane.showOptionDialog(Game.getFrame(), 
-	      "ciao ciao ciao caio\n" + "ciao ciao ciao caio\n" + "ciao ciao ciao caio\n" +"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n"+"ciao ciao ciao caio\n", 
+	      desc, 
 	      "Info", 
 	      JOptionPane.YES_NO_OPTION, 
 	      JOptionPane.QUESTION_MESSAGE, 

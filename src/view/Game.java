@@ -129,7 +129,6 @@ public class Game {
 		info = new JButton("Info");
 		info.setBounds(830, 650, 89, 23);
 		framePlancia.getContentPane().add(info);
-		Turn.setInfo(info);
 		
 		//pannello log
 		textLog = new JTextPane();
@@ -540,7 +539,7 @@ public class Game {
 		//carte
 			
 		
-		
+		Turn.setInfo(info);
 		
 		Turn.setReachPoint(punti);
 		Turn.setnPlayer(numero);
