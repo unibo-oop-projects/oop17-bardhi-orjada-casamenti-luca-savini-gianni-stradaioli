@@ -130,6 +130,6 @@ public interface Player {
      * 
      * @return Current money, and discount for shopping.
      */
-	int getMoneyAndDiscount();
+    int getMoneyAndDiscount();
 
 }

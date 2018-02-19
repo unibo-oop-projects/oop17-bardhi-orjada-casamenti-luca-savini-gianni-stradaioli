@@ -1,7 +1,6 @@
 package model.deck;
 
 import java.util.List;
-import java.util.Optional;
 
 import model.player.Player;
 /**
