@@ -37,7 +37,6 @@ public class EquipmentCard extends AbstractCard {
     @Override
     public void destroyCard() {
         // TODO Auto-generated method stub
-
     }
 
 }

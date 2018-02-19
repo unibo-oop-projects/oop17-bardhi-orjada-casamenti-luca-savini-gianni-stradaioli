@@ -17,4 +17,5 @@ public interface PowerBonus {
      * @param player who received bonus.
      */
     void power(Player player);
+
 }

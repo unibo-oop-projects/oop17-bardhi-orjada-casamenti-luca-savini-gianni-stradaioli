@@ -12,9 +12,9 @@ public interface Card {
      * active the effect of the Card.
      * 
      * @param player
-     *            TODO
+     *            current player
      * @param players
-     *            TODO
+     *            other players
      */
     void activeCard(Player player, List<Player> players);
 
