@@ -13,13 +13,16 @@ import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 
-import view.TestForm.WindowEventHandler;
-
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 
 public class NameForm extends Home{
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
 	/**
 	 * Method that return into Home if the form is closed
 	 */
@@ -51,10 +54,6 @@ public class NameForm extends Home{
 	private JComboBox<String> comboMostro2;
 	private JComboBox<String> comboMostro3;
 	private JComboBox<String> comboMostro4;
-	private String icona1;
-	private String icona2;
-	private String icona3;
-	private String icona4;
 	private ArrayList<String> names = new ArrayList<>();
 
 	public static void setNPlayer(int n) {
@@ -186,19 +185,19 @@ public class NameForm extends Home{
 							names.addAll(Arrays.asList(textName1.getText(),textName2.getText(),textName3.getText(),textName4.getText()));
 							Turn.createPlayers(names,Life,Cash);
 							Game window = new Game(textName1.getText(),textName2.getText(),textName3.getText(),textName4.getText(), Life, Point, Cash, nPlayer, (String)comboMostro1.getSelectedItem(),(String)comboMostro2.getSelectedItem(),(String)comboMostro3.getSelectedItem(),(String)comboMostro4.getSelectedItem());
-							window.framePlancia.setVisible(true);
+							Game.framePlancia.setVisible(true);
 						} 
 						if(nPlayer == 3) {
 							names.addAll(Arrays.asList(textName1.getText(),textName2.getText(),textName3.getText()));
 							Turn.createPlayers(names,Life,Cash);
 							Game window = new Game(textName1.getText(),textName2.getText(),textName3.getText(),"" , Life, Point, Cash, nPlayer,(String)comboMostro1.getSelectedItem(),(String)comboMostro2.getSelectedItem(),(String)comboMostro3.getSelectedItem(),"");
-							window.framePlancia.setVisible(true);
+							Game.framePlancia.setVisible(true);
 						}
 						if(nPlayer == 2) {
 							names.addAll(Arrays.asList(textName1.getText(),textName2.getText()));
 							Turn.createPlayers(names,Life,Cash);
 							Game window = new Game(textName1.getText(),textName2.getText(),"","", Life, Point, Cash, nPlayer,(String)comboMostro1.getSelectedItem(),(String)comboMostro2.getSelectedItem(),"","");
-							window.framePlancia.setVisible(true);
+							Game.framePlancia.setVisible(true);
 						}
 					} catch (Exception e) {
 						e.printStackTrace();

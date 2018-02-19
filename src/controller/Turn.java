@@ -4,8 +4,6 @@ import java.awt.EventQueue;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import java.util.stream.Collectors;
-
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -13,7 +11,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
 import view.*;
-import model.*;
 import model.deck.Card;
 import model.deck.Deck;
 import model.deck.DeckImpl;
@@ -22,6 +19,10 @@ import model.player.*;
 
 public class Turn extends TestForm{
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private static int nPlayer;
 	private static boolean dmgKingX = false;
 	private static int nTurni = 0;
@@ -565,7 +566,7 @@ public class Turn extends TestForm{
 	 * @return
 	 */
 	public Integer getNPlayer() {
-		return this.nPlayer;
+		return Turn.nPlayer;
 	}
 	
 	/**

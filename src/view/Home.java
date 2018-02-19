@@ -9,6 +9,10 @@ import javax.swing.JPanel;
 
 public class Home extends JPanel{
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	public JFrame frameHome;
 	public final JButton btnStart = new JButton("Start");
 	public boolean avviato = false;
