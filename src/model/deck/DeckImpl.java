@@ -64,6 +64,7 @@ public class DeckImpl implements Deck {
 
     @Override
     public void addCard(final int index) {
+        fieldCards.remove(index);
         fieldCards.add(index, deckCards.get(0));
         deckCards.remove(0);
     }
