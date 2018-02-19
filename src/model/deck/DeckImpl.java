@@ -81,13 +81,21 @@ public class DeckImpl implements Deck {
 
     @Override
     public List<Card> showFieldCards() {
-        return this.fieldCards;
+        return new ArrayList<Card>(fieldCards);
     }
 
     @Override
     public void removeCard(final int index) {
         this.fieldCards.remove(index);
         this.addCard(index);
+    }
+    
+    @Override
+    public List<Card> getDeckCards() {
+        ArrayList<Card> mazzocompleto = new ArrayList<>();
+        mazzocompleto.addAll(deckCards);
+        mazzocompleto.addAll(fieldCards);
+        return mazzocompleto;
     }
 
 }
