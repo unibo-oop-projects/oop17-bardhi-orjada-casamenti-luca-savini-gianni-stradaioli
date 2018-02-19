@@ -29,6 +29,7 @@ public class Game {
 	private String icona2;
 	private String icona3;
 	private String icona4;
+	private static JButton info;
 	private static JButton btnK4;
 	private static JButton btnK3;
 	private static JButton btnK2;
@@ -117,13 +118,18 @@ public class Game {
 	 */
 	private void initialize() {
 		Turn.setMaxLife(vita); //setto nel turno il valore massimo della vita
-	
+		
 		framePlancia = new JFrame();
 		framePlancia.setBounds(0,0,1366,728);
 		framePlancia.getContentPane().setBackground(new Color (176,224,230));
 		framePlancia.setResizable(false);
 		framePlancia.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		framePlancia.getContentPane().setLayout(null);
+		
+		info = new JButton("Info");
+		info.setBounds(830, 650, 89, 23);
+		framePlancia.getContentPane().add(info);
+		Turn.setInfo(info);
 		
 		//pannello log
 		textLog = new JTextPane();
