@@ -1,0 +1,255 @@
+src/controller/Turn.java:26:	Possible unsafe assignment to a non-final static field in a constructor.
+src/controller/Turn.java:27:	Avoid using redundant field initializer for 'dmgKingX'
+src/controller/Turn.java:28:	Avoid unused private fields such as 'nTurni'.
+src/controller/Turn.java:28:	Avoid using redundant field initializer for 'nTurni'
+src/controller/Turn.java:29:	Possible unsafe assignment to a non-final static field in a constructor.
+src/controller/Turn.java:30:	Avoid unused private fields such as 'startCash'.
+src/controller/Turn.java:30:	Perhaps 'startCash' could be replaced by a local variable.
+src/controller/Turn.java:30:	Private field 'startCash' could be made final; it is only initialized in the declaration or constructor.
+src/controller/Turn.java:32:	Possible unsafe assignment to a non-final static field in a constructor.
+src/controller/Turn.java:33:	Avoid using implementation types like 'ArrayList'; use the interface instead
+src/controller/Turn.java:34:	Avoid using implementation types like 'ArrayList'; use the interface instead
+src/controller/Turn.java:35:	Avoid using redundant field initializer for 'roll'
+src/controller/Turn.java:51:	Avoid using redundant field initializer for 'lanci'
+src/controller/Turn.java:52:	Avoid using redundant field initializer for 'endDice'
+src/controller/Turn.java:54:	Avoid using redundant field initializer for 'canEndTurn'
+src/controller/Turn.java:65:	Avoid unused private fields such as 'carteInCampo'.
+src/controller/Turn.java:74:	Parameter 'c' is not assigned and could be declared final
+src/controller/Turn.java:74:	Parameter 'l' is not assigned and could be declared final
+src/controller/Turn.java:74:	Parameter 'n' is not assigned and could be declared final
+src/controller/Turn.java:74:	Parameter 'p' is not assigned and could be declared final
+src/controller/Turn.java:85:	Parameter 'p' is not assigned and could be declared final
+src/controller/Turn.java:93:	Parameter 'np' is not assigned and could be declared final
+src/controller/Turn.java:101:	A getX() method which returns a boolean should be named isX()
+src/controller/Turn.java:122:	Parameter 'c1' is not assigned and could be declared final
+src/controller/Turn.java:122:	Parameter 'c2' is not assigned and could be declared final
+src/controller/Turn.java:122:	Parameter 'c3' is not assigned and could be declared final
+src/controller/Turn.java:122:	Parameter 'c4' is not assigned and could be declared final
+src/controller/Turn.java:138:	Parameter 'd1' is not assigned and could be declared final
+src/controller/Turn.java:138:	Parameter 'd2' is not assigned and could be declared final
+src/controller/Turn.java:138:	Parameter 'd3' is not assigned and could be declared final
+src/controller/Turn.java:138:	Parameter 'd4' is not assigned and could be declared final
+src/controller/Turn.java:138:	Parameter 'd5' is not assigned and could be declared final
+src/controller/Turn.java:138:	Parameter 'd6' is not assigned and could be declared final
+src/controller/Turn.java:158:	Parameter 'p1' is not assigned and could be declared final
+src/controller/Turn.java:158:	Parameter 'p2' is not assigned and could be declared final
+src/controller/Turn.java:158:	Parameter 'p3' is not assigned and could be declared final
+src/controller/Turn.java:158:	Parameter 'p4' is not assigned and could be declared final
+src/controller/Turn.java:176:	Parameter 'p1' is not assigned and could be declared final
+src/controller/Turn.java:176:	Parameter 'p2' is not assigned and could be declared final
+src/controller/Turn.java:176:	Parameter 'p3' is not assigned and could be declared final
+src/controller/Turn.java:176:	Parameter 'p4' is not assigned and could be declared final
+src/controller/Turn.java:194:	Parameter 'p1' is not assigned and could be declared final
+src/controller/Turn.java:194:	Parameter 'p2' is not assigned and could be declared final
+src/controller/Turn.java:194:	Parameter 'p3' is not assigned and could be declared final
+src/controller/Turn.java:194:	Parameter 'p4' is not assigned and could be declared final
+src/controller/Turn.java:212:	Parameter 'p1' is not assigned and could be declared final
+src/controller/Turn.java:212:	Parameter 'p2' is not assigned and could be declared final
+src/controller/Turn.java:212:	Parameter 'p3' is not assigned and could be declared final
+src/controller/Turn.java:212:	Parameter 'p4' is not assigned and could be declared final
+src/controller/Turn.java:229:	Parameter 'c1' is not assigned and could be declared final
+src/controller/Turn.java:229:	Parameter 'c2' is not assigned and could be declared final
+src/controller/Turn.java:229:	Parameter 'c3' is not assigned and could be declared final
+src/controller/Turn.java:238:	The String literal " - " appears 8 times in this file; the first occurrence is on line 238
+src/controller/Turn.java:246:	Parameter 'info' is not assigned and could be declared final
+src/controller/Turn.java:266:	Parameter 'd1' is not assigned and could be declared final
+src/controller/Turn.java:266:	Parameter 'd2' is not assigned and could be declared final
+src/controller/Turn.java:266:	Parameter 'd3' is not assigned and could be declared final
+src/controller/Turn.java:266:	Parameter 'd4' is not assigned and could be declared final
+src/controller/Turn.java:266:	Parameter 'd5' is not assigned and could be declared final
+src/controller/Turn.java:266:	Parameter 'd6' is not assigned and could be declared final
+src/controller/Turn.java:275:	Local variable 'h' could be declared final
+src/controller/Turn.java:290:	Avoid unnecessary comparisons in boolean expressions
+src/controller/Turn.java:314:	The method solveDice() has an NCSS line count of 122
+src/controller/Turn.java:315:	Avoid unnecessary comparisons in boolean expressions
+src/controller/Turn.java:316:	Avoid unused local variables such as 'indice'.
+src/controller/Turn.java:426:	Local variable 'temp' could be declared final
+src/controller/Turn.java:468:	Local variable 'k' could be declared final
+src/controller/Turn.java:469:	Avoid unnecessary comparisons in boolean expressions
+src/controller/Turn.java:498:	Avoid unnecessary comparisons in boolean expressions
+src/controller/Turn.java:538:	Parameter 'vincitore' is not assigned and could be declared final
+src/controller/Turn.java:539:	Local variable 'options' could be declared final
+src/controller/Turn.java:540:	Local variable 'choice' could be declared final
+src/controller/Turn.java:562:	Avoid using implementation types like 'ArrayList'; use the interface instead
+src/controller/Turn.java:562:	Parameter 'cash' is not assigned and could be declared final
+src/controller/Turn.java:562:	Parameter 'life' is not assigned and could be declared final
+src/controller/Turn.java:562:	Parameter 'names' is not assigned and could be declared final
+src/controller/Turn.java:579:	Parameter 'maxLife' is not assigned and could be declared final
+src/controller/Turn.java:587:	Parameter 'k' is not assigned and could be declared final
+src/controller/Turn.java:594:	Avoid unnecessary comparisons in boolean expressions
+src/controller/Turn.java:619:	Parameter 'args' is not assigned and could be declared final
+src/controller/Turn.java:623:	Local variable 'window' could be declared final
+src/controller/Turn.java:639:	Local variable 'options' could be declared final
+src/controller/Turn.java:640:	Local variable 'choice' could be declared final
+src/controller/Turn.java:691:	Local variable 'options' could be declared final
+src/controller/Turn.java:692:	Avoid unused local variables such as 'choice'.
+src/controller/Turn.java:692:	Local variable 'choice' could be declared final
+src/controller/Turn.java:726:	Local variable 'icon' could be declared final
+src/controller/Turn.java:727:	Local variable 'nomeIcona' could be declared final
+src/controller/Turn.java:728:	No need to call String.valueOf to append to a string.
+src/controller/Turn.java:753:	Local variable 'icon' could be declared final
+src/controller/Turn.java:754:	Local variable 'nomeIcona' could be declared final
+src/controller/Turn.java:755:	No need to call String.valueOf to append to a string.
+src/controller/Turn.java:770:	Parameter 'i' is not assigned and could be declared final
+src/controller/Turn.java:775:	Local variable 'dead' could be declared final
+src/model/bonus/PowerBonusImpl.java:31:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/model/deck/AbstractCard.java:50:	Parameter 'player' is not assigned and could be declared final
+src/model/deck/AbstractCard.java:50:	Parameter 'players' is not assigned and could be declared final
+src/model/deck/SimpleEffect.java:123:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/view/Game.java:17:	Use explicit scoping instead of the default package private level
+src/view/Game.java:22:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/Game.java:25:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/Game.java:42:	Perhaps 'btnLanciaDadi' could be replaced by a local variable.
+src/view/Game.java:43:	Perhaps 'btnConfermaLancio' could be replaced by a local variable.
+src/view/Game.java:98:	Parameter 'icona1' is not assigned and could be declared final
+src/view/Game.java:98:	Parameter 'icona2' is not assigned and could be declared final
+src/view/Game.java:98:	Parameter 'icona3' is not assigned and could be declared final
+src/view/Game.java:98:	Parameter 'icona4' is not assigned and could be declared final
+src/view/Game.java:98:	Parameter 'nome1' is not assigned and could be declared final
+src/view/Game.java:98:	Parameter 'nome2' is not assigned and could be declared final
+src/view/Game.java:98:	Parameter 'nome3' is not assigned and could be declared final
+src/view/Game.java:98:	Parameter 'nome4' is not assigned and could be declared final
+src/view/Game.java:98:	Parameter 'numero' is not assigned and could be declared final
+src/view/Game.java:98:	Parameter 'punti' is not assigned and could be declared final
+src/view/Game.java:98:	Parameter 'soldi' is not assigned and could be declared final
+src/view/Game.java:98:	Parameter 'vita' is not assigned and could be declared final
+src/view/Game.java:117:	The method initialize() has an NCSS line count of 288
+src/view/Game.java:176:	Local variable 'lblDadi' could be declared final
+src/view/Game.java:180:	Local variable 'lblDado1' could be declared final
+src/view/Game.java:185:	Local variable 'lblDado2' could be declared final
+src/view/Game.java:190:	Local variable 'lblDado3' could be declared final
+src/view/Game.java:195:	Local variable 'lblDado4' could be declared final
+src/view/Game.java:200:	Local variable 'lblDado5' could be declared final
+src/view/Game.java:205:	Local variable 'lblDado6' could be declared final
+src/view/Game.java:217:	Local variable 'k' could be declared final
+src/view/Game.java:218:	Local variable 'vec' could be declared final
+src/view/Game.java:222:	Local variable 'lblNome1' could be declared final
+src/view/Game.java:225:	The String literal " Pronto!\n" appears 4 times in this file; the first occurrence is on line 225
+src/view/Game.java:244:	The String literal ".png" appears 4 times in this file; the first occurrence is on line 244
+src/view/Game.java:244:	The String literal "/res/" appears 4 times in this file; the first occurrence is on line 244
+src/view/Game.java:248:	The String literal "Compra Carta" appears 4 times in this file; the first occurrence is on line 248
+src/view/Game.java:257:	The String literal "Fine Turno" appears 4 times in this file; the first occurrence is on line 257
+src/view/Game.java:267:	The String literal "Mano" appears 4 times in this file; the first occurrence is on line 267
+src/view/Game.java:271:	Local variable 'lblNewLabel' could be declared final
+src/view/Game.java:271:	The String literal "Soldi:" appears 4 times in this file; the first occurrence is on line 271
+src/view/Game.java:275:	Local variable 'lblNewLabel_1' could be declared final
+src/view/Game.java:275:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'lblNewLabel_1' is not final.
+src/view/Game.java:275:	The String literal "Vita:" appears 4 times in this file; the first occurrence is on line 275
+src/view/Game.java:279:	Local variable 'lblDenaro' could be declared final
+src/view/Game.java:279:	The String literal "Punti:" appears 4 times in this file; the first occurrence is on line 279
+src/view/Game.java:285:	Local variable 'lblNome2' could be declared final
+src/view/Game.java:334:	Local variable 'label_6' could be declared final
+src/view/Game.java:334:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'label_6' is not final.
+src/view/Game.java:338:	Local variable 'label_1' could be declared final
+src/view/Game.java:338:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'label_1' is not final.
+src/view/Game.java:342:	Local variable 'label_5' could be declared final
+src/view/Game.java:342:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'label_5' is not final.
+src/view/Game.java:349:	Local variable 'lblNome3' could be declared final
+src/view/Game.java:398:	Local variable 'label' could be declared final
+src/view/Game.java:402:	Local variable 'label_3' could be declared final
+src/view/Game.java:402:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'label_3' is not final.
+src/view/Game.java:406:	Local variable 'label_7' could be declared final
+src/view/Game.java:406:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'label_7' is not final.
+src/view/Game.java:414:	Local variable 'lblNome4' could be declared final
+src/view/Game.java:463:	Local variable 'label_2' could be declared final
+src/view/Game.java:463:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'label_2' is not final.
+src/view/Game.java:467:	Local variable 'label_4' could be declared final
+src/view/Game.java:467:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'label_4' is not final.
+src/view/Game.java:471:	Local variable 'label_8' could be declared final
+src/view/Game.java:471:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), 'label_8' is not final.
+src/view/Game.java:505:	The String literal "/res/corona-png.png" appears 4 times in this file; the first occurrence is on line 505
+src/view/Game.java:554:	Parameter 'log' is not assigned and could be declared final
+src/view/Game.java:569:	Parameter 'i' is not assigned and could be declared final
+src/view/Game.java:571:	The String literal "/res/dead.png" appears 4 times in this file; the first occurrence is on line 571
+src/view/Home.java:18:	Avoid using redundant field initializer for 'avviato'
+src/view/Home.java:42:	Local variable 'lblSfondo' could be declared final
+src/view/Home.java:48:	Avoid unnecessary comparisons in boolean expressions
+src/view/Home.java:52:	Local variable 'window' could be declared final
+src/view/NameForm.java:30:	Parameter 'evt' is not assigned and could be declared final
+src/view/NameForm.java:34:	Local variable 'window' could be declared final
+src/view/NameForm.java:44:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/NameForm.java:44:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/NameForm.java:45:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/NameForm.java:45:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/NameForm.java:45:	Variables should start with a lowercase character, 'Life' starts with uppercase character.
+src/view/NameForm.java:46:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/NameForm.java:46:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/NameForm.java:46:	Variables should start with a lowercase character, 'Cash' starts with uppercase character.
+src/view/NameForm.java:47:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/NameForm.java:47:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/NameForm.java:47:	Variables should start with a lowercase character, 'Point' starts with uppercase character.
+src/view/NameForm.java:48:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/NameForm.java:48:	Use explicit scoping instead of the default package private level
+src/view/NameForm.java:49:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/NameForm.java:50:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/NameForm.java:51:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/NameForm.java:52:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/NameForm.java:53:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/NameForm.java:54:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/NameForm.java:55:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/NameForm.java:56:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/NameForm.java:57:	Avoid using implementation types like 'ArrayList'; use the interface instead
+src/view/NameForm.java:57:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/NameForm.java:57:	Private field 'names' could be made final; it is only initialized in the declaration or constructor.
+src/view/NameForm.java:59:	Parameter 'n' is not assigned and could be declared final
+src/view/NameForm.java:66:	Parameter 'c' is not assigned and could be declared final
+src/view/NameForm.java:66:	Parameter 'l' is not assigned and could be declared final
+src/view/NameForm.java:66:	Parameter 'n' is not assigned and could be declared final
+src/view/NameForm.java:66:	Parameter 'p' is not assigned and could be declared final
+src/view/NameForm.java:86:	Local variable 'lblInserisciINomi' could be declared final
+src/view/NameForm.java:96:	The String literal "CyberKitty" appears 4 times in this file; the first occurrence is on line 96
+src/view/NameForm.java:97:	The String literal "TheKing" appears 4 times in this file; the first occurrence is on line 97
+src/view/NameForm.java:98:	The String literal "MecaDragon" appears 4 times in this file; the first occurrence is on line 98
+src/view/NameForm.java:99:	The String literal "SpacePenguin" appears 4 times in this file; the first occurrence is on line 99
+src/view/NameForm.java:100:	The String literal "IronRook" appears 4 times in this file; the first occurrence is on line 100
+src/view/NameForm.java:101:	The String literal "Alienoid" appears 4 times in this file; the first occurrence is on line 101
+src/view/NameForm.java:102:	The String literal "Gigazaur" appears 4 times in this file; the first occurrence is on line 102
+src/view/NameForm.java:137:	Local variable 'lblName3' could be declared final
+src/view/NameForm.java:157:	Local variable 'lblName4' could be declared final
+src/view/NameForm.java:162:	Local variable 'lblName1' could be declared final
+src/view/NameForm.java:166:	Local variable 'lblName2' could be declared final
+src/view/NameForm.java:170:	Local variable 'btnStart' could be declared final
+src/view/NameForm.java:174:	Local variable 'btnIndietro' could be declared final
+src/view/NameForm.java:187:	Avoid unused local variables such as 'window'.
+src/view/NameForm.java:187:	Local variable 'window' could be declared final
+src/view/NameForm.java:193:	Avoid unused local variables such as 'window'.
+src/view/NameForm.java:193:	Local variable 'window' could be declared final
+src/view/NameForm.java:199:	Avoid unused local variables such as 'window'.
+src/view/NameForm.java:199:	Local variable 'window' could be declared final
+src/view/NameForm.java:214:	Local variable 'window' could be declared final
+src/view/TestForm.java:26:	Parameter 'evt' is not assigned and could be declared final
+src/view/TestForm.java:30:	Local variable 'window' could be declared final
+src/view/TestForm.java:40:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/TestForm.java:40:	Use explicit scoping instead of the default package private level
+src/view/TestForm.java:41:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/TestForm.java:42:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/TestForm.java:43:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/TestForm.java:44:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/TestForm.java:45:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/TestForm.java:45:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/TestForm.java:46:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/TestForm.java:46:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/TestForm.java:46:	Variables should start with a lowercase character, 'Life' starts with uppercase character.
+src/view/TestForm.java:47:	Avoid using redundant field initializer for 'Cash'
+src/view/TestForm.java:47:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/TestForm.java:47:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/TestForm.java:47:	Variables should start with a lowercase character, 'Cash' starts with uppercase character.
+src/view/TestForm.java:48:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/TestForm.java:48:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/TestForm.java:48:	Variables should start with a lowercase character, 'Point' starts with uppercase character.
+src/view/TestForm.java:57:	Parameter 'Cash' is not assigned and could be declared final
+src/view/TestForm.java:57:	Parameter 'Life' is not assigned and could be declared final
+src/view/TestForm.java:57:	Parameter 'Point' is not assigned and could be declared final
+src/view/TestForm.java:57:	Parameter 'nPlayer' is not assigned and could be declared final
+src/view/TestForm.java:57:	Variables should start with a lowercase character, 'Cash' starts with uppercase character.
+src/view/TestForm.java:57:	Variables should start with a lowercase character, 'Life' starts with uppercase character.
+src/view/TestForm.java:57:	Variables should start with a lowercase character, 'Point' starts with uppercase character.
+src/view/TestForm.java:78:	Local variable 'lblWelcome' could be declared final
+src/view/TestForm.java:82:	Local variable 'lblPlayer' could be declared final
+src/view/TestForm.java:93:	Local variable 'lblPoint' could be declared final
+src/view/TestForm.java:103:	Local variable 'btnAvanti' could be declared final
+src/view/TestForm.java:107:	Local variable 'btnIndietro' could be declared final
+src/view/TestForm.java:111:	Local variable 'lblLife' could be declared final
+src/view/TestForm.java:115:	Local variable 'lblCash' could be declared final
+src/view/TestForm.java:140:	Local variable 'window' could be declared final
+src/view/TestForm.java:154:	Local variable 'window' could be declared final

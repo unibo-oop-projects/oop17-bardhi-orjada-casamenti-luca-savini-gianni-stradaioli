@@ -1,0 +1,189 @@
+Found a 18 line (276 tokens) duplication in the following files: 
+Starting at line 713 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 740 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+
+					currentPlayer.loseMoney(mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice());
+					mazzo.showFieldCards().remove(btnCard.indexOf(c));
+					mazzo.addCard(btnCard.indexOf(c));
+					Game.logger("Aggiunta al campo carta " + mazzo.showFieldCards().get(btnCard.indexOf(c)).getName()
+							+ " - costo " + mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice());
+					c.setToolTipText(mazzo.showFieldCards().get(btnCard.indexOf(c)).getName() + " - "
+							+ mazzo.showFieldCards().get(btnCard.indexOf(c)).getPrice() + " - "
+							+ mazzo.showFieldCards().get(btnCard.indexOf(c)).getDescription());
+					btnCard.forEach(b -> {
+						if (mazzo.showFieldCards().get(btnCard.indexOf(b)).getPrice() > currentPlayer.getMoney()) {
+							b.setEnabled(false);
+						}
+					});
+					Random icon = new Random();
+					int nomeIcona = icon.nextInt(18) + 31;
+					c.setIcon(new ImageIcon(Game.class.getResource("/res/" + String.valueOf(nomeIcona) + ".png")));
+					for (int i = 0; i < players.size(); i++) {
+						playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
+=====================================================================
+Found a 8 line (98 tokens) duplication in the following files: 
+Starting at line 660 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 755 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+
+		  btnCrown.get(players.indexOf(currentPlayer)).setIcon(new ImageIcon(Game.class.getResource("/res/corona-png.png")));
+		  for (int i = 0; i < players.size(); i++) {
+				playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
+				money.get(i).setText(String.valueOf(players.get(i).getMoney()));
+				points.get(i).setText(String.valueOf(players.get(i).getPoints()));
+		  }
+	  }
+	}
+=====================================================================
+Found a 7 line (94 tokens) duplication in the following files: 
+Starting at line 460 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 597 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+
+			}
+			
+			for (int i = 0; i < players.size(); i++) {
+				playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
+				money.get(i).setText(String.valueOf(players.get(i).getMoney()));
+				points.get(i).setText(String.valueOf(players.get(i).getPoints()));
+			}
+=====================================================================
+Found a 5 line (93 tokens) duplication in the following files: 
+Starting at line 462 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 598 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 661 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 756 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+
+			for (int i = 0; i < players.size(); i++) {
+				playersLife.get(i).setText(String.valueOf(players.get(i).getLife()));
+				money.get(i).setText(String.valueOf(players.get(i).getMoney()));
+				points.get(i).setText(String.valueOf(players.get(i).getPoints()));
+			}
+=====================================================================
+Found a 8 line (84 tokens) duplication in the following files: 
+Starting at line 20 of /datadisk/danysk/Downloads/workspacetemp/project/src/model/tests/TestIstantCards.java
+Starting at line 51 of /datadisk/danysk/Downloads/workspacetemp/project/src/model/tests/TestPlayer.java
+
+    public void simpleTest() {
+        final Player p1 = new PlayerImpl("Gianni", 10, 0);
+        final Player p2 = new PlayerImpl("Nico", 10, 0);
+        final Player p3 = new PlayerImpl("Dada", 10, 0);
+        final Player p4 = new PlayerImpl("Malto", 10, 0);
+
+        final Card c1 = new IstantCard("Birra e spada", 7, Arrays.asList(TU_GUADAGNI_1_VITA, GLI_ALTRI_MOSTRI_PERDONO_2_VITE, TU_GUADAGNI_5_SOLDI));
+        final Card c2 = new IstantCard("Succo", 1, Arrays.asList(TU_GUADAGNI_1_VITA));
+=====================================================================
+Found a 24 line (73 tokens) duplication in the following files: 
+Starting at line 19 of /datadisk/danysk/Downloads/workspacetemp/project/src/view/NameForm.java
+Starting at line 15 of /datadisk/danysk/Downloads/workspacetemp/project/src/view/TestForm.java
+
+public class NameForm extends Home{
+	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Method that return into Home if the form is closed
+	 */
+	class WindowEventHandler extends WindowAdapter {
+		  public void windowClosing(WindowEvent evt) {
+			  EventQueue.invokeLater(new Runnable() {
+					public void run() {
+						try {
+							Home window = new Home();
+							window.frameHome.setVisible(true);
+						} catch (Exception e) {
+							e.printStackTrace();
+						}
+					}
+				});
+		  }
+	}
+=====================================================================
+Found a 8 line (62 tokens) duplication in the following files: 
+Starting at line 64 of /datadisk/danysk/Downloads/workspacetemp/project/src/model/tests/TestPlayer.java
+Starting at line 73 of /datadisk/danysk/Downloads/workspacetemp/project/src/model/tests/TestPlayer.java
+
+        final Card c5 = new EquipmentCard("Armatura del gargoyle", 4, Arrays.asList(TU_GUADAGNI_1_VITA), Collections.emptyList());
+
+        assertEquals(p1.getPlayerCards().size(), 0);
+        assertEquals(p2.getPlayerCards().size(), 0);
+        assertEquals(p3.getPlayerCards().size(), 0);
+        assertEquals(p4.getPlayerCards().size(), 0);
+
+        p1.pickCard(c1, Arrays.asList(p2, p3, p4));
+=====================================================================
+Found a 8 line (56 tokens) duplication in the following files: 
+Starting at line 27 of /datadisk/danysk/Downloads/workspacetemp/project/src/model/bonus/PowerBonusImpl.java
+Starting at line 119 of /datadisk/danysk/Downloads/workspacetemp/project/src/model/deck/SimpleEffect.java
+
+    }
+
+    @Override
+        public String toString() {
+                return this.name().substring(0, 1) + this.name().substring(1, this.name().length()).toLowerCase().replaceAll("_", " ");
+        }
+
+}
+=====================================================================
+Found a 6 line (55 tokens) duplication in the following files: 
+Starting at line 64 of /datadisk/danysk/Downloads/workspacetemp/project/src/model/tests/TestBonus.java
+Starting at line 20 of /datadisk/danysk/Downloads/workspacetemp/project/src/model/tests/TestIstantCards.java
+Starting at line 28 of /datadisk/danysk/Downloads/workspacetemp/project/src/model/tests/TestPlayer.java
+Starting at line 51 of /datadisk/danysk/Downloads/workspacetemp/project/src/model/tests/TestPlayer.java
+Starting at line 95 of /datadisk/danysk/Downloads/workspacetemp/project/src/model/tests/TestPlayer.java
+
+    public void testPowerBonus() {
+
+        final Player p1 = new PlayerImpl("Gianni", 10, 0);
+        final Player p2 = new PlayerImpl("Nico", 10, 0);
+        final Player p3 = new PlayerImpl("Dada", 10, 0);
+        final Player p4 = new PlayerImpl("Malto", 10, 0);
+=====================================================================
+Found a 4 line (52 tokens) duplication in the following files: 
+Starting at line 663 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 734 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 758 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+
+				money.get(i).setText(String.valueOf(players.get(i).getMoney()));
+				points.get(i).setText(String.valueOf(players.get(i).getPoints()));
+		  }
+	  }
+=====================================================================
+Found a 3 line (51 tokens) duplication in the following files: 
+Starting at line 464 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 600 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 734 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+
+				money.get(i).setText(String.valueOf(players.get(i).getMoney()));
+				points.get(i).setText(String.valueOf(players.get(i).getPoints()));
+			}
+=====================================================================
+Found a 12 line (51 tokens) duplication in the following files: 
+Starting at line 619 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 30 of /datadisk/danysk/Downloads/workspacetemp/project/src/view/NameForm.java
+Starting at line 26 of /datadisk/danysk/Downloads/workspacetemp/project/src/view/TestForm.java
+
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					Home window = new Home();
+					window.frameHome.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+=====================================================================
+Found a 2 line (50 tokens) duplication in the following files: 
+Starting at line 464 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 474 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 600 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 663 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 734 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+Starting at line 758 of /datadisk/danysk/Downloads/workspacetemp/project/src/controller/Turn.java
+
+				money.get(i).setText(String.valueOf(players.get(i).getMoney()));
+				points.get(i).setText(String.valueOf(players.get(i).getPoints()));
